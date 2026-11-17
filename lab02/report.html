@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش آزمایش ۲ | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+  body { font-family: "Vazirmatn", var(--font-body); line-height: 1.9; }
+  th, td { text-align: right; }
+  .ltr, code { direction: ltr; unicode-bidi: isolate; }
+  .site-head .wrap, footer .wrap { direction: ltr; }
+  .katex-display { direction: ltr; overflow-x: auto; overflow-y: hidden; }
+  .katex { direction: ltr; unicode-bidi: isolate; }
+  ol, ul { padding-right: 22px; padding-left: 0; }
+  td.n { direction: ltr; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  h3 { margin-top: 18px; }
+  .result, .aside { padding: 10px 14px; margin: 12px 0; border-radius: 4px; font-size: .95em; }
+  .result { background: rgba(46,125,107,.10); border-right: 4px solid #2E7D6B; }
+  .aside { background: rgba(120,145,175,.12); border-right: 4px solid #8FA6C0; }
+  .result p, .aside p { margin: 0; }
+  section h2 { border-bottom: 2px solid #2E7D6B; padding-bottom: 4px; }
+  figure img { max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.25); border-radius: 4px; }
+  figure { margin: 16px 0; }
+  figcaption { font-size: .92em; opacity: .85; margin-top: 4px; }
+  .abstract { padding: 12px 16px; border-radius: 6px; background: rgba(120,145,175,.10); }
+  .eq { direction: ltr; text-align: center; margin: 10px 0; }
+  .toc ol { columns: 2; column-gap: 28px; list-style-type: persian; }
+  @media (max-width: 640px) { .toc ol { columns: 1; } }
+  .q { font-weight: 700; margin-top: 16px; }
+  ol.limits li { margin-bottom: 6px; }
+  table caption { caption-side: top; text-align: right; font-weight: 600; padding: 4px 2px 8px; }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><b>ERSA</b><span>SDR Lab · Fall 2026</span></a>
+    <nav><a href="../">Labs</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h1>گزارش آزمایش ۲: عدد نویز و پارامترهای RF</h1>
+  <p class="ltr" style="text-align:right;margin-top:-6px;opacity:.8">Noise Figure, P1dB and IIP3</p>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: محمد محمدیان بیشه، امیرمهدی میرعلیاری</span><span>تاریخ آزمایش: ۲۰ آبان ۱۴۰۵ (<span class="ltr">2026-11-11</span>)</span><span>تاریخ تهیه‌ی گزارش: ۲۶ آبان ۱۴۰۵</span></div>
+  <ul class="files">
+    <li><a href="report.pdf">report.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
+    <li><a href="files/lab02_code_data.zip">lab02_code_data.zip</a><span class="note">فلوگراف‌ها (<span class="ltr">.grc</span> و <span class="ltr">.py</span>)، کدها و داده‌های خام جلسه</span></li>
+    <li><a href="prelab.html">پیش‌گزارش آزمایش ۲</a></li>
+  </ul>
+</section>
+
+<section class="toc">
+  <h2>فهرست</h2>
+  <ol>
+    <li><a href="#abstract">چکیده</a></li>
+    <li><a href="#intro">مقدمه و اهداف</a></li>
+    <li><a href="#theory">مبانی نظری</a></li>
+    <li><a href="#setup">تجهیزات و روش اجرا</a></li>
+    <li><a href="#results">نتایج اندازه‌گیری</a></li>
+    <li><a href="#analysis">تحلیل‌های الزامی</a></li>
+    <li><a href="#prediction">مقایسه‌ی پیش‌بینی و اندازه‌گیری</a></li>
+    <li><a href="#questions">پاسخ پرسش‌ها</a></li>
+    <li><a href="#limits">منابع خطا و محدودیت‌ها</a></li>
+    <li><a href="#conclusion">نتیجه‌گیری</a></li>
+    <li><a href="#ai">اعلام استفاده از هوش مصنوعی</a></li>
+    <li><a href="#refs">منابع</a></li>
+    <li><a href="#appendix">پیوست: تصاویر جلسه</a></li>
+  </ol>
+</section>
+
+<section id="abstract">
+  <h2>چکیده</h2>
+  <div class="abstract">
+  <p>در این آزمایش، مشخصه‌های نویزی و غیرخطی گیرنده‌ی مبتنی بر <span class="ltr">PZSDR P201PRO</span> با تراشه‌ی <span class="ltr">AD9361</span> بررسی شد. عدد نویز با روش مستقیم و روش <span class="ltr">Y-Factor</span>، رفتار گیرنده در جاروب تک‌تن برای تعیین نقطه‌ی تراکم یک‌دسی‌بلی، و پاسخ دوتنی برای ارزیابی محصولات بین‌مدولاسیون مرتبه‌ی سوم اندازه‌گیری شد. همچنین پاسخ فرکانسی مسیر آنتن در بازه‌ی <span class="ltr">400–3000 MHz</span> ثبت شد.</p>
+  <p>در روش <span class="ltr">Y-Factor</span>، کمترین عدد نویز اندازه‌گیری‌شده برابر <span class="ltr">11.91 dB</span> و مربوط به بهره‌ی <span class="ltr">40.2 dB</span> بود؛ در بهره‌های <span class="ltr">49.6 dB</span> و <span class="ltr">29.7 dB</span> به‌ترتیب مقادیر <span class="ltr">12.76 dB</span> و <span class="ltr">18.37 dB</span> به دست آمد. در جاروب تک‌تن، تا توان ورودی <span class="ltr">−50.25 dBm</span> افت بهره‌ی یک‌دسی‌بلی مشاهده نشد؛ بنابراین فقط می‌توان کران پایین $P_{1\text{dB}} &gt; -50.25$ dBm را گزارش کرد. در آزمایش دوتنی، شیب تغییر محصولات مرتبه‌ی سوم نزدیک به یک بود، نه سه؛ آزمون کاهش بهره نیز نشان داد که محصولات همراه با تن‌های اصلی تقریباً به یک اندازه تغییر می‌کنند. در نتیجه، محصولات مشاهده‌شده عمدتاً از فرستنده آمده‌اند و استخراج یک مقدار معتبر برای IIP3 از این داده‌ها ممکن نیست. در اندازه‌گیری آنتن، بیشینه‌ی پاسخ مسیر دوآنتنه در <span class="ltr">2040 MHz</span> ثبت شد و پهنای باند <span class="ltr">3 dB</span> مسیر برابر <span class="ltr">124.3 MHz</span> به دست آمد.</p>
+  <p><b>واژگان کلیدی:</b> عدد نویز، روش <span class="ltr">Y-Factor</span>، تراکم یک‌دسی‌بلی، IIP3، محصولات بین‌مدولاسیون، SDR، پاسخ فرکانسی آنتن.</p>
+  </div>
+</section>
+
+<section id="intro">
+  <h2>۱. مقدمه و اهداف آزمایش</h2>
+  <p>گیرنده‌ی رادیویی علاوه بر تقویت سیگنال مطلوب، نویز داخلی نیز به سیگنال اضافه می‌کند. از سوی دیگر، طبقات گیرنده در توان‌های ورودی بالا از رفتار خطی فاصله می‌گیرند و ممکن است دچار تراکم یا اعوجاج بین‌مدولاسیون شوند. بنابراین ارزیابی یک گیرنده تنها با اندازه‌گیری بهره کافی نیست و باید حساسیت نویزی و محدوده‌ی خطی آن نیز بررسی شود. اهداف اصلی این آزمایش عبارت‌اند از:</p>
+  <ul>
+    <li>اندازه‌گیری عدد نویز گیرنده به روش مستقیم و روش <span class="ltr">Y-Factor</span>؛</li>
+    <li>بررسی تغییر عدد نویز با تنظیم بهره‌ی گیرنده؛</li>
+    <li>اندازه‌گیری مشخصه‌ی ورودی ـ خروجی در تحریک تک‌تن و تعیین P1dB، در صورت مشاهده‌ی تراکم؛</li>
+    <li>بررسی محصولات مرتبه‌ی سوم در تحریک دوتنی و ارزیابی اعتبار IIP3؛</li>
+    <li>اندازه‌گیری پاسخ فرکانسی مسیر شامل دو آنتن و محاسبه‌ی پهنای باند <span class="ltr">3 dB</span>.</li>
+  </ul>
+</section>
+
+<section id="theory">
+  <h2>۲. مبانی نظری</h2>
+  <h3>۲-۱. عدد نویز و دمای نویز معادل</h3>
+  <p>عدد نویز، نسبت SNR ورودی به SNR خروجی را بیان می‌کند. اگر ضریب نویز خطی را با $F$ نشان دهیم، عدد نویز بر حسب دسی‌بل برابر است با $NF_\text{dB}=10\log_{10}(F)$. دمای نویز معادل گیرنده نیز از رابطه‌ی $T_e=T_0(F-1)$ به دست می‌آید که در آن $T_0\simeq 290$ K دمای مرجع است. برای زنجیره‌ی چندطبقه، رابطه‌ی فریس نشان می‌دهد که نویز طبقات بعدی بر بهره‌ی طبقات پیش از خود تقسیم می‌شود:</p>
+  <div class="math-box">$$F_\text{tot}=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\cdots$$</div>
+  <p>بنابراین نویز و تلفات طبقه‌ی ورودی اهمیت ویژه‌ای دارند.</p>
+
+  <h3>۲-۲. اندازه‌گیری مستقیم عدد نویز</h3>
+  <p>در روش مستقیم، توان نویز اندازه‌گیری‌شده بر حسب dBFS باید با استفاده از کالیبراسیون گیرنده به توان مطلق در ورودی، بر حسب dBm، تبدیل شود. این تبدیل به ضریب کالیبراسیون $G_{FS}$ و پهنای باند معادل نویز $B_n$ نیاز دارد:</p>
+  <div class="math-box">$$N_\text{in}[\text{dBm}]=N_\text{off}[\text{dBFS}]-G_{FS},\qquad NF[\text{dB}]\simeq N_\text{off}[\text{dBFS}]-G_{FS}+174-10\log_{10}\!\left(\frac{B_n}{1\,\text{Hz}}\right)$$</div>
+  <p>در دستورکار، برای تنظیم کالیبراسیون مورد نظر $G_{FS}=20$ dB و $B_n\simeq400$ kHz فرض شده است؛ در نتیجه $NF[\text{dB}]\simeq N_\text{off}[\text{dBFS}]+97.98$. این تخمین فقط زمانی معتبر است که $G_{FS}$ در همان تنظیم بهره و شرایط اندازه‌گیری کالیبره شده باشد.</p>
+
+  <h3>۲-۳. روش Y-Factor</h3>
+  <p>در این روش، توان نویز خروجی یک‌بار با منبع نویز خاموش و یک‌بار با منبع روشن اندازه‌گیری می‌شود. نسبت خطی دو توان برابر $Y$ است: $Y=N_\text{on}/N_\text{off}$ و $Y_\text{dB}=N_\text{on,dBFS}-N_\text{off,dBFS}$. با دانستن ENR مؤثر منبع، عدد نویز از رابطه‌ی زیر محاسبه می‌شود:</p>
+  <div class="math-box">$$NF_\text{dB}=ENR_\text{dB}-10\log_{10}\left(10^{Y_\text{dB}/10}-1\right)$$</div>
+  <p>مزیت اصلی روش این است که بهره‌ی گیرنده و پهنای باند اندازه‌گیری در نسبت $Y$ حذف می‌شوند؛ بااین‌حال، بهره باید بین دو اندازه‌گیری ثابت بماند، گیرنده نباید در حالت روشن اشباع شود و ENR باید با عدد نویز گیرنده متناسب انتخاب شود.</p>
+
+  <h3>۲-۴. تراکم یک‌دسی‌بلی</h3>
+  <p>در ناحیه‌ی خطی، با افزایش یک دسی‌بل توان ورودی، توان خروجی نیز تقریباً یک دسی‌بل افزایش می‌یابد. نقطه‌ای که بهره نسبت به بهره‌ی سیگنال کوچک یک دسی‌بل افت کند، نقطه‌ی تراکم یک‌دسی‌بلی یا P1dB نامیده می‌شود. در این آزمایش، ورودی با تغییر تضعیف فرستنده جاروب شد و مقدار $f_1$ در خروجی ثبت گردید.</p>
+
+  <h3>۲-۵. آزمایش دوتنی و نقطه‌ی تقاطع مرتبه‌ی سوم</h3>
+  <p>با اعمال دو تن هم‌سطح در فرکانس‌های $f_1$ و $f_2$، غیرخطی‌بودن مرتبه‌ی سوم می‌تواند محصولات ناخواسته‌ای در فرکانس‌های $2f_1-f_2$ و $2f_2-f_1$ ایجاد کند. در ناحیه‌ی غیرخطی مرتبه‌ی سوم، توان محصولات با شیب تقریبی سه دسی‌بل به ازای هر یک دسی‌بل افزایش توان ورودی رشد می‌کند، درحالی‌که تن اصلی شیب یک دارد. اگر فاصله‌ی سطح تن اصلی تا محصول را $\Delta$ بنامیم:</p>
+  <div class="math-box">$$\Delta=P_{f_1}-P_\text{IM3},\qquad IIP3=P_\text{in}+\frac{\Delta}{2}$$</div>
+  <p>این رابطه تنها هنگامی معتبر است که محصولات اندازه‌گیری‌شده واقعاً در گیرنده تولید شده باشند و گیرنده در ناحیه‌ی مناسب مدل مرتبه‌ی سوم قرار داشته باشد.</p>
+
+  <h3>۲-۶. کف نویز و محدوده‌ی دینامیکی بدون اسپوریوس</h3>
+  <p>کف نویز حرارتی ارجاع‌شده به ورودی برای پهنای باند $B$ از رابطه‌ی $N_\text{floor}[\text{dBm}]=-174+NF+10\log_{10}(B[\text{Hz}])$ محاسبه می‌شود. در صورت معتبر بودن IIP3، محدوده‌ی دینامیکی بدون اسپوریوس از رابطه‌ی $SFDR=\tfrac23(IIP3-N_\text{floor})$ به دست می‌آید. اگر IIP3 معتبر نباشد، گزارش یک مقدار عددی قطعی برای SFDR صحیح نیست.</p>
+</section>
+
+<section id="setup">
+  <h2>۳. تجهیزات، نرم‌افزار و روش اجرا</h2>
+  <h3>۳-۱. تجهیزات و تنظیمات</h3>
+  <ul>
+    <li>گیرنده/فرستنده: <span class="ltr">PZSDR P201PRO</span> سازگار با <span class="ltr">ADALM-PLUTO</span> و مبتنی بر تراشه‌ی <span class="ltr">AD9361</span>؛</li>
+    <li>فلوگراف اندازه‌گیری: <code>lab02_combined.py</code> و بلوک ضبط مربوط؛</li>
+    <li>برنامه‌ی پاسخ فرکانسی آنتن: <code>lab02_antenna_response_gui.py</code>؛</li>
+    <li>نرخ نمونه‌برداری فلوگراف اصلی: <span class="ltr">8.192 MS/s</span>؛</li>
+    <li>پهنای باند اندازه‌گیری نویز: <span class="ltr">400 kHz</span>؛ پهنای باند هر نوارسنج تن: <span class="ltr">10 kHz</span>.</li>
+  </ul>
+
+  <h3>۳-۲. شرایط اتصال و اصلاح رابطه‌های توان</h3>
+  <p>مطابق دستورکار، وجود تضعیف‌گر ثابت <span class="ltr">30 dB</span> بین خروجی TX و ورودی RX الزامی است. بااین‌حال، در جلسه تضعیف‌گر در دسترس نبود و کابل TX مستقیماً به RX متصل شد. ادامه‌ی آزمایش با تأیید دستیار آموزشی انجام شد. بنابراین، در محاسبات توان، نبود تضعیف‌گر در نظر گرفته شد:</p>
+  <div class="math-box">$$ENR_\text{dB}=103.4-\text{tx\_atten},\qquad P_\text{tone}[\text{dBm}]=-5.5-\text{tx\_atten}$$</div>
+  <p>این روابط، برآوردهای اسمی فلوگراف هستند و کالیبراسیون مرجع مستقل محسوب نمی‌شوند. در تمام اندازه‌گیری‌ها، توان ورودی برآوردشده پایین‌تر از حد <span class="ltr">−10 dBm</span> مقرر در دستورکار باقی ماند.</p>
+  <p>همچنین ضریب میانگین‌گیری بلوک‌های RMS در فلوگراف، به دستور دستیار آموزشی تغییر داده شد؛ اما مقدار عددی جدید در فایل‌های تحویلی و لاگ‌بوک ثبت نشده است. ازاین‌رو، مقدار دقیق این ضریب در گزارش قابل درج نیست و این موضوع به‌عنوان محدودیت بازتولیدپذیری اندازه‌گیری‌ها ذکر می‌شود.</p>
+
+  <h3>۳-۳. مراحل اجرا</h3>
+  <ol>
+    <li><b>نویز دستگاه:</b> اندازه‌گیری $N_\text{off}$ در فرکانس <span class="ltr">434 MHz</span> و سه تنظیم بهره‌ی <span class="ltr">29.7</span>، <span class="ltr">40.2</span> و <span class="ltr">49.6 dB</span>.</li>
+    <li><b>روش Y-Factor:</b> اندازه‌گیری سه‌باره‌ی حالت خاموش و روشن در فرکانس <span class="ltr">448 MHz</span>، با <span class="ltr">tx_atten = 78.5 dB</span> و بهره‌های فوق.</li>
+    <li><b>جاروب تک‌تن:</b> اعمال تن در فاصله‌ی <span class="ltr">300 kHz</span> از فرکانس مرکزی، با بهره‌ی <span class="ltr">40.2 dB</span> و کاهش تضعیف فرستنده از <span class="ltr">89.75</span> تا <span class="ltr">44.75 dB</span> با گام <span class="ltr">5 dB</span>.</li>
+    <li><b>آزمایش دوتنی:</b> اعمال دو تن در آفست‌های <span class="ltr">300</span> و <span class="ltr">400 kHz</span>، با بهره‌ی <span class="ltr">40.2 dB</span> و تغییر تضعیف فرستنده از <span class="ltr">62.5</span> تا <span class="ltr">48.5 dB</span> با گام <span class="ltr">2 dB</span>. سپس آزمون منبع با کاهش بهره‌ی گیرنده به <span class="ltr">30.2 dB</span> انجام شد.</li>
+    <li><b>پاسخ فرکانسی آنتن:</b> اتصال دو آنتن به درگاه‌های TX و RX، با تضعیف فرستنده <span class="ltr">50 dB</span>، بهره‌ی گیرنده <span class="ltr">20 dB</span> و گام جاروب <span class="ltr">20 MHz</span> در بازه‌ی <span class="ltr">400–3000 MHz</span>.</li>
+  </ol>
+</section>
+
+<section id="results">
+  <h2>۴. نتایج اندازه‌گیری</h2>
+
+  <h3>۴-۱. بخش اول: نویز داخلی دستگاه</h3>
+  <p>در این بخش، توان نویز در باند <span class="ltr">400 kHz</span> در سه تنظیم بهره اندازه‌گیری شد. برای برآورد مستقیم عدد نویز از رابطه‌ی $NF\simeq N_\text{off}+97.98$ استفاده شده است.</p>
+  <div class="tbl"><table>
+    <caption>جدول ۱: نتایج اندازه‌گیری نویز دستگاه در فرکانس <span class="ltr">434 MHz</span></caption>
+    <thead><tr><th>RF gain (dB)</th><th>N<sub>off</sub> (dBFS)</th><th>عدد نویز مستقیم (dB)</th><th>اعتبار برآورد</th></tr></thead>
+    <tbody>
+      <tr><td class="n">49.6</td><td class="n">−58.48</td><td class="n">39.50</td><td>فقط تخمین با فرض $G_{FS}=20$</td></tr>
+      <tr><td class="n">40.2</td><td class="n">−72.97</td><td class="n">25.01</td><td>تنظیم مرجع فرض‌شده</td></tr>
+      <tr><td class="n">29.7</td><td class="n">−71.95</td><td class="n">26.03</td><td>فقط تخمین با فرض $G_{FS}=20$</td></tr>
+    </tbody></table></div>
+  <p>در طیف ثبت‌شده، یک مؤلفه‌ی باریک در نزدیکی فرکانس صفر دیده می‌شود که با نشت نوسان‌ساز محلی (<span class="ltr">LO leakage</span>) سازگار است. همچنین کف نویز در لبه‌های طیف افزایش می‌یابد؛ این رفتار با شکل‌دهی نویز مبدل و غالب‌شدن نویز بخش دیجیتال در بعضی تنظیمات بهره سازگار است. در نتیجه، تبدیل مستقیم dBFS به dBm بدون کالیبراسیون مستقل $G_{FS}$ در هر تنظیم بهره، عدم‌قطعیت قابل توجهی دارد.</p>
+
+  <h3>۴-۲. بخش دوم: اندازه‌گیری عدد نویز به روش Y-Factor</h3>
+  <p>در تلاش اولیه، با <span class="ltr">tx_atten = 58.5 dB</span>، مقدار اسمی ENR برابر <span class="ltr">44.9 dB</span> و $Y$ حدود <span class="ltr">32.55 dB</span> شد؛ این مقدار از بازه‌ی پیشنهادی دستورکار، یعنی <span class="ltr">3–15 dB</span>، بزرگ‌تر بود. پس از افزایش تضعیف به <span class="ltr">78.5 dB</span>، مقدار ENR مؤثر به <span class="ltr">24.9 dB</span> رسید و اندازه‌گیری نهایی انجام شد.</p>
+  <div class="tbl"><table>
+    <caption>جدول ۲: نتایج نهایی روش Y-Factor در فرکانس <span class="ltr">448 MHz</span> و <span class="ltr">tx_atten = 78.5 dB</span></caption>
+    <thead><tr><th>بهره (dB)</th><th>N<sub>off</sub> (dBFS)</th><th>N<sub>on</sub> (dBFS)</th><th>Y (dB)</th><th>NF (dB)</th><th>کف نویز 10 kHz (dBm)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">49.6</td><td class="n">−59.2</td><td class="n">−46.8</td><td class="n">12.4</td><td class="n">12.76</td><td class="n">−121.24</td></tr>
+      <tr><td class="n">40.2</td><td class="n">−67.7</td><td class="n">−54.5</td><td class="n">13.2</td><td class="n">11.91</td><td class="n">−122.09</td></tr>
+      <tr><td class="n">29.7</td><td class="n">−72.2</td><td class="n">−64.8</td><td class="n">7.4</td><td class="n">18.37</td><td class="n">−115.63</td></tr>
+    </tbody></table></div>
+  <p>برای نمونه، در بهره‌ی <span class="ltr">40.2 dB</span> داریم:</p>
+  <div class="math-box">$$Y_\text{dB}=(-54.5)-(-67.7)=13.2\ \text{dB},\qquad NF=24.9-10\log_{10}\left(10^{13.2/10}-1\right)\simeq11.91\ \text{dB}$$</div>
+  <p>در کوچک‌ترین مقدار $Y$، یعنی <span class="ltr">7.4 dB</span>، مقدار خطی $Y$ برابر حدود <span class="ltr">5.50</span> است. حساسیت عدد نویز به خطای قرائت از رابطه‌ی $\partial NF/\partial Y_\text{dB}=-Y/(Y-1)$ به دست می‌آید. بنابراین خطای <span class="ltr">±0.1 dB</span> در قرائت $Y$، تقریباً <span class="ltr">±0.12 dB</span> خطا در عدد نویز ایجاد می‌کند.</p>
+  <p>در حالت روشن، سطح کل ثبت‌شده در تصویرهای جلسه در حدود <span class="ltr">−50 dBFS</span> بود و از حد <span class="ltr">−10 dBFS</span> فاصله‌ی زیادی داشت. همچنین با افزایش تضعیف فرستنده از <span class="ltr">58.5</span> به <span class="ltr">78.5 dB</span>، سهم نویز اضافی تقریباً <span class="ltr">19.5 dB</span> کاهش یافت؛ این نتیجه با رفتار خطی مسیر در محدوده‌ی اندازه‌گیری سازگار است.</p>
+
+  <h3>۴-۳. بخش سوم: جاروب تک‌تن و P1dB</h3>
+  <p>در این بخش، بهره‌ی گیرنده روی <span class="ltr">40.2 dB</span> و فرکانس مرکزی روی <span class="ltr">448 MHz</span> تنظیم شد. توان ورودی هر گام از رابطه‌ی $P_\text{in}=-5.5-\text{tx\_atten}$ محاسبه شد.</p>
+  <div class="tbl"><table>
+    <caption>جدول ۳: نتایج جاروب تک‌تن در بهره‌ی <span class="ltr">40.2 dB</span></caption>
+    <thead><tr><th>تضعیف فرستنده (dB)</th><th>توان ورودی (dBm)</th><th>f<sub>1</sub> (dBFS)</th><th>سطح کل (dBFS)</th><th>بهره (dB)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">89.75</td><td class="n">−95.25</td><td class="n">−51</td><td class="n">−48</td><td class="n">44.25</td></tr>
+      <tr><td class="n">84.75</td><td class="n">−90.25</td><td class="n">−46</td><td class="n">−43</td><td class="n">44.25</td></tr>
+      <tr><td class="n">79.75</td><td class="n">−85.25</td><td class="n">−42</td><td class="n">−38</td><td class="n">43.25</td></tr>
+      <tr><td class="n">74.75</td><td class="n">−80.25</td><td class="n">−36</td><td class="n">−34</td><td class="n">44.25</td></tr>
+      <tr><td class="n">69.75</td><td class="n">−75.25</td><td class="n">−31</td><td class="n">−28</td><td class="n">44.25</td></tr>
+      <tr><td class="n">64.75</td><td class="n">−70.25</td><td class="n">−26</td><td class="n">−23</td><td class="n">44.25</td></tr>
+      <tr><td class="n">59.75</td><td class="n">−65.25</td><td class="n">−21</td><td class="n">−18</td><td class="n">44.25</td></tr>
+      <tr><td class="n">54.75</td><td class="n">−60.25</td><td class="n">−16</td><td class="n">−13</td><td class="n">44.25</td></tr>
+      <tr><td class="n">49.75</td><td class="n">−55.25</td><td class="n">−11</td><td class="n">−8</td><td class="n">44.25</td></tr>
+      <tr><td class="n">44.75</td><td class="n">−50.25</td><td class="n">−6</td><td class="n">−3</td><td class="n">44.25</td></tr>
+    </tbody></table></div>
+  <p>بهره‌ی سیگنال کوچک در اغلب نقاط حدود <span class="ltr">44.25 dB</span> باقی مانده است. در آخرین نقطه، سطح تن اصلی <span class="ltr">−6 dBFS</span> و سطح کل <span class="ltr">−3 dBFS</span> بود؛ بااین‌حال، افت یک‌دسی‌بلی بهره مشاهده نشد. به دلیل نزدیک‌شدن سطح کل به محدوده‌ی تمام‌مقیاس، جاروب در همین نقطه متوقف شد. بنابراین مقدار واقعی P1dB اندازه‌گیری نشده و فقط می‌توان نوشت:</p>
+  <div class="math-box">$$P_{1\text{dB}}&gt;-50.25\ \text{dBm}$$</div>
+  <p>این نتیجه به معنای آن نیست که P1dB دقیقاً برابر <span class="ltr">−50.25 dBm</span> است؛ این عدد صرفاً کران پایینِ بازه‌ی اندازه‌گیری‌شده است.</p>
+
+  <h3>۴-۴. بخش چهارم: آزمایش دوتنی و IIP3</h3>
+  <p>دو تن هم‌سطح در آفست‌های <span class="ltr">+300 kHz</span> و <span class="ltr">+400 kHz</span> اعمال شدند. توان ورودی هر تن از رابطه‌ی $P_\text{in}=-5.5-\text{tx\_atten}$ به دست آمد. میانگین دو محصول مرتبه‌ی سوم از دو نوارسنج $2f_1-f_2$ و $2f_2-f_1$ محاسبه شده است.</p>
+  <div class="tbl"><table>
+    <caption>جدول ۴: نتایج جاروب دوتنی در بهره‌ی <span class="ltr">40.2 dB</span></caption>
+    <thead><tr><th>tx_atten (dB)</th><th>P<sub>in</sub> هر تن (dBm)</th><th>f<sub>1</sub>/f<sub>2</sub> (dBFS)</th><th>2f<sub>1</sub>−f<sub>2</sub> (dBFS)</th><th>2f<sub>2</sub>−f<sub>1</sub> (dBFS)</th><th>Δ (dB)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">62.5</td><td class="n">−68.0</td><td class="n">−23.30</td><td class="n">−69.91</td><td class="n">−69.96</td><td class="n">46.6</td></tr>
+      <tr><td class="n">60.5</td><td class="n">−66.0</td><td class="n">−21.61</td><td class="n">−68.39</td><td class="n">−68.40</td><td class="n">46.8</td></tr>
+      <tr><td class="n">58.5</td><td class="n">−64.0</td><td class="n">−19.44</td><td class="n">−65.80</td><td class="n">−65.81</td><td class="n">46.4</td></tr>
+      <tr><td class="n">56.5</td><td class="n">−62.0</td><td class="n">−17.65</td><td class="n">−64.07</td><td class="n">−64.11</td><td class="n">46.4</td></tr>
+      <tr><td class="n">54.5</td><td class="n">−60.0</td><td class="n">−15.19</td><td class="n">−61.21</td><td class="n">−61.27</td><td class="n">46.1</td></tr>
+      <tr><td class="n">52.5</td><td class="n">−58.0</td><td class="n">−15.30</td><td class="n">−61.47</td><td class="n">−61.45</td><td>مشکوک</td></tr>
+      <tr><td class="n">50.5</td><td class="n">−56.0</td><td class="n">−11.90</td><td class="n">−58.01</td><td class="n">−58.06</td><td class="n">46.1</td></tr>
+      <tr><td class="n">48.5</td><td class="n">−54.0</td><td class="n">−10.45</td><td class="n">−56.47</td><td class="n">−56.52</td><td class="n">46.1</td></tr>
+    </tbody></table></div>
+  <p>ردیف مربوط به تضعیف <span class="ltr">52.5 dB</span> مشکوک است، زیرا با افزایش دو دسی‌بلی توان ورودی نسبت به ردیف <span class="ltr">54.5 dB</span>، سطح تن اصلی افزایش نیافته است. این نقطه از برازش شیب حذف شد. برازش خطی محصولات معتبر، شیب حدود <span class="ltr">0.99 dB/dB</span> و ضریب تعیین حدود <span class="ltr">0.995</span> به دست می‌دهد. این مقدار با شیب سهِ مورد انتظار برای محصولات مرتبه‌ی سوم تولیدشده در گیرنده سازگار نیست.</p>
+
+  <h3>۴-۴-۱. آزمون تشخیص محل تولید محصولات</h3>
+  <p>برای تشخیص منشأ محصولات، تضعیف فرستنده روی <span class="ltr">48.5 dB</span> ثابت نگه داشته و بهره‌ی گیرنده از <span class="ltr">40.2</span> به <span class="ltr">30.2 dB</span> کاهش داده شد. نتایج ثبت‌شده عبارت‌اند از:</p>
+  <div class="tbl"><table>
+    <caption>جدول ۵: آزمون منبع محصولات بین‌مدولاسیون</caption>
+    <thead><tr><th>بهره‌ی گیرنده (dB)</th><th>f<sub>1</sub> (dBFS)</th><th>میانگین محصول (dBFS)</th><th>Δ (dB)</th><th>IIP3<sub>app</sub> (dBm)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">40.2</td><td class="n">−9.74</td><td class="n">−56.16</td><td class="n">46.42</td><td class="n">−30.79</td></tr>
+      <tr><td class="n">30.2</td><td class="n">−20.03</td><td class="n">−66.64</td><td class="n">46.61</td><td class="n">−30.70</td></tr>
+    </tbody></table></div>
+  <p>با کاهش <span class="ltr">10 dB</span> بهره، سطح تن اصلی حدود <span class="ltr">10.29 dB</span> و سطح محصولات حدود <span class="ltr">10.48 dB</span> کاهش یافت؛ در نتیجه فاصله‌ی $\Delta$ تقریباً ثابت ماند. اگر محصولات در گیرنده تولید می‌شدند، انتظار می‌رفت با کاهش بهره‌ی گیرنده، مؤلفه‌های تولیدشده در گیرنده به شکل متفاوتی تغییر کنند. ثابت‌ماندن $\Delta$، همراه با شیب نزدیک یک در جاروب، نشان می‌دهد که محصولات غالباً از خود فرستنده آمده‌اند. بنابراین مقادیر $IIP3_\text{app}$ جدول صرفاً مقادیر ظاهری مربوط به محصولات منبع هستند و نباید به‌عنوان IIP3 گیرنده گزارش شوند. بر اساس سطح محصولات منبع، فقط می‌توان یک کران تقریبی برای گیرنده در نظر گرفت: $IIP3_\text{RX}\gtrsim-30.8$ dBm، که مقدار قطعی IIP3 نیست.</p>
+  <div class="aside"><p><b>نکته‌ی ثبت داده:</b> در اسکرین‌شات‌های آزمون منبع در زمان‌های حدود <span class="ltr">10:15–10:16</span>، فرکانس مرکزی <span class="ltr">434 MHz</span> دیده می‌شود؛ درحالی‌که فایل لاگ، بخش دوتنی را در <span class="ltr">448 MHz</span> ثبت کرده است. این ناسازگاری در فرکانس مرکزی در داده‌های جلسه وجود دارد و باید هنگام استناد به آزمون منبع در نظر گرفته شود.</p></div>
+
+  <h3>۴-۵. بخش پنجم: پاسخ فرکانسی آنتن</h3>
+  <p>پاسخ مسیر شامل دو آنتن در بازه‌ی <span class="ltr">400–3000 MHz</span>، با تضعیف فرستنده <span class="ltr">50 dB</span>، بهره‌ی گیرنده <span class="ltr">20 dB</span> و گام <span class="ltr">20 MHz</span> اندازه‌گیری شد. بیشینه‌ی پاسخ در <span class="ltr">2040 MHz</span> و برابر <span class="ltr">−35.69 dB</span> ثبت شد.</p>
+  <figure><a href="figs/fig01_antenna.png"><img src="figs/fig01_antenna.png" alt="پاسخ اندازه‌گیری‌شده‌ی مسیر دوآنتنه از ۴۰۰ تا ۳۰۰۰ مگاهرتز" loading="lazy"></a>
+    <figcaption>شکل ۱: پاسخ اندازه‌گیری‌شده‌ی مسیر دوآنتنه؛ خطوط افقی، سطوح سه و شش دسی‌بل پایین‌تر از قله را نشان می‌دهند.</figcaption></figure>
+  <div class="tbl"><table>
+    <caption>جدول ۶: فرکانس‌های قطع و پهنای باند پاسخ آنتن</caption>
+    <thead><tr><th>معیار</th><th>f<sub>L</sub> (MHz)</th><th>f<sub>H</sub> (MHz)</th><th>پهنای باند (MHz)</th></tr></thead>
+    <tbody>
+      <tr><td>افت <span class="ltr">3 dB</span> در مسیر دوآنتنه</td><td class="n">1997.0</td><td class="n">2121.4</td><td class="n">124.3</td></tr>
+      <tr><td>افت <span class="ltr">6 dB</span> در مسیر دوآنتنه</td><td class="n">1973.8</td><td class="n">2167.6</td><td class="n">193.8</td></tr>
+    </tbody></table></div>
+  <p>از آنجا که پاسخ اندازه‌گیری‌شده مربوط به مسیر شامل دو آنتن است، سطح بر حسب دسی‌بل تقریباً دو برابر پاسخ یک آنتن در نظر گرفته می‌شود. بنابراین سطح <span class="ltr">−6 dB</span> در پاسخ دوآنتنه، معادل افت <span class="ltr">−3 dB</span> برای یک آنتن است. از این رو هر دو معیار در جدول گزارش شده‌اند. به دلیل گام جاروب <span class="ltr">20 MHz</span>، فرکانس‌های قطع با درون‌یابی بین نقاط اندازه‌گیری به دست آمده‌اند و دقت آن‌ها در حد تقریبی <span class="ltr">±10 MHz</span> است.</p>
+  <p>علاوه بر قله‌ی اصلی در <span class="ltr">2040 MHz</span>، نواحی پاسخ نسبتاً قوی در حوالی <span class="ltr">900 MHz</span>، بازه‌ی تقریباً <span class="ltr">1.34–1.90 GHz</span> و حوالی <span class="ltr">2.38 GHz</span> دیده می‌شود. بنابراین پاسخ مسیر کاملاً تک‌باندی نیست. بااین‌حال، نمودار اندازه‌گیری‌شده پاسخ نسبی لینک است و نباید آن را مستقیماً بهره‌ی مطلق آنتن یا پارامتر <span class="ltr">S11</span> تلقی کرد.</p>
+</section>
+
+<section id="analysis">
+  <h2>۵. تحلیل‌های الزامی دستورکار</h2>
+  <h3>۵-۱. عدد نویز و حدود خطی‌بودن بر حسب بهره</h3>
+  <p>شکل ۲ عدد نویز اندازه‌گیری‌شده به روش <span class="ltr">Y-Factor</span> را در سه تنظیم بهره نشان می‌دهد. برای مقایسه، پیش‌بینی‌های مدل پیش‌گزارش نیز روی نمودار آمده‌اند. نقاط P1dB و IIP3 در نمودار، کران‌های به‌دست‌آمده در بهره‌ی <span class="ltr">40.2 dB</span> هستند، نه اندازه‌گیری دقیق این پارامترها.</p>
+  <figure><a href="figs/fig02_nf_vs_gain.png"><img src="figs/fig02_nf_vs_gain.png" alt="عدد نویز بر حسب بهره" loading="lazy"></a>
+    <figcaption>شکل ۲: عدد نویز بر حسب بهره و کران‌های اندازه‌گیری‌شده برای P1dB و IIP3.</figcaption></figure>
+  <p>بهترین عدد نویز در بین تنظیم‌های آزمایش‌شده، در بهره‌ی <span class="ltr">40.2 dB</span> و برابر <span class="ltr">11.91 dB</span> است. افزایش بهره از <span class="ltr">40.2</span> به <span class="ltr">49.6 dB</span> نه‌تنها بهبود ایجاد نکرد، بلکه عدد نویز حدود <span class="ltr">0.84 dB</span> بدتر شد. کاهش بهره از <span class="ltr">40.2</span> به <span class="ltr">29.7 dB</span> نیز عدد نویز را حدود <span class="ltr">6.46 dB</span> افزایش داد. بنابراین، بر اساس داده‌های موجود، بهره‌ی <span class="ltr">40.2 dB</span> بهترین نقطه‌ی کاری از نظر عدد نویز در میان سه مقدار آزمایش‌شده است.</p>
+  <p>بااین‌حال، چون P1dB فقط به‌صورت کران پایین و IIP3 به‌صورت کران تقریبی گزارش شده‌اند، محاسبه‌ی یک SFDR قطعی و تعیین نقطه‌ی بهینه‌ی نهایی بر مبنای مصالحه‌ی عدد نویز و خطی‌بودن ممکن نیست. همچنین داده‌ی بهره و پارامترهای خطی‌بودن تیم‌های دیگر در بسته‌ی ارسالی وجود ندارد؛ بنابراین مقایسه‌ی چهارتیمی مورد درخواست دستورکار قابل تکمیل نیست.</p>
+
+  <h3>۵-۲. منحنی خروجی بر حسب ورودی</h3>
+  <p>در شکل ۳، خروجی تک‌تن، تن‌های اصلی دوتنی و میانگین محصولات مرتبه‌ی سوم بر حسب توان ورودی نمایش داده شده‌اند. در جاروب تک‌تن، شیب برازش‌شده حدود <span class="ltr">1.006</span> است و بهره تا آخرین نقطه تقریباً ثابت باقی می‌ماند. ازاین‌رو نقطه‌ی P1dB در محدوده‌ی اندازه‌گیری دیده نشده است. در آزمایش دوتنی، شیب محصولات نزدیک یک است؛ خط مرجع با شیب سه فقط برای مقایسه‌ی رفتاری رسم شده است.</p>
+  <figure><a href="figs/fig03_out_vs_in.png"><img src="figs/fig03_out_vs_in.png" alt="منحنی خروجی بر حسب ورودی" loading="lazy"></a>
+    <figcaption>شکل ۳: منحنی خروجی بر حسب ورودی برای جاروب تک‌تن و آزمایش دوتنی. خط مرجع شیب سه، رفتار مورد انتظار محصولات مرتبه‌ی سوم تولیدشده در گیرنده را نشان می‌دهد.</figcaption></figure>
+
+  <h3>۵-۳. مقایسه‌ی روش مستقیم و روش Y-Factor</h3>
+  <p>در بهره‌ی <span class="ltr">40.2 dB</span>، روش مستقیم در فرکانس <span class="ltr">434 MHz</span> با فرض $G_{FS}=20$ dB، عدد نویز حدود <span class="ltr">25.01 dB</span> می‌دهد. روش <span class="ltr">Y-Factor</span> در فرکانس <span class="ltr">448 MHz</span> و با ENR مؤثر <span class="ltr">24.9 dB</span>، عدد نویز <span class="ltr">11.91 dB</span> را به دست می‌دهد. اختلاف عددی دو برآورد حدود <span class="ltr">13.10 dB</span> است.</p>
+  <figure><a href="figs/fig04_nf_methods.png"><img src="figs/fig04_nf_methods.png" alt="مقایسه‌ی دو روش اندازه‌گیری عدد نویز" loading="lazy"></a>
+    <figcaption>شکل ۴: مقایسه‌ی برآورد مستقیم و روش Y-Factor در بهره‌ی <span class="ltr">40.2 dB</span>.</figcaption></figure>
+  <p>این اختلاف را نباید صرفاً به خطای یکی از روش‌ها نسبت داد، زیرا دو اندازه‌گیری در فرکانس‌های متفاوت انجام شده‌اند و روش مستقیم به فرض کالیبراسیون مطلق $G_{FS}$ و پهنای باند معادل نویز وابسته است. در مقابل، روش <span class="ltr">Y-Factor</span> از نسبت توان نویز روشن و خاموش استفاده می‌کند و به کالیبراسیون مطلق dBFS به dBm وابسته نیست، اما به ENR منبع و خطی‌بودن گیرنده در حالت روشن نیاز دارد. با توجه به نبود تضعیف‌گر <span class="ltr">30 dB</span> و تخمینی‌بودن توان اسمی فرستنده، عدد <span class="ltr">Y-Factor</span> نیز باید با توجه به عدم‌قطعیت ENR تفسیر شود.</p>
+
+  <h3>۵-۴. کف نویز، محدوده‌ی دینامیکی و انتخاب بهره</h3>
+  <p>برای بهره‌ی <span class="ltr">40.2 dB</span>، با فرض ثابت‌بودن عدد نویز در پهنای باند <span class="ltr">10 kHz</span>، کف نویز ورودی برابر است با:</p>
+  <div class="math-box">$$N_\text{floor}=-174+11.91+10\log_{10}(10^4)\simeq-122.09\ \text{dBm}$$</div>
+  <p>از آنجا که P1dB از <span class="ltr">−50.25 dBm</span> بالاتر است، فاصله‌ی P1dB تا کف نویز در پهنای باند <span class="ltr">10 kHz</span> دست‌کم برابر است با:</p>
+  <div class="math-box">$$P_{1\text{dB}}-N_\text{floor}&gt;-50.25-(-122.09)=71.84\ \text{dB}$$</div>
+  <p>این مقدار، کران پایین فاصله‌ی تراکم تا کف نویز است و با SFDR یکسان نیست. چون IIP3 واقعی اندازه‌گیری نشده است، گزارش یک مقدار قطعی برای SFDR ممکن نیست. اگر کران تقریبی $IIP3_\text{RX}\gtrsim-30.8$ dBm پذیرفته شود، می‌توان تنها یک برآورد حدی و مشروط از SFDR در حدود <span class="ltr">60.9 dB</span> یا بیشتر به دست آورد؛ این عدد اندازه‌گیری مستقیم SFDR محسوب نمی‌شود.</p>
+</section>
+
+<section id="prediction">
+  <h2>۶. مقایسه‌ی پیش‌بینی و اندازه‌گیری</h2>
+  <p>در پیش‌گزارش، عدد نویز مدل گیرنده در بهره‌های <span class="ltr">30</span>، <span class="ltr">40</span> و <span class="ltr">50 dB</span> به ترتیب <span class="ltr">9.6</span>، <span class="ltr">6.5</span> و <span class="ltr">6.1 dB</span> پیش‌بینی شده بود. برای محاسبه‌ی خطای نسبی، به‌جای تقسیم مستقیم اختلاف دو مقدار دسی‌بلی، ضریب نویز خطی $F=10^{NF/10}$ مقایسه شده است:</p>
+  <div class="math-box">$$\varepsilon_F=\frac{|F_\text{meas}-F_\text{pred}|}{F_\text{pred}}\times100\%$$</div>
+  <div class="tbl"><table>
+    <caption>جدول ۷: مقایسه‌ی پیش‌بینی پیش‌گزارش و عدد نویز اندازه‌گیری‌شده</caption>
+    <thead><tr><th>بهره‌ی متناظر (dB)</th><th>NF<sub>pred</sub> (dB)</th><th>NF<sub>meas</sub> (dB)</th><th>اختلاف (dB)</th><th>خطای نسبی F</th></tr></thead>
+    <tbody>
+      <tr><td class="n">30 / 29.7</td><td class="n">9.6</td><td class="n">18.37</td><td class="n">+8.77</td><td class="n">653.8%</td></tr>
+      <tr><td class="n">40 / 40.2</td><td class="n">6.5</td><td class="n">11.91</td><td class="n">+5.41</td><td class="n">247.8%</td></tr>
+      <tr><td class="n">50 / 49.6</td><td class="n">6.1</td><td class="n">12.76</td><td class="n">+6.66</td><td class="n">363.2%</td></tr>
+    </tbody></table></div>
+  <p>اختلاف زیاد مدل و سخت‌افزار می‌تواند ناشی از ساده‌سازی مدل، تفاوت زنجیره‌ی آنالوگ و دیجیتال دستگاه واقعی، کالیبراسیون تقریبی ENR، نبود تضعیف‌گر <span class="ltr">30 dB</span> و تغییر ضریب میانگین‌گیری RMS باشد. از آنجا که مقدار جدید ضریب RMS ثبت نشده، سهم دقیق این عامل قابل تفکیک نیست.</p>
+  <p>در پیش‌گزارش، برای بهره‌ی <span class="ltr">40 dB</span> مقدار P1dB حدود <span class="ltr">−68 dBm</span> پیش‌بینی شده بود؛ در آزمایش واقعی تا <span class="ltr">−50.25 dBm</span> تراکم مشاهده نشد. بنابراین مقدار واقعی دست‌کم <span class="ltr">17.75 dB</span> بالاتر از پیش‌بینی مدل قرار دارد، اما چون نقطه‌ی تراکم در آزمایش به دست نیامده، این اختلاف یک کران است و نه خطای نسبی قطعی. برای IIP3 نیز به دلیل غالب‌بودن محصولات فرستنده، مقایسه‌ی عددی معتبر با پیش‌بینی مدل ممکن نیست.</p>
+  <p>در پیش‌گزارش، شبیه‌سازی پاسخ فرکانسی بازه‌ی تقریبی <span class="ltr">808.5–1791.5 MHz</span> را پیش‌بینی می‌کرد؛ در اندازه‌گیری واقعی، قله‌ی اصلی مسیر دوآنتنه در <span class="ltr">2040 MHz</span> و بازه‌ی <span class="ltr">3 dB</span> آن از <span class="ltr">1997.0</span> تا <span class="ltr">2121.4 MHz</span> به دست آمد. این دو نتیجه مستقیماً هم‌ارز نیستند، زیرا داده‌ی آزمایش پاسخ نسبی مسیر شامل دو آنتن و محیط آزمایشگاه است، درحالی‌که پیش‌بینی از مدل شبیه‌سازی‌شده‌ی آنتن به دست آمده است.</p>
+</section>
+
+<section id="questions">
+  <h2>۷. پاسخ پرسش‌های دستورکار</h2>
+  <p class="q">پرسش ۱: روش مستقیم به چه کمیت‌هایی نیاز دارد که روش Y-Factor به آن‌ها نیاز ندارد؟</p>
+  <p>روش مستقیم برای تبدیل سطح دیجیتال به توان مطلق به ضریب کالیبراسیون $G_{FS}$ و برای تبدیل توان نویز به چگالی طیفی به پهنای باند معادل نویز $B_n$ نیاز دارد. روش <span class="ltr">Y-Factor</span> از نسبت توان نویز در دو حالت روشن و خاموش استفاده می‌کند و بهره و پهنای باند مشترک در این نسبت حذف می‌شوند. این روش به ENR معتبر منبع و ثابت‌بودن بهره و خطی‌بودن گیرنده نیاز دارد.</p>
+
+  <p class="q">پرسش ۲: چرا $Y$ نباید خیلی کوچک یا خیلی بزرگ باشد؟</p>
+  <p>اگر $Y$ به یک نزدیک باشد، اختلاف توان روشن و خاموش کوچک می‌شود و خطای کوچک قرائت، خطای بزرگی در عدد نویز ایجاد می‌کند. اگر $Y$ بیش از حد بزرگ باشد، ممکن است گیرنده در حالت روشن متراکم شود و نسبت اندازه‌گیری‌شده دیگر رابطه‌ی خطی مورد نیاز را نشان ندهد. در آزمایش حاضر، کوچک‌ترین مقدار $Y$ برابر <span class="ltr">7.4 dB</span> بود و خطای <span class="ltr">±0.1 dB</span> در آن حدود <span class="ltr">±0.12 dB</span> خطا در عدد نویز ایجاد می‌کند.</p>
+
+  <p class="q">پرسش ۳: در نقطه‌ی تراکم، سطح خروجی چند dBFS بود و عامل محدودکننده چه بود؟</p>
+  <p>در آزمایش حاضر نقطه‌ی تراکم یک‌دسی‌بلی مشاهده نشد. آخرین نقطه‌ی اندازه‌گیری‌شده دارای <span class="ltr">f₁ = −6 dBFS</span> و سطح کل <span class="ltr">−3 dBFS</span> بود. نزدیک‌شدن سطح کل به تمام‌مقیاس نشان می‌دهد که مبدل آنالوگ به دیجیتال می‌تواند عامل محدودکننده‌ی بعدی باشد، اما چون جاروب پیش از مشاهده‌ی افت بهره متوقف شد، مقدار خروجی دقیق در نقطه‌ی تراکم قابل گزارش نیست.</p>
+
+  <p class="q">پرسش ۴: شیب اندازه‌گیری‌شده‌ی محصولات چقدر بود و IIP3 چه اعتباری دارد؟</p>
+  <p>برازش خطی داده‌های معتبر دوتنی، شیب حدود <span class="ltr">0.99 dB/dB</span> را نشان می‌دهد. این مقدار به شیب یک نزدیک است و با شیب سه مورد انتظار برای تولید محصولات مرتبه‌ی سوم در گیرنده تفاوت دارد. آزمون کاهش بهره نیز نشان داد که تن اصلی و محصولات تقریباً به یک اندازه کاهش می‌یابند و فاصله‌ی آن‌ها ثابت می‌ماند. بنابراین محصولات غالباً در فرستنده ایجاد شده‌اند و مقدار IIP3 حاصل از این محصولات معتبر نیست.</p>
+
+  <p class="q">پرسش ۵: مقدار $IIP3-P_{1\text{dB}}$ را با <span class="ltr">9.6 dB</span> مقایسه کنید. چرا تراکم در آزمایش دوتنی زودتر آغاز می‌شود؟</p>
+  <p>در این آزمایش، نه P1dB دقیق اندازه‌گیری شد و نه IIP3 معتبر به دست آمد؛ بنابراین محاسبه‌ی تجربی $IIP3-P_{1\text{dB}}$ و مقایسه‌ی عددی آن با <span class="ltr">9.6 dB</span> ممکن نیست. مقدار <span class="ltr">9.6 dB</span> برای مدل ساده‌ی غیرخطی مرتبه‌ی سوم به دست می‌آید و برای گیرنده‌ای که محدودیت آن از برش مبدل ناشی می‌شود قانون عمومی نیست. در تحریک دوتنی، دو موج می‌توانند در لحظه هم‌فاز شوند و دامنه‌ی لحظه‌ای مجموع به دو برابر دامنه‌ی هر تن برسد؛ در نتیجه قله‌ی سیگنال نسبت به هر تن منفرد حدود <span class="ltr">6 dB</span> بالاتر است و حاشیه‌ی سرریز مبدل زودتر مصرف می‌شود.</p>
+
+  <p class="q">پرسش ۶: عدد نویز و P1dB با چه آهنگی بر حسب بهره تغییر می‌کنند؟</p>
+  <p>برای داده‌های خود تیم، با افزایش بهره از <span class="ltr">29.7</span> به <span class="ltr">40.2 dB</span> عدد نویز از <span class="ltr">18.37</span> به <span class="ltr">11.91 dB</span> کاهش یافت؛ یعنی حدود <span class="ltr">6.46 dB</span> بهبود در برابر <span class="ltr">10.5 dB</span> افزایش بهره. اما با افزایش بهره از <span class="ltr">40.2</span> به <span class="ltr">49.6 dB</span>، عدد نویز حدود <span class="ltr">0.84 dB</span> بدتر شد. بنابراین روند عدد نویز خطی و یکنواخت نیست. برای بررسی آهنگ تغییر P1dB باید آن را در چند بهره اندازه‌گیری کرد؛ در داده‌های حاضر فقط یک کران برای بهره‌ی <span class="ltr">40.2 dB</span> داریم. داده‌ی سه تیم دیگر نیز در بسته‌ی ارسالی موجود نیست.</p>
+
+  <p class="q">پرسش ۷: در کدام بهره فاصله‌ی P1dB تا کف نویز بیشترین است و کدام بهره انتخاب می‌شود؟</p>
+  <p>برای پاسخ قطعی باید P1dB در تمام بهره‌ها اندازه‌گیری شود؛ چنین داده‌ای در این جلسه موجود نیست. بااین‌حال، از نظر عدد نویز، بهره‌ی <span class="ltr">40.2 dB</span> بهترین نتیجه را در بین سه تنظیم آزمایش‌شده دارد. از آنجا که افزایش بهره تا <span class="ltr">49.6 dB</span> عدد نویز را بهتر نکرده و می‌تواند حاشیه‌ی دینامیکی را کاهش دهد، بهره‌ی <span class="ltr">40.2 dB</span> انتخاب موقت مناسب‌تری است، اما تعیین بیشترین فاصله‌ی واقعی P1dB تا کف نویز نیازمند اندازه‌گیری تک‌تن در بهره‌های دیگر است.</p>
+
+  <p class="q">پرسش ۸: چرا افزایش بهره‌ی گیرنده همیشه حساسیت را بهتر نمی‌کند؟</p>
+  <p>در بهره‌های کم، نویز مبدل و طبقات بعدی پس از ارجاع به ورودی سهم بیشتری در عدد نویز دارند؛ افزایش بهره‌ی طبقات پیشین این سهم را کاهش می‌دهد. اما پس از غالب‌شدن نویز طبقه‌ی ورودی، افزایش بیشتر بهره بهبود محسوسی در عدد نویز ایجاد نمی‌کند و در عوض حاشیه‌ی سیگنال تا تمام‌مقیاس مبدل را کاهش می‌دهد. داده‌های ما این رفتار را نشان می‌دهد: افزایش بهره از <span class="ltr">29.7</span> به <span class="ltr">40.2 dB</span> عدد نویز را <span class="ltr">6.46 dB</span> بهتر کرد، ولی افزایش بعدی تا <span class="ltr">49.6 dB</span> عدد نویز را حدود <span class="ltr">0.84 dB</span> بدتر کرد. پس افزایش بهره پس از یک نقطه‌ی بهینه لزوماً حساسیت را بهبود نمی‌دهد.</p>
+</section>
+
+<section id="limits">
+  <h2>۸. منابع خطا و محدودیت‌های آزمایش</h2>
+  <p>مهم‌ترین محدودیت‌ها و عوامل مؤثر بر عدم‌قطعیت نتایج عبارت‌اند از:</p>
+  <ol class="limits">
+    <li><b>نبود تضعیف‌گر <span class="ltr">30 dB</span>:</b> مسیر TX به RX مستقیم بسته شد و روابط توان با اصلاح مربوط به نبود تضعیف‌گر استفاده شدند. توان‌های ورودی برآورد اسمی هستند و اندازه‌گیری مرجع مستقل ندارند.</li>
+    <li><b>تغییر ضریب میانگین‌گیری RMS:</b> مقدار این ضریب به دستور دستیار آموزشی تغییر کرد، اما مقدار عددی جدید در فایل‌های موجود ثبت نشده است. بنابراین تکرار دقیق پردازش ممکن نیست.</li>
+    <li><b>شرایط بخش اول:</b> طبق لاگ جلسه، کابل فرستنده در بخش نویز دستگاه متصل بود، هرچند خروجی فرستنده خاموش بود. این وضعیت دقیقاً با شرط ورودی کاملاً باز در دستورکار یکسان نیست.</li>
+    <li><b>تفاوت فرکانس:</b> بخش اول در <span class="ltr">434 MHz</span> و بخش‌های دوم تا چهارم طبق لاگ در <span class="ltr">448 MHz</span> انجام شده‌اند؛ بنابراین مقایسه‌ی دو روش عدد نویز، مقایسه‌ای در دو فرکانس متفاوت است.</li>
+    <li><b>تعداد فرکانس‌های روش Y-Factor:</b> به گفته‌ی دستیار آموزشی، فقط یک فرکانس برای بخش دوم لازم بوده است؛ بنابراین داده‌ای از فرکانس‌های دیگر ثبت نشده است.</li>
+    <li><b>محصولات فرستنده در آزمون دوتنی:</b> محصولات منبع مانع مشاهده‌ی مستقل محصولات تولیدشده در گیرنده شدند؛ در نتیجه IIP3 واقعی قابل استخراج نیست.</li>
+    <li><b>داده‌ی تیم‌های دیگر و چالش امتیازی:</b> فایل‌های مربوط به بهره‌ی اختصاصی تیم و داده‌ی حداقل سه تیم دیگر در بسته‌ی ارسالی وجود ندارند؛ مقایسه‌ی بین‌تیمی و تکمیل جدول چالش ممکن نیست.</li>
+    <li><b>تفکیک‌پذیری جاروب آنتن:</b> گام <span class="ltr">20 MHz</span> باعث می‌شود فرکانس‌های قطع حاصل از درون‌یابی، دقت محدودی داشته باشند. افزون بر این، پاسخ اندازه‌گیری‌شده مربوط به لینک دوآنتنه و محیط آزمایشگاه است، نه اندازه‌گیری مستقل بهره یا <span class="ltr">S11</span> یک آنتن.</li>
+  </ol>
+</section>
+
+<section id="conclusion">
+  <h2>۹. نتیجه‌گیری</h2>
+  <p>در روش <span class="ltr">Y-Factor</span>، بهترین عدد نویز اندازه‌گیری‌شده در بهره‌ی <span class="ltr">40.2 dB</span> برابر <span class="ltr">11.91 dB</span> بود. در بهره‌ی <span class="ltr">29.7 dB</span> نویز به‌طور محسوسی افزایش یافت و در بهره‌ی <span class="ltr">49.6 dB</span> بهبود بیشتری حاصل نشد. این نتایج نشان می‌دهد که انتخاب بهره باید با توجه هم‌زمان به نویز و حاشیه‌ی دینامیکی انجام شود.</p>
+  <p>در جاروب تک‌تن، تا توان ورودی <span class="ltr">−50.25 dBm</span> افت یک‌دسی‌بلی بهره مشاهده نشد؛ بنابراین P1dB فقط به‌صورت کران پایین گزارش شد. در آزمایش دوتنی، شیب محصولات نزدیک یک و فاصله‌ی تن تا محصول تقریباً ثابت بود. آزمون کاهش بهره نیز منشأ غالب محصولات را فرستنده نشان داد؛ ازاین‌رو IIP3 واقعی گیرنده از این داده‌ها قابل استخراج نیست. در اندازه‌گیری آنتن، قله‌ی اصلی مسیر دوآنتنه در <span class="ltr">2040 MHz</span> و پهنای باند <span class="ltr">3 dB</span> برابر <span class="ltr">124.3 MHz</span> به دست آمد.</p>
+  <p>در مجموع، بهره‌ی <span class="ltr">40.2 dB</span> از نظر عدد نویز بهترین تنظیم مشاهده‌شده در این آزمایش بود؛ اما برای تعیین نقطه‌ی کاری بهینه بر مبنای SFDR، لازم است P1dB در چند بهره اندازه‌گیری شود، محصولات تولیدشده در خود گیرنده از محصولات فرستنده تفکیک شوند و داده‌های تیم‌های دیگر نیز در دسترس قرار گیرد.</p>
+</section>
+
+<section id="ai">
+  <h2>۱۰. اعلام استفاده از هوش مصنوعی</h2>
+  <p>در این آزمایش از دستیار هوش مصنوعی Claude به‌عنوان ابزار کمکی استفاده شد: در طول جلسه برای راهنمایی گام‌به‌گام اجرای بخش‌ها، رفع خطای اجرای برنامه‌ها و محاسبه‌های فوری مانند $Y$ و عدد نویز؛ و پس از جلسه برای سازمان‌دهی داده‌های ثبت‌شده، تهیه‌ی نمودار پاسخ آنتن، بازبینی محاسبات عددی، رسم نمودارها، بهبود نگارش گزارش و تهیه‌ی نسخه‌ی وب این گزارش. اعضای تیم همه‌ی محاسبات، تحلیل‌ها و نتیجه‌گیری‌ها را پیش از تحویل بازبینی کرده‌اند و مسئولیت نسخه‌ی نهایی گزارش بر عهده‌ی اعضای تیم است.</p>
+</section>
+
+<section id="refs">
+  <h2>۱۱. منابع</h2>
+  <ol>
+    <li class="ltr" style="text-align:left">D. M. Pozar, <i>Microwave Engineering</i>, 4th ed. Wiley, 2012.</li>
+    <li class="ltr" style="text-align:left">Keysight Technologies, “Noise Figure Measurement Accuracy: The Y-Factor Method,” Application Note.</li>
+    <li class="ltr" style="text-align:left">B. Razavi, <i>RF Microelectronics</i>, 2nd ed. Prentice Hall, 2012.</li>
+    <li class="ltr" style="text-align:left">GNU Radio Project, <i>GNU Radio Wiki: Block Documentation</i>, <a href="https://wiki.gnuradio.org">https://wiki.gnuradio.org</a>.</li>
+    <li>آزمایشگاه رادیوی نرم‌افزارپذیر، دانشگاه صنعتی شریف، «آزمایش ۲: عدد نویز و پارامترهای RF»، دستورکار آزمایش، ۱۴۰۵.</li>
+    <li>تیم <span class="ltr">ersa</span>، «<a href="prelab.html">گزارش پیش از جلسه‌ی آزمایش ۲</a>»، ۱۴۰۵.</li>
+  </ol>
+</section>
+
+<section id="appendix">
+  <h2>پیوست: تصاویر منتخب از محیط اندازه‌گیری</h2>
+  <p>تصاویر زیر نمونه‌هایی از طیف ثبت‌شده، تنظیمات آزمون دوتنی و جاروب نهایی پاسخ فرکانسی هستند. جدول‌های عددی گزارش از فایل‌های CSV و لاگ جلسه استخراج شده‌اند؛ تصاویر برای مستندسازی شرایط اندازه‌گیری درج شده‌اند.</p>
+  <figure><a href="figs/fig05_device_noise.jpg"><img src="figs/fig05_device_noise.jpg" alt="طیف خروجی گیرنده در اندازه‌گیری نویز دستگاه" loading="lazy"></a>
+    <figcaption>شکل ۵: طیف خروجی گیرنده در اندازه‌گیری نویز دستگاه؛ کف نویز و مؤلفه‌ی باریک نزدیک فرکانس صفر قابل مشاهده است.</figcaption></figure>
+  <figure><a href="figs/fig06_yfactor.jpg"><img src="figs/fig06_yfactor.jpg" alt="طیف در اندازه‌گیری Y-Factor" loading="lazy"></a>
+    <figcaption>شکل ۶: نمونه‌ای از طیف ثبت‌شده در بخش اندازه‌گیری نویز به روش Y-Factor.</figcaption></figure>
+  <figure><a href="figs/fig07_single_tone.jpg"><img src="figs/fig07_single_tone.jpg" alt="طیف و نوارسنج‌ها در جاروب تک‌تن" loading="lazy"></a>
+    <figcaption>شکل ۷: نمایش طیف و نوارسنج‌ها در زمان انجام جاروب تک‌تن.</figcaption></figure>
+  <figure><a href="figs/fig08_two_tone_start.jpg"><img src="figs/fig08_two_tone_start.jpg" alt="تنظیمات آغاز آزمایش دوتنی" loading="lazy"></a>
+    <figcaption>شکل ۸: تنظیمات آغاز آزمایش دوتنی: تضعیف فرستنده <span class="ltr">62.5 dB</span> و بهره‌ی گیرنده <span class="ltr">40.2 dB</span>.</figcaption></figure>
+  <figure><a href="figs/fig09_source_test_40.jpg"><img src="figs/fig09_source_test_40.jpg" alt="آزمون منبع در بهره‌ی ۴۰٫۲" loading="lazy"></a>
+    <figcaption>شکل ۹: آزمون منبع محصولات در بهره‌ی گیرنده‌ی <span class="ltr">40.2 dB</span>.</figcaption></figure>
+  <figure><a href="figs/fig10_source_test_30.jpg"><img src="figs/fig10_source_test_30.jpg" alt="آزمون منبع در بهره‌ی ۳۰٫۲" loading="lazy"></a>
+    <figcaption>شکل ۱۰: تکرار آزمون منبع پس از کاهش بهره‌ی گیرنده به <span class="ltr">30.2 dB</span>.</figcaption></figure>
+  <figure><a href="figs/fig11_antenna_sweep.jpg"><img src="figs/fig11_antenna_sweep.jpg" alt="جاروب نهایی پاسخ فرکانسی آنتن" loading="lazy"></a>
+    <figcaption>شکل ۱۱: نمایش نهایی جاروب پاسخ فرکانسی مسیر آنتن در بازه‌ی <span class="ltr">400–3000 MHz</span>.</figcaption></figure>
+</section>
+
+<section id="review">
+  <h2>نظرات داوری همتا</h2>
+  <p>داوران همتا لطفاً نظرات خود را در این بخش ثبت کنند.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo="ersa-sdr/ersa-sdr.github.io"
+      data-repo-id="REPO_ID"
+      data-category="Announcements"
+      data-category-id="CATEGORY_ID"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="0"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="fa"
+      crossorigin="anonymous"
+      async></script>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Team ERSA · SDR Lab, Sharif University of Technology</div>
+</footer>
+</body>
+</html>
