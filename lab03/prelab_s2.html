@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌گزارش آزمایش ۳، بخش دوم | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۳</p>
+  <h1>پیش‌گزارش آزمایش ۳، بخش دوم: رادیو FM استریو و داده‌ی RDS</h1>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: امیرمهدی میرعلیاری، محمد محمدیان</span></div>
+  <ul class="files">
+    <li><a href="prelab_s2.pdf">prelab_s2.pdf</a><span class="note">نسخه‌ی کامل با همه‌ی محاسبه‌ها</span></li>
+    <li><a href="files/prelab_tex.zip">prelab_tex.zip</a><span class="note">فایل‌های LaTeX و شکل</span></li>
+    <li><a href="prelab_s1.html">prelab_s1.html</a><span class="note">پیش‌گزارش بخش اول</span></li>
+  </ul>
+  <div class="aside"><p><b>درباره‌ی این گزارش.</b> پایه‌ی کار منبع جلسه‌ی دوم است (فصل دریافت FM و RDS در کتاب PySDR و بخش باند پایه‌ی استریو در دستورکار). فلوگراف گیرنده‌ی <code>lab02_stereo_rds_rx</code> بلوک به بلوک دنبال شده و جدول طراحی با عددهای همین فلوگراف چک شده است. این بار شبیه‌سازی نداریم و همه‌ی کار تحلیلی است.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۱: مسیر سیگنال از آشکارساز تا نام ایستگاه</h2>
+  <p>خروجی آشکارساز FM با نرخ ۲۴۰ کیلوهرتز همان سیگنال مرکب MPX است:</p>
+  <div class="math-box">$$m(t)=0.9\Big[\tfrac{L+R}{2}+\tfrac{L-R}{2}\sin(2\omega_pt)\Big]+0.1\sin(\omega_pt)+m_\text{RDS}(t)$$</div>
+  <figure><img src="figs/s2_chain.png" alt="signal chain"><figcaption>مسیر سیگنال در فلوگراف گیرنده‌ی جلسه‌ی دوم</figcaption></figure>
+  <h3>شاخه‌ی پایلوت</h3>
+  <ul>
+    <li><b>فیلتر میان‌گذر پایلوت:</b> فیلتر مختلط خیلی باریک (۱۸٫۹۸ تا ۱۹٫۰۲ کیلوهرتز) که فقط پایلوت را نگه می‌دارد.</li>
+    <li><b>بازسازی حامل با حلقه‌ی قفل فاز:</b> به پایلوت قفل می‌شود و موجی با دامنه‌ی ثابت می‌دهد، حتی اگر پایلوت واقعی نویزی باشد.</li>
+    <li><b>دو برابر کردن فرکانس:</b> خروجی حلقه در خودش ضرب و بخش موهومی آن برداشته می‌شود؛ نتیجه حامل ۳۸ کیلوهرتز هم‌فاز با پایلوت است. لازم است چون این حامل در فرستنده حذف شده (DSB-SC).</li>
+  </ul>
+  <h3>شاخه‌ی صدا</h3>
+  <ul>
+    <li><b>تأخیر:</b> فیلتر پایلوت ۲۸۹ نمونه تأخیر دارد؛ MPX هم همین‌قدر عقب می‌افتد تا حامل و سیگنال هم‌زمان به ضرب‌کننده برسند.</li>
+    <li><b>شاخه‌ی جمع:</b> پایین‌گذر ۱۵ کیلوهرتز و کاهش نرخ ۵ برابر؛ خروجی L+R با نرخ ۴۸ کیلوهرتز.</li>
+    <li><b>شاخه‌ی تفاضل:</b> ضرب در حامل ۳۸ کیلوهرتز (باند ۲۳ تا ۵۳ به باند پایه می‌آید)، بعد همان پایین‌گذر با بهره‌ی ‎−2.1‎. علامت منفی برای جابه‌جایی ۹۰ درجه‌ی خروجی حلقه است و عدد ۲ برای اینکه ضرب دو سینوسی نصف دامنه را می‌دهد (مقدار نظری ‎−2‎).</li>
+    <li><b>ماتریس و تأکیدزدایی:</b> $L=S+D$ و $R=S-D$، بعد فیلتر تأکیدزدایی ۵۰ میکروثانیه (مقدار ایران) برای هر کانال.</li>
+  </ul>
+  <h3>شاخه‌ی RDS</h3>
+  <ul>
+    <li><b>جابه‌جایی ۵۷ کیلوهرتز</b> به صفر، پایین‌گذر ۷٫۵ کیلوهرتز و کاهش نرخ به ۲۴ کیلوهرتز.</li>
+    <li><b>تغییر نرخ ۱۹ به ۲۴</b> تا نرخ ۱۹ کیلوهرتز شود و هر بیت دقیقاً ۱۶ نمونه.</li>
+    <li><b>فیلتر منطبق دوفازی و کنترل بهره:</b> هر بیت یک نماد منچستر است؛ فیلتر از تفاضل دو فیلتر RRC با فاصله‌ی نصف بیت ساخته شده.</li>
+    <li><b>همگام‌سازی زمان</b> لحظه‌ی درست نمونه‌برداری را پیدا می‌کند؛ <b>گیرنده‌ی BPSK</b> خطای فاز را حذف و بیت را تصمیم می‌گیرد.</li>
+    <li><b>رمزگشای تفاضلی</b> مشکل قفل برعکس (۱۸۰ درجه) را حل می‌کند.</li>
+    <li><b>رمزگشا و تجزیه‌گر RDS:</b> مرز بلوک‌های ۲۶ بیتی را با کلمه‌ی جابه‌جایی پیدا می‌کند، کنترل خطا را چک می‌کند، شناسه‌ی برنامه (PI) را از بلوک اول و دو حرف نام ایستگاه (PS) را از بلوک چهارم گروه‌های نوع صفر می‌خواند. بعد از چهار گروه سالم، نام کامل نمایش داده می‌شود.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>تکلیف ۲: پرسش‌های نظری</h2>
+  <h3>پرسش ۱: خطوط طیفی MPX</h3>
+  <p>با $L=\cos(2\pi\cdot1000t)$ و $R=0$:</p>
+  <div class="math-box">$$m(t)=0.45\cos\omega_1t+0.45\cos\omega_1t\,\sin2\omega_pt+0.1\sin\omega_pt$$</div>
+  <div class="tbl"><table><thead><tr><th>فرکانس (kHz)</th><th>دامنه</th><th>از کجا</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">0.45</td><td>L+R</td></tr>
+    <tr><td class="n">19</td><td class="n">0.10</td><td>پایلوت</td></tr>
+    <tr><td class="n">37</td><td class="n">0.225</td><td>باند کناری پایین L−R</td></tr>
+    <tr><td class="n">39</td><td class="n">0.225</td><td>باند کناری بالای L−R</td></tr>
+    <tr><td class="n">38</td><td class="n">0</td><td>حامل حذف‌شده</td></tr>
+  </tbody></table></div>
+  <div class="result"><p>جمع دامنه‌ها ۱ است، یعنی با یک کانال روشن سیگنال درست به بیشینه‌ی انحراف می‌رسد.</p></div>
+
+  <h3>پرسش ۲: خطای فاز حامل و جداسازی استریو</h3>
+  <p>اگر حامل گیرنده $2\sin(2\omega_pt+\phi)$ باشد، بعد از ضرب و پایین‌گذر $D=(L-R)\cos\phi$ می‌شود و در ماتریس:</p>
+  <div class="math-box">$$L_\text{out}=\tfrac12[(1+\cos\phi)L+(1-\cos\phi)R],\quad \text{Sep}=20\log_{10}\frac{1+\cos\phi}{1-\cos\phi}$$</div>
+  <div class="tbl"><table><thead><tr><th>خطای فاز</th><th>جداسازی (dB)</th></tr></thead><tbody>
+    <tr><td class="n">5°</td><td class="n">54.4</td></tr>
+    <tr><td class="n">10°</td><td class="n">42.3</td></tr>
+    <tr><td class="n">20°</td><td class="n">30.1</td></tr>
+  </tbody></table></div>
+  <p>خطای فاز پایلوت بعد از دو برابر شدن فرکانس، دو برابر می‌شود: $\phi_{38}=2\phi_p$.</p>
+  <div class="result"><p>یک نمونه خطا در بلوک تأخیر یعنی ۵۷ درجه خطا در حامل ۳۸ کیلوهرتز و جداسازی فقط حدود ۱۰٫۶ دسی‌بل. پس مقدار تأخیر باید دقیق باشد.</p></div>
+
+  <h3>پرسش ۳: تأکیدزدایی</h3>
+  <div class="tbl"><table><thead><tr><th>ثابت زمانی</th><th>f₁ (Hz)</th><th>تضعیف در ۱۰ کیلوهرتز (dB)</th></tr></thead><tbody>
+    <tr><td class="n">50 µs</td><td class="n">3183</td><td class="n">−10.4</td></tr>
+    <tr><td class="n">75 µs</td><td class="n">2122</td><td class="n">−13.7</td></tr>
+  </tbody></table></div>
+  <p>اگر فرستنده ۵۰ و گیرنده ۷۵ میکروثانیه باشد، سطح در ۱، ۳ و ۱۰ کیلوهرتز به ترتیب حدود ۰٫۵، ۲٫۰ و ۳٫۳ دسی‌بل کم می‌شود و در فرکانس‌های بالا به ۳٫۵ دسی‌بل می‌رسد.</p>
+  <div class="result"><p>صدا کمی گرفته و کم‌زیر می‌شود ولی خراب نمی‌شود. ایران ۵۰ میکروثانیه است و پیش‌فرض گنورادیو ۷۵؛ باید عوضش کنیم.</p></div>
+
+  <h3>پرسش ۴: ساختار RDS</h3>
+  <ul>
+    <li>نرخ بیت $57000/48=1187.5$ بیت بر ثانیه؛ هر گروه $104/1187.5=87.6$ میلی‌ثانیه، یعنی ۱۱٫۴ گروه در ثانیه.</li>
+    <li>نام هشت‌حرفی در چهار گروه نوع صفر می‌آید: دست‌کم ۰٫۳۵ ثانیه. در عمل به خاطر گروه‌های دیگر و گروه‌های خراب، یک تا چند ثانیه.</li>
+    <li>کد تفاضلی برای این است که گیرنده‌ی BPSK ممکن است ۱۸۰ درجه برعکس قفل شود؛ با اطلاعات در «تغییر» بیت‌ها، برعکس شدن همه‌ی بیت‌ها اثری ندارد.</li>
+  </ul>
+
+  <h3>پرسش ۵: نویز در باند پایه</h3>
+  <div class="math-box">$$10\log_{10}\frac{57^2}{1^2}=35.1\ \text{dB}\qquad(19\text{ kHz}: 25.6,\ \ 38\text{ kHz}: 31.6)$$</div>
+  <p>با انتگرال $\int f^2df$: صدای استریو حدود ۱۶ دسی‌بل پرنویزتر از مونوست. RDS هم نویز بیشتری دارد و هم انحراف کمی (حدود ۲ کیلوهرتز در برابر ۶۷٫۵)، پس نسبت سیگنال به نویزش حدود ۴۲ دسی‌بل کمتر از مونوست؛ ولی چون دیجیتال است، با حدود ۱۰ دسی‌بل هم کار می‌کند.</p>
+  <div class="result"><p>با کم شدن سیگنال: اول RDS قطع می‌شود، تقریباً هم‌زمان استریو پرنویز می‌شود، و مونو از همه دیرتر از بین می‌رود.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۳: جدول طراحی</h2>
+  <div class="tbl"><table><thead><tr><th>کمیت</th><th>مقدار</th><th>دلیل</th></tr></thead><tbody>
+    <tr><td>حدود فاز بر نمونه‌ی PLL پایلوت</td><td>بیشینه ۰٫۴۹۷۹، کمینه ۰٫۴۹۶۹ رادیان بر نمونه</td><td>$2\pi\times19020/240000$ و $2\pi\times18980/240000$، یعنی ۱۹ کیلوهرتز ±۲۰ هرتز. خطای تنظیم RF پایلوت را جابه‌جا نمی‌کند. پهنای حلقه‌ی ۰٫۰۰۱ یعنی $B_L\approx254$ هرتز.</td></tr>
+    <tr><td>تأخیر فیلتر پایلوت و مقدار Delay</td><td>۵۷۹ ضریب، تأخیر ۲۸۹ نمونه (۱٫۲ میلی‌ثانیه)</td><td>گذار ۱ کیلوهرتز: تقریب دستورکار ۷۹۲ و فرمول گنورادیو ۵۷۹ ضریب. فیلتر فاز خطی است، پس تأخیر $(N-1)/2=289$.</td></tr>
+    <tr><td>فیلترهای L+R و L−R</td><td>قطع ۱۵، گذار ۲ کیلوهرتز، ۲۸۹ تا ۳۹۶ ضریب، کاهش نرخ ۵</td><td>صدا تا ۱۵ بماند، پایلوت ۱۹ حذف شود. بعد از کاهش به ۴۸ کیلوهرتز تاخوردگی نداریم. دو فیلتر یکسان‌اند تا تأخیرشان برابر باشد.</td></tr>
+    <tr><td>نرخ‌های شاخه‌ی RDS</td><td>۲۴۰ → ۲۴ → ۱۹ کیلوهرتز، ۱۶ نمونه در هر بیت</td><td>پایین‌گذر ۷٫۵ کیلوهرتز و کاهش ۱۰؛ بعد ۱۹/۲۴؛ $19000/1187.5=16$.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>تکلیف ۴: جدول پیش‌بینی</h2>
+  <div class="tbl"><table><thead><tr><th>ردیف</th><th>کمیت</th><th>پیش‌بینی</th><th>اندازه‌گیری</th></tr></thead><tbody>
+    <tr><td>۱</td><td>پایلوت، مرکز L−R و مرکز RDS (kHz)</td><td>۱۹، ۳۸، ۵۷</td><td></td></tr>
+    <tr><td>۲</td><td>سطح پایلوت نسبت به بیشینه‌ی انحراف (dB)</td><td>‎−20‎ (بین ‎−22‎ و ‎−20‎)</td><td></td></tr>
+    <tr><td>۳</td><td>تضعیف تأکیدزدایی در ۱۰ کیلوهرتز با ۵۰ میکروثانیه (dB)</td><td>‎−10.4‎</td><td></td></tr>
+    <tr><td>۴</td><td>نرخ گروه RDS و زمان نام کامل</td><td>۱۱٫۴ گروه بر ثانیه؛ دست‌کم ۰٫۳۵ ثانیه</td><td></td></tr>
+    <tr><td>۵</td><td>اختلاف چگالی نویز در ۵۷ و ۱ کیلوهرتز (dB)</td><td>۳۵٫۱</td><td></td></tr>
+    <tr><td>۶</td><td>ترتیب از بین رفتن</td><td>اول RDS، تقریباً هم‌زمان استریو، در آخر مونو</td><td></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>تکلیف ۵: ریسک‌ها و راه جلوگیری</h2>
+  <ol>
+    <li><b>ایمنی ارسال:</b> به درگاه فرستنده آنتن وصل نمی‌کنیم، فقط فرکانس ۴۳۴ مگاهرتز، کابل فقط با فرستنده‌ی متوقف. با تضعیف ۷۰ و دامنه‌ی ۰٫۵ توان ورودی گیرنده حدود ‎−69.5‎ دسی‌بل‌میلی‌وات است، خیلی زیر سقف ‎−10‎.</li>
+    <li><b>نبودن ماژول gr-rds:</b> قبل از جلسه <code>python -c "import rds"</code> را اجرا می‌کنیم و اگر خطا داد، <code>conda install -c conda-forge gnuradio-rds</code>. فرستنده و گیرنده در دو پنجره‌ی جدا.</li>
+    <li><b>اشتباه گرفتن سیگنال ضعیف با خطای فلوگراف:</b> جلسه‌ی قبل نسبت حامل به نویز فقط حدود ۶ دسی‌بل بود. قوی‌ترین ایستگاه را می‌گیریم، توان کانال و درصد خطای گروه RDS را نگاه می‌کنیم، و تست اصلی را با فرستنده‌ی کابلی انجام می‌دهیم. نام و شناسه‌ی فرستنده را به مقدار تیم خودمان عوض می‌کنیم.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>کارهای تیم و استفاده از هوش مصنوعی</h2>
+  <p><b>کارهایی که خودمان انجام دادیم:</b></p>
+  <ul>
+    <li>منبع جلسه‌ی دوم و دستورکار را خواندیم.</li>
+    <li>همه‌ی بخش‌های نظری را خودمان تحلیل کردیم: اثبات رابطه‌ها، حل پرسش‌ها و محاسبه‌ی عددهای جدول طراحی و جدول پیش‌بینی.</li>
+    <li>همه‌ی پاسخ‌ها و عددهای این گزارش را با تحلیل خودمان مقایسه و تأیید کردیم.</li>
+    <li>فهرست ریسک‌ها را از تجربه‌ی خودمان در جلسه‌ی اول نوشتیم (نسبت حامل به نویز حدود ۶ دسی‌بل، اجرای فرستنده و گیرنده در دو پنجره، تضعیف ۷۰ دسی‌بل با تأیید دستیار آموزشی).</li>
+    <li>گزارش و صفحه‌ی آن را روی سایت تیم منتشر کردیم.</li>
+  </ul>
+  <p><b>استفاده از هوش مصنوعی:</b> از دستیار Claude به‌عنوان ابزار کمکی برای پیش‌نویس پاسخ‌ها و تحلیل‌ها و آماده کردن قالب گزارش استفاده کردیم.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used for this site: HTML/CSS template and visual design.</span></div>
+</footer>
+</body>
+</html>

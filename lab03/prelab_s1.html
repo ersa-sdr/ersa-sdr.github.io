@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌گزارش آزمایش ۳، بخش اول | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۳</p>
+  <h1>پیش‌گزارش آزمایش ۳، بخش اول: دمدولاسیون همدوس و ناهمدوس FM</h1>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: امیرمهدی میرعلیاری، محمد محمدیان</span></div>
+  <ul class="files">
+    <li><a href="prelab_s1.pdf">prelab_s1.pdf</a><span class="note">نسخه‌ی کامل با همه‌ی محاسبه‌ها</span></li>
+    <li><a href="files/prelab_tex.zip">prelab_tex.zip</a><span class="note">فایل‌های LaTeX و شکل</span></li>
+    <li><a href="prelab_s2.html">prelab_s2.html</a><span class="note">پیش‌گزارش بخش دوم</span></li>
+  </ul>
+  <div class="aside"><p><b>درباره‌ی این گزارش.</b> این پیش‌گزارش به درخواست دستیار آموزشی، همراه پیش‌گزارش بخش دوم و بعد از جلسه‌ی اول آماده شده است. پیش‌بینی‌ها فقط از نظریه و عددهای فلوگراف آمده‌اند و مقایسه با اندازه‌گیری در گزارش بعد از جلسه می‌آید.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۱: خلاصه‌ی منبع</h2>
+  <h3>چرا FM در برابر نویز مقاوم‌تر است؟</h3>
+  <p>در AM پیام روی دامنه است و نویز همان را خراب می‌کند. در FM پیام در فاز است؛ تغییر دامنه را محدودکننده (یا گرفتن زاویه) حذف می‌کند و اثر نویز روی فاز با قوی‌تر شدن حامل کم می‌شود. خروجی آشکارساز مشتق فاز است، پس چگالی نویز با $f^2$ زیاد می‌شود و بیشترش بیرون باند صوتی است و با فیلتر حذف می‌شود:</p>
+  <div class="math-box">$$\mathrm{SNR}_o=\frac32\beta^2\frac{B_T}{W}\,\mathrm{CNR}$$</div>
+  <h3>بها</h3>
+  <p>پهنای باند: $B_T\approx2(\beta+1)W$؛ پخش مونو حدود ۱۸۰ کیلوهرتز در برابر ۳۰ کیلوهرتز برای AM. همچنین گیرنده‌ی پیچیده‌تر و پدیده‌ی آستانه.</p>
+  <h3>آستانه</h3>
+  <p>وقتی CNR به حدود ۱۰ دسی‌بل برسد، گاهی نویز از حامل بزرگ‌تر می‌شود و فاز یک دور کامل (۲π) می‌چرخد. خروجی آشکارساز یک ضربه می‌دهد که «کلیک» شنیده می‌شود. تعداد کلیک‌ها سریع زیاد می‌شود و SNR خروجی یک‌دفعه سقوط می‌کند. PLL با پهنای حلقه‌ی کمتر از $B_T$ آستانه را پایین‌تر می‌برد.</p>
+</section>
+
+<section>
+  <h2>تکلیف ۲: پرسش‌های نظری</h2>
+  <h3>پرسش ۱: طیف FM تک‌تن و کارسون</h3>
+  <div class="math-box">$$\varphi(t)=\beta\sin(2\pi f_mt),\quad e^{j\beta\sin\theta}=\sum_nJ_n(\beta)e^{jn\theta}\ \Rightarrow\ s(t)=A\sum_nJ_n(\beta)\cos\big(2\pi(f_c+nf_m)t\big)$$</div>
+  <p>با $\Delta f=75$ کیلوهرتز: مونو $B_T=2(75+15)=180$ و استریو $B_T=2(75+53)=256$ کیلوهرتز.</p>
+  <div class="result"><p>۱۸۰ به فاصله‌ی کانال‌ها (۲۰۰ کیلوهرتز) نزدیک‌تر است. ۲۵۶ بیش‌برآورد است، چون انحراف کل باز هم ۷۵ کیلوهرتز است و بخش استریو فقط بخشی از آن را دارد.</p></div>
+  <h3>پرسش ۲: صفر شدن حامل</h3>
+  <div class="result"><p>با $f_m=1$ کیلوهرتز، حامل در انحراف ۲۴۰۵ و ۵۵۲۰ هرتز صفر می‌شود ($\beta=2.405,\ 5.520$).</p></div>
+  <p>روش کالیبره کردن: انحراف را از صفر کم‌کم زیاد می‌کنیم و خط حامل را با تفکیک خوب نگاه می‌کنیم. اولین جایی که ناپدید شود، انحراف واقعی ۲۴۰۵ هرتز است و ضریب تصحیح از آن به دست می‌آید. صفر دوم خطی بودن را چک می‌کند. با حامل ۴۰ دسی‌بل پایین‌تر، دقت حدود ±۱۹ هرتز (۰٫۸ درصد) است.</p>
+  <h3>پرسش ۳: تمایزگر گسسته</h3>
+  <div class="math-box">$$x[n]x^*[n-1]=e^{jk_fm[n]},\quad \arg(\cdot)\in(-\pi,\pi]\ \Rightarrow\ |k_fm[n]|<\pi\ \Rightarrow\ \Delta f<f_s/2=120\ \text{kHz}$$</div>
+  <p>اگر انحراف گیرنده دو برابر وارد شود، بهره نصف و خروجی ۶ دسی‌بل کمتر می‌شود؛ شکل پیام و SNR عوض نمی‌شوند.</p>
+  <h3>پرسش ۴: مقایسه‌ی دو آشکارساز</h3>
+  <div class="tbl"><table><thead><tr><th>از چه نظر</th><th>تمایزگر</th><th>PLL</th></tr></thead><tbody>
+    <tr><td>پارامترها</td><td>فقط بهره</td><td>پهنای حلقه، میرایی، حدود فرکانس، بهره</td></tr>
+    <tr><td>بالای آستانه</td><td>رابطه‌ی SNR بالا</td><td>تقریباً همان</td></tr>
+    <tr><td>نزدیک آستانه</td><td>حدود ۱۰ دسی‌بل در $B_T$</td><td>حدود $10\log(B_T/B_L)$ پایین‌تر</td></tr>
+    <tr><td>خطای فرکانس</td><td>فقط مقدار ثابت $\delta f/\Delta f$</td><td>بیرون از حدود: قفل از دست می‌رود</td></tr>
+    <tr><td>بار محاسباتی</td><td>یک ضرب مختلط و یک atan</td><td>دو تا سه برابر</td></tr>
+  </tbody></table></div>
+  <p>پهنای حلقه را پیام تعیین می‌کند، ولی $B_T$ با $\beta$ بزرگ می‌شود؛ پس مزیت PLL با $\beta$ زیاد می‌شود: NBFM حدود ۱ و WFM حدود ۲٫۵ دسی‌بل (با حلقه‌ی باریک‌تر برای مونو، حدود ۸٫۵).</p>
+  <h3>پرسش ۵: دو برابر کردن انحراف</h3>
+  <div class="math-box">$$\mathrm{SNR}_o=\frac32\Big(\frac{\Delta f}{W}\Big)^2\frac{P}{N_0W}\Rightarrow+6.0\ \text{dB},\qquad \Delta P_\text{th}=10\log\frac{26}{16}=+2.1\ \text{dB}$$</div>
+  <div class="result"><p>بالاتر از آستانه ۶ دسی‌بل بهتر، ولی آستانه ۲٫۱ دسی‌بل بالاتر و پهنای باند بیشتر.</p></div>
+  <h3>پرسش ۶: خطای فرکانس</h3>
+  <div class="math-box">$$\hat m[n]=m[n]+\frac{\delta f}{\Delta f},\qquad \delta f=30\times10^{-6}\times434\times10^{6}\approx13\ \text{kHz}$$</div>
+  <div class="result"><p>این از نصف پهنای کانال (۸ کیلوهرتز) بیشتر است و سیگنال از فیلتر بیرون می‌افتد؛ مقدار ثابت ۲٫۶ برابر دامنه‌ی پیام است و PLL هم قفل نمی‌کند. پس اول باید با «تنظیم دقیق» جبران شود.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۳: جدول طراحی</h2>
+  <div class="tbl"><table><thead><tr><th>کمیت</th><th>مقدار</th><th>دلیل</th></tr></thead><tbody>
+    <tr><td>نرخ‌ها</td><td>۲٫۴ مگا ←(÷۱۰)← ۲۴۰ کیلو ←(÷۵)← ۴۸ کیلوهرتز</td><td>۲۴۰ کیلوهرتز انحراف ±۷۵ و باند پایه تا ۶۰ را جا می‌دهد و مضرب ۴۸ است. گیرنده ۲۵۰ کیلوهرتز پایین‌تر تنظیم می‌شود تا خط DC روی سیگنال نیفتد.</td></tr>
+    <tr><td>فیلتر کانال WFM</td><td>قطع ۹۰، گذار ۲۲٫۵ کیلوهرتز، ۲۵ تا ۳۵ ضریب</td><td>$B_T=180$ کیلوهرتز</td></tr>
+    <tr><td>فیلتر کانال NBFM</td><td>قطع ۸، گذار ۲ کیلوهرتز، ۲۸۹ تا ۳۹۶ ضریب</td><td>$B_T=16$ کیلوهرتز</td></tr>
+    <tr><td>بهره و حساسیت (۵ کیلوهرتز)</td><td>بهره ۷٫۶۴؛ حساسیت ۰٫۱۳۱ رادیان بر نمونه</td><td>$240000/(2\pi\cdot5000)$ و $2\pi\cdot5000/240000$</td></tr>
+    <tr><td>PLL برای WFM</td><td>پهنای حلقه حدود ۰٫۴؛ حدود ±۲٫۹۵ رادیان بر نمونه</td><td>پهنای سه‌دسی‌بلی حدود ۶۳ کیلوهرتز (کل باند پایه)، $B_L\approx102$ کیلوهرتز. حدود ±۱۱۲٫۵ کیلوهرتز.</td></tr>
+    <tr><td>PLL برای NBFM</td><td>پهنای حلقه حدود ۰٫۰۵؛ حدود ±۰٫۱۹۶ رادیان بر نمونه</td><td>خطای فاز بدترین حالت زیر یک رادیان؛ $B_L\approx12.7$ کیلوهرتز. حدود ±۷٫۵ کیلوهرتز.</td></tr>
+    <tr><td>تضعیف برای ‎−60 dBm‎</td><td>۳۰٫۵ دسی‌بل با تضعیف‌گر ۳۰؛ ۶۰٫۵ بدون آن</td><td>$P_\text{rx}=7+20\log0.5-A-30-0.5$. سر جلسه بدون تضعیف‌گر و با تأیید دستیار آموزشی ۷۰ گذاشتیم (حدود ‎−69.5 dBm‎).</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>تکلیف ۴: جدول پیش‌بینی</h2>
+  <div class="tbl"><table><thead><tr><th>ردیف</th><th>کمیت</th><th>پیش‌بینی</th><th>اندازه‌گیری</th></tr></thead><tbody>
+    <tr><td>۱</td><td>دو انحراف صفر شدن حامل با تن ۱ کیلوهرتز (Hz)</td><td>۲۴۰۵ و ۵۵۲۰</td><td></td></tr>
+    <tr><td>۲</td><td>پهنای باند NBFM با انحراف ۵ و تن ۳ کیلوهرتز</td><td>۱۶ کیلوهرتز</td><td></td></tr>
+    <tr><td>۳</td><td>توان گیرنده با تضعیف ۴۰ دسی‌بل (dBm)</td><td>‎−69.5‎ (دامنه‌ی ۰٫۵)؛ ‎−63.5‎ (دامنه‌ی کامل)</td><td></td></tr>
+    <tr><td>۴</td><td>خطای فرکانس در ۴۳۴ مگاهرتز (Hz)</td><td>حداکثر حدود ۱۳۰۰۰</td><td></td></tr>
+    <tr><td>۵</td><td>کمترین پهنای حلقه برای صدای WFM بدون اعوجاج</td><td>حدود ۰٫۱</td><td></td></tr>
+  </tbody></table></div>
+  <div class="aside"><p>ردیف ۵: برای رد کردن کل باند صوتی ۱۵ کیلوهرتز حدود ۰٫۰۹۵ لازم است؛ برای بدترین حالت (انحراف کامل با تن ۱۵ کیلوهرتز) حدود ۰٫۴۴. چون صداهای زیر انحراف کمی دارند، حدود ۰٫۱ را پیش‌بینی می‌کنیم.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۵: ریسک‌ها و راه جلوگیری</h2>
+  <ol>
+    <li><b>ایمنی ارسال:</b> آنتن روی درگاه فرستنده نه؛ فقط کابل و فرکانس ۴۳۴ مگاهرتز؛ توان ورودی گیرنده را قبل از روشن کردن حساب می‌کنیم؛ تضعیف از ۷۰ شروع می‌شود؛ کابل فقط با فرستنده‌ی متوقف.</li>
+    <li><b>خطای فرکانس و پارامتر اشتباه:</b> اول خطای فرکانس حامل را با تنظیم دقیق صفر می‌کنیم، انحراف فرستنده و گیرنده را یکی می‌کنیم و تأکیدزدایی را ۵۰ میکروثانیه می‌گذاریم.</li>
+    <li><b>اجرای اشتباه یا اشباع:</b> فرستنده و گیرنده در دو پنجره‌ی جدا؛ بهره آن‌قدر بالا نرود که مبدل اشباع شود؛ قبل از هر اندازه‌گیری طیف را نگاه می‌کنیم.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>کارهای تیم و استفاده از هوش مصنوعی</h2>
+  <p><b>کارهایی که خودمان انجام دادیم:</b></p>
+  <ul>
+    <li>منبع جلسه‌ی اول (کتاب Proakis و Salehi) و دستورکار را خواندیم.</li>
+    <li>همه‌ی بخش‌های نظری را خودمان تحلیل کردیم: اثبات رابطه‌ها، حل پرسش‌ها و محاسبه‌ی عددهای جدول طراحی و جدول پیش‌بینی.</li>
+    <li>همه‌ی پاسخ‌ها و عددهای این گزارش را با تحلیل خودمان مقایسه و تأیید کردیم.</li>
+    <li>فهرست ریسک‌ها را از تجربه‌ی خودمان در جلسه‌ی اول نوشتیم (اجرای فرستنده و گیرنده در دو پنجره، جبران خطای فرکانس با تنظیم دقیق، تضعیف ۷۰ دسی‌بل با تأیید دستیار آموزشی، و ضعیف بودن ایستگاه‌ها).</li>
+    <li>گزارش و صفحه‌ی آن را روی سایت تیم منتشر کردیم.</li>
+  </ul>
+  <p><b>استفاده از هوش مصنوعی:</b> از دستیار Claude به‌عنوان ابزار کمکی برای پیش‌نویس پاسخ‌ها و تحلیل‌ها و آماده کردن قالب گزارش استفاده کردیم.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used for this site: HTML/CSS template and visual design.</span></div>
+</footer>
+</body>
+</html>

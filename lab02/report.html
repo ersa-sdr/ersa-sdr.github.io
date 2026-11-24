@@ -6,53 +6,29 @@
 <title>گزارش آزمایش ۲ | Team ERSA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
-<style>
-  body { font-family: "Vazirmatn", var(--font-body); line-height: 1.9; }
-  th, td { text-align: right; }
-  .ltr, code { direction: ltr; unicode-bidi: isolate; }
-  .site-head .wrap, footer .wrap { direction: ltr; }
-  .katex-display { direction: ltr; overflow-x: auto; overflow-y: hidden; }
-  .katex { direction: ltr; unicode-bidi: isolate; }
-  ol, ul { padding-right: 22px; padding-left: 0; }
-  td.n { direction: ltr; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  h3 { margin-top: 18px; }
-  .result, .aside { padding: 10px 14px; margin: 12px 0; border-radius: 4px; font-size: .95em; }
-  .result { background: rgba(46,125,107,.10); border-right: 4px solid #2E7D6B; }
-  .aside { background: rgba(120,145,175,.12); border-right: 4px solid #8FA6C0; }
-  .result p, .aside p { margin: 0; }
-  section h2 { border-bottom: 2px solid #2E7D6B; padding-bottom: 4px; }
-  figure img { max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.25); border-radius: 4px; }
-  figure { margin: 16px 0; }
-  figcaption { font-size: .92em; opacity: .85; margin-top: 4px; }
-  .abstract { padding: 12px 16px; border-radius: 6px; background: rgba(120,145,175,.10); }
-  .eq { direction: ltr; text-align: center; margin: 10px 0; }
-  .toc ol { columns: 2; column-gap: 28px; list-style-type: persian; }
-  @media (max-width: 640px) { .toc ol { columns: 1; } }
-  .q { font-weight: 700; margin-top: 16px; }
-  ol.limits li { margin-bottom: 6px; }
-  table caption { caption-side: top; text-align: right; font-weight: 600; padding: 4px 2px 8px; }
-</style>
 </head>
 <body>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="../"><b>ERSA</b><span>SDR Lab · Fall 2026</span></a>
-    <nav><a href="../">Labs</a></nav>
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
   </div>
 </header>
 
 <main class="wrap">
 
-<section>
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۲</p>
   <h1>گزارش آزمایش ۲: عدد نویز و پارامترهای RF</h1>
-  <p class="ltr" style="text-align:right;margin-top:-6px;opacity:.8">Noise Figure, P1dB and IIP3</p>
+  <p class="subtitle ltr">Noise Figure, P1dB and IIP3</p>
   <div class="meta"><span>تیم <span class="ltr">ersa</span>: محمد محمدیان بیشه، امیرمهدی میرعلیاری</span><span>تاریخ آزمایش: ۲۰ آبان ۱۴۰۵ (<span class="ltr">2026-11-11</span>)</span><span>تاریخ تهیه‌ی گزارش: ۲۶ آبان ۱۴۰۵</span></div>
   <ul class="files">
     <li><a href="report.pdf">report.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
@@ -395,7 +371,7 @@
       data-reactions-enabled="0"
       data-emit-metadata="0"
       data-input-position="top"
-      data-theme="preferred_color_scheme"
+      data-theme="transparent_dark"
       data-lang="fa"
       crossorigin="anonymous"
       async></script>
@@ -404,7 +380,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Team ERSA · SDR Lab, Sharif University of Technology</div>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used for this site: HTML/CSS template and visual design.</span></div>
 </footer>
 </body>
 </html>
