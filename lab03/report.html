@@ -1,0 +1,2317 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش آزمایش ۳ | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۳</p>
+  <h1>گزارش آزمایش ۳: رادیو FM، استریو و RDS</h1>
+  <p class="subtitle ltr">FM Radio, Stereo and RDS</p>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: محمد محمدیان بیشه، امیرمهدی میرعلیاری</span><span>جلسه اول: ۲۷ آبان ۱۴۰۵ (<span class="ltr">2026-11-18</span>)</span><span>جلسه دوم: ۴ آذر ۱۴۰۵ (<span class="ltr">2026-11-25</span>)</span></div>
+  <ul class="files">
+    <li><a href="report.pdf">report.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
+    <li><a href="files/lab03_report_tex.zip">lab03_report_tex.zip</a><span class="note">منبع <span class="ltr">.tex</span> و شکل‌ها</span></li>
+    <li><a href="files/lab03_code_data.zip">lab03_code_data.zip</a><span class="note">فلوگراف‌ها (<span class="ltr">.grc</span> و <span class="ltr">.py</span>)، کدهای تحلیل و داده‌های <span class="ltr">CSV</span></span></li>
+    <li><span class="note">شش فایل خام <span class="ltr">I/Q</span> به دلیل حجم زیاد جداگانه بارگذاری می‌شوند.</span></li>
+    <li><a href="prelab_s1.html">پیش‌گزارش جلسه اول</a></li>
+    <li><a href="prelab_s2.html">پیش‌گزارش جلسه دوم</a></li>
+  </ul>
+</section>
+
+<section class="toc">
+  <h2>فهرست</h2>
+  <ol>
+    <li><a href="#جلسه-اول-گیرنده-fm-و-مقایسه-آشکارسازها">1 جلسه اول: گیرنده FM و مقایسه
+آشکارسازها</a></li>
+    <li><a href="#خلاصه-اجرایی-جلسه-اول">2 خلاصه اجرایی جلسه اول</a></li>
+    <li><a href="#مبنای-تهیه-گزارش-و-تمایز-انواع-داده">3 مبنای تهیه گزارش و تمایز انواع
+داده</a></li>
+    <li><a href="#مبانی-نظری">4 مبانی نظری</a></li>
+    <li><a href="#تجهیزات-و-پیکربندی-عملی">5 تجهیزات و پیکربندی عملی</a></li>
+    <li><a href="#بخش-اول-گیرنده-fm-با-آشکارساز-ناهمدوس">6 بخش اول: گیرنده FM با آشکارساز
+ناهمدوس</a></li>
+    <li><a href="#بخش-دوم-pll-و-مقایسه-دو-روش-آشکارسازی">7 بخش دوم: PLL و مقایسه دو روش
+آشکارسازی</a></li>
+    <li><a href="#تحلیل-آفلاین-واقعی-فایلهای-iq">8 تحلیل آفلاین واقعی فایل‌های
+I/Q</a></li>
+    <li><a href="#بخش-سوم-اختیاری-پیوند-کابلی-nbfm">9 بخش سوم اختیاری: پیوند کابلی
+NBFM</a></li>
+    <li><a href="#پاسخ-پرسشهای-دستورکار">10 پاسخ پرسش‌های دستورکار</a></li>
+    <li><a href="#پیشبینی-در-برابر-مشاهده-و-تحلیل-خطا">11 پیش‌بینی در برابر مشاهده و تحلیل
+خطا</a></li>
+    <li><a href="#مشکلات-اجرای-آزمایش-و-اقدام-اصلاحی">12 مشکلات اجرای آزمایش و اقدام
+اصلاحی</a></li>
+    <li><a href="#اگر-آزمایش-را-دوباره-انجام-میدادیم">13 اگر آزمایش را دوباره انجام
+می‌دادیم</a></li>
+    <li><a href="#نتیجهگیری-جلسه-اول">14 نتیجه‌گیری جلسه اول</a></li>
+    <li><a href="#جلسه-دوم-fm-استریو-و-داده-rds">15 جلسه دوم: FM استریو و داده
+RDS</a></li>
+    <li><a href="#خلاصه-اجرایی-جلسه-دوم">16 خلاصه اجرایی جلسه دوم</a></li>
+    <li><a href="#مبانی-نظری-جلسه-دوم">17 مبانی نظری جلسه دوم</a></li>
+    <li><a href="#تجهیزات-و-پیکربندی-جلسه-دوم">18 تجهیزات و پیکربندی جلسه دوم</a></li>
+    <li><a href="#جلسه-دوم-بخش-اول-گیرنده-مونو-و-طیف-باند-پایه">19 جلسه دوم، بخش اول: گیرنده مونو و
+طیف باند پایه</a></li>
+    <li><a href="#جلسه-دوم-بخش-دوم-بازسازی-استریو">20 جلسه دوم، بخش دوم: بازسازی
+استریو</a></li>
+    <li><a href="#جلسه-دوم-بخش-سوم-دیکد-rds">21 جلسه دوم، بخش سوم: دیکد RDS</a></li>
+    <li><a href="#جلسه-دوم-بخش-چهارم-rds-در-برابر-سطح-سیگنال">22 جلسه دوم، بخش چهارم: RDS در
+برابر سطح سیگنال</a></li>
+    <li><a href="#تحلیلهای-الزامی-جلسه-دوم">23 تحلیل‌های الزامی جلسه دوم</a></li>
+    <li><a href="#پاسخ-پرسشهای-دستورکار-جلسه-دوم">24 پاسخ پرسش‌های دستورکار جلسه
+دوم</a></li>
+    <li><a href="#پیشبینی-در-برابر-اندازهگیری-جلسه-دوم">25 پیش‌بینی در برابر اندازه‌گیری،
+جلسه دوم</a></li>
+    <li><a href="#عیبیابی-جلسه-دوم">26 عیب‌یابی جلسه دوم</a></li>
+    <li><a href="#اگر-جلسه-دوم-را-دوباره-انجام-میدادیم">27 اگر جلسه دوم را دوباره انجام
+می‌دادیم</a></li>
+    <li><a href="#نتیجهگیری-جلسه-دوم">28 نتیجه‌گیری جلسه دوم</a></li>
+    <li><a href="#تقسیم-کار-و-استفاده-از-ابزارهای-هوش-مصنوعی">29 تقسیم کار و استفاده از هوش مصنوعی</a></li>
+    <li><a href="#مراجع-و-منابع-داده">مراجع و منابع داده</a></li>
+  </ol>
+</section>
+
+<h2 id="جلسه-اول-گیرنده-fm-و-مقایسه-آشکارسازها"><span
+class="header-section-number">1</span> جلسه اول: گیرنده FM و مقایسه
+آشکارسازها</h2>
+<h2 id="خلاصه-اجرایی-جلسه-اول"><span
+class="header-section-number">2</span> خلاصه اجرایی جلسه اول</h2>
+<p>هدف این جلسه، پیاده‌سازی گیرنده رادیویی FM و مقایسه دو روش آشکارسازی
+ناهمدوس (Quadrature Demod) و PLL بود. برای آزمایش از دستگاه PUZHI PZSDR
+P201PRO با تراشه AD9361 و نرم‌افزار GNU Radio استفاده شد. نرخ‌های پردازش
+برابر 2.4 MS/s، 240 kS/s و 48 kS/s بودند. برای بررسی نتایج از دستورکار،
+یادداشت‌های تیم، فایل مکالمه حین آزمایش، تصاویر نمایشگر و سه فایل خام I/Q
+استفاده شد.</p>
+<p>در بخش اول، ایستگاه 94.0 MHz بررسی شد. خطای اولیه فرکانس حدود ۵۰۰
+هرتز (<span class="math inline">\(5.32\,\mathrm{ppm}\)</span>) بود.
+اختلاف سطح کانال ایستگاه و کانال خالی حدود <span
+class="math inline">\(7\,\mathrm{dB}\)</span> بود که پس از کسر توان
+نویز، CNR حدود <span class="math inline">\(6.03\,\mathrm{dB}\)</span> به
+دست آمد. در بخش دوم، آزمایش روی 90.0 MHz انجام شد. با کاهش پارامتر پهنای
+حلقه از <span class="math inline">\(0.5\)</span> به <span
+class="math inline">\(0.02\)</span>، سطح پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> کاهش یافت و در مقدار
+<span class="math inline">\(0.02\)</span> کیفیت صدا نیز افت کرد. در
+سیگنال ضعیف، کیفیت صدای دو روش نزدیک بود و PLL کمی بهتر بود؛ البته نسبت
+پایلوت به نویز در همه بهره‌ها بهتر نبود.</p>
+<p>سه فایل خام با مدت‌های <span class="math inline">\(30.00\)</span>،
+<span class="math inline">\(28.43\)</span> و <span
+class="math inline">\(12.36\)</span> ثانیه از ایستگاهی با نام 90 MHz ثبت
+شده‌اند. طیف I/Q، طیف خروجی آشکارساز و آبشار طیفی از همین داده‌ها به دست
+آمدند. در بخش اختیاری NBFM فقط راه‌اندازی فرستنده ثبت شده و داده کافی
+برای محاسبه SINAD، صفر شدن حامل و پهنای باند پیوند کابلی وجود ندارد.</p>
+<h2 id="مبنای-تهیه-گزارش-و-تمایز-انواع-داده"><span
+class="header-section-number">3</span> مبنای تهیه گزارش و تمایز انواع
+داده</h2>
+<p>در این گزارش، اندازه‌گیری‌های انجام‌شده در آزمایشگاه، نتایج محاسبه‌شده از
+فایل خام، پیش‌بینی‌های نظری و مواردی که نتیجه آن‌ها قابل احراز نبود از هم
+جدا شده‌اند. مقادیر dBFS به تنظیم بهره، طول FFT، پنجره و فیلتر وابسته‌اند
+و بدون کالیبراسیون نمی‌توان آن‌ها را به dBm تبدیل کرد.</p>
+<p>این گزارش مربوط به آزمایش سوم درس است، اما در دستورکار عنوان «آزمایش
+۲: رادیو FM» آمده و نام فایل‌های فلوگراف و ضبط با lab02 شروع می‌شود. برای
+امکان بازتولید نتایج، نام فایل‌ها تغییر داده نشده است. همچنین در نام فایل
+ضبط ساعت ۰۹:۳۰ فرکانس ۹۰ مگاهرتز ثبت شده است؛ بنابراین بدون شاهد مستقل
+نمی‌توان آن را مربوط به ایستگاه ۹۴ مگاهرتز دانست.</p>
+<h2 id="مبانی-نظری"><span
+class="header-section-number">4</span> مبانی نظری</h2>
+<h2 data-number="4.1" id="مدولاسیون-فرکانس-و-باند-پایه-مختلط"><span
+class="header-section-number">4.1</span> مدولاسیون فرکانس و باند پایه
+مختلط</h2>
+<p>برای پیام حقیقی <span class="math inline">\(m(t)\)</span>، مدل متداول
+موج مدوله‌شده فرکانسی چنین است: <span
+class="math display">\[s(t)=A_c\cos\!\left(2\pi f_c t+2\pi k_f\int_0^t
+m(\tau)\,d\tau\right).\]</span> فرکانس لحظه‌ای برابر <span
+class="math inline">\(f_i(t)=f_c+k_f m(t)\)</span> است. برای پیام تک‌تن
+<span class="math inline">\(m(t)=A_m\cos(2\pi f_m t)\)</span>، با انحراف
+بیشینه <span class="math inline">\(\Delta f=k_fA_m\)</span>، شاخص
+مدولاسیون و سیگنال به صورت زیرند: <span
+class="math display">\[\beta=\frac{\Delta f}{f_m},\qquad
+s(t)=A_c\cos\!\left(2\pi f_c t+\beta\sin(2\pi f_m t)\right).\]</span>
+گیرنده پس از تبدیل مستقیم سیگنال را به‌صورت مختلط <span
+class="math inline">\(x[n]=I[n]+jQ[n]\)</span> ذخیره می‌کند. نرخ ذخیره
+بعد از انتخاب کانال در این آزمایش <span
+class="math inline">\(240000\)</span> نمونه مختلط در ثانیه بود؛ هر نمونه
+از دو عدد float32 تشکیل شده و <span class="math inline">\(8\)</span>
+بایت فضا دارد.</p>
+<h2 data-number="4.2" id="آشکارساز-ناهمدوس-و-اصلاح-انحراف"><span
+class="header-section-number">4.2</span> آشکارساز ناهمدوس و اصلاح
+انحراف</h2>
+<p>آشکارساز Quadrature Demod اختلاف فاز بین نمونه‌های متوالی را می‌گیرد:
+<span class="math display">\[u[n]=\arg\!\big(x[n]x^*[n-1]\big),\qquad
+\widehat{m}[n]\propto \frac{f_q}{2\pi\Delta f}\,u[n],\]</span> که <span
+class="math inline">\(f_q=240\,\mathrm{kHz}\)</span> و <span
+class="math inline">\(\Delta f\)</span> مقدار تنظیم‌شده در گیرنده است. در
+نتیجه نصف‌کردن مقدار dev، ضریب تقویت آشکارساز را تقریباً دو برابر می‌کند.
+از سوی دیگر در فلوگراف، پهنای فیلتر کانال نیز به dev وابسته است: <span
+class="math display">\[B_{\mathrm{ch}}=\min\{2(\Delta f+W),\
+200\,\mathrm{kHz}\},\]</span> که <span class="math inline">\(W\)</span>
+پهنای باند صوتی است. با <span class="math inline">\(\Delta
+f=75\,\mathrm{kHz}\)</span> و <span
+class="math inline">\(W=15\,\mathrm{kHz}\)</span>، پهنای تنظیمی <span
+class="math inline">\(180\,\mathrm{kHz}\)</span> است؛ با نصف‌کردن dev،
+مقدار آن به <span class="math inline">\(105\,\mathrm{kHz}\)</span>
+می‌رسد. بنابراین تغییر dev در این پیاده‌سازی <strong>تنها تغییر مقیاس صوت
+نیست</strong>؛ سیگنال ورودی به آشکارساز هم فیلتر متفاوتی می‌بیند.</p>
+<h2 data-number="4.3" id="آشکارساز-مبتنی-بر-pll"><span
+class="header-section-number">4.3</span> آشکارساز مبتنی بر PLL</h2>
+<p>حلقه قفل فاز، فاز نوسان‌ساز داخلی را از اختلاف فاز با سیگنال ورودی
+تصحیح می‌کند. تغییرات فرکانس دنبال‌شده به سیگنال صوتی تبدیل می‌شوند. در
+دستورکار، پهنای نویز معادل حلقه به‌صورت تقریبی از رابطه زیر محاسبه می‌شود:
+<span class="math display">\[B_L\simeq
+1.06\,b_{\mathrm{PLL}}\,f_q,\]</span> که <span
+class="math inline">\(b_{\mathrm{PLL}}\)</span> پارامتر pll_bw است. وقتی
+<span class="math inline">\(B_L\)</span> کم شود، نوسانات سریع‌تر از
+محدوده تعقیب حلقه تضعیف می‌شوند؛ این کاهش می‌تواند بخشی از نویز پر‌فرکانس
+را حذف کند، اما مؤلفه‌های مطلوب بالای باند پایه را نیز تضعیف خواهد کرد.
+برای نمونه <span class="math inline">\(b_{\mathrm{PLL}}=0.04\)</span>
+مقدار <span class="math inline">\(B_L\simeq 10.18\,\mathrm{kHz}\)</span>
+می‌دهد.</p>
+<h2 data-number="4.4" id="تأکیدزدایی-و-پایلوت-استریو"><span
+class="header-section-number">4.4</span> تأکیدزدایی و پایلوت استریو</h2>
+<p>در گیرنده پخش FM، شبکه تأکیدزدایی De-emphasis با ثابت زمانی <span
+class="math inline">\(\tau\)</span> معمولاً پاسخ عبوری تقریباً زیر دارد:
+<span class="math display">\[H(f)=\frac{1}{1+j2\pi f\tau},\qquad
+|H(f)|=\frac{1}{\sqrt{1+(2\pi f\tau)^2}}.\]</span> بزرگ‌ترشدن <span
+class="math inline">\(\tau\)</span> در نظریه باعث کاهش بیشتر مولفه‌های
+فرکانس بالای صوت می‌شود. در پخش استریو، مؤلفه L+R در باند صوتی، پایلوت
+<span class="math inline">\(19\,\mathrm{kHz}\)</span>، اطلاعات L-R
+پیرامون زیرحامل <span class="math inline">\(38\,\mathrm{kHz}\)</span> و
+در برخی سامانه‌ها RDS در حوالی <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> قرار می‌گیرد. بنابراین خط
+باریک <span class="math inline">\(19\,\mathrm{kHz}\)</span> در خروجی
+آشکارساز، شاهدی برای وجود پایلوت استریو است، ولی نبودن خطوط <span
+class="math inline">\(38\)</span> یا <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> در شرایط کم‌نسبت سیگنال
+به نویز لزوماً به معنی نبود این خدمات نیست.</p>
+<h2 data-number="4.5" id="خطای-فرکانس-cnr-و-محدودیت-sinad"><span
+class="header-section-number">4.5</span> خطای فرکانس، CNR و محدودیت
+SINAD</h2>
+<p>اگر <span class="math inline">\(\delta f\)</span> خطای فرکانسی باشد،
+خطای نسبی مرجع برابر است با: <span
+class="math display">\[\varepsilon_{\mathrm{ppm}}=\frac{\delta
+f}{f_c}\times10^6.\]</span> وقتی توان سیگنال همراه نویز <span
+class="math inline">\(P_{S+N}\)</span> و توان نویز همان پهنای کانال
+<span class="math inline">\(P_N\)</span> باشد، در مقیاس خطی داریم: <span
+class="math display">\[\mathrm{CNR}=\frac{P_{S+N}-P_N}{P_N}
+=10^{(L_{S+N}-L_N)/10}-1.\]</span> بنابراین کم‌کردن دو سطح برحسب دسی‌بل و
+نام‌گذاری حاصل به‌عنوان CNR صحیح نیست. شاخص SINAD، نسبت سیگنال همراه نویز
+و اعوجاج به نویز و اعوجاج پس از حذف تن آزمون را می‌سنجد؛ اندازه‌گیری SINAD
+در فلوگراف برای تن خالص <span
+class="math inline">\(1\,\mathrm{kHz}\)</span> طراحی شده و برای
+گفتار/موسیقی یک ایستگاه تجاری بدون تفسیر مستقیم است.</p>
+<h2 data-number="4.6" id="قاعده-کارسون-و-صفرشدن-حامل-تکتن"><span
+class="header-section-number">4.6</span> قاعده کارسون و صفرشدن حامل
+تک‌تن</h2>
+<p>برای سیگنال FM تک‌تن، قاعده کارسون تقریب پهنای باند را به صورت <span
+class="math display">\[B_T\simeq 2(\Delta f+f_m)\]</span> می‌دهد. دامنه
+حامل از تابع بسل مرتبه صفر <span
+class="math inline">\(J_0(\beta)\)</span> پیروی می‌کند؛ اولین دو صفر آن
+در <span class="math inline">\(\beta\simeq 2.405\)</span> و <span
+class="math inline">\(5.520\)</span> هستند. بنابراین برای <span
+class="math inline">\(f_m=1\,\mathrm{kHz}\)</span>، پیش‌بینی نظری صفرشدن
+حامل در <span class="math inline">\(\Delta f\simeq
+2405\,\mathrm{Hz}\)</span> و <span
+class="math inline">\(5520\,\mathrm{Hz}\)</span> است. این‌ها
+<strong>مقادیر نظری‌اند</strong> و در نبود داده آزمایشی نباید در ستون
+«اندازه‌گیری» نوشته شوند.</p>
+<h2 id="تجهیزات-و-پیکربندی-عملی"><span
+class="header-section-number">5</span> تجهیزات و پیکربندی عملی</h2>
+<p>طبق فایل‌های پروژه، دستگاه PZSDR P201PRO مبتنی بر AD9361 به نشانی
+ip:192.168.1.10 استفاده شده است. جریان سیگنال در دریافت چنین بود:
+PlutoSDR Source با <span
+class="math inline">\(2.4\,\mathrm{MS/s}\)</span>، فیلتر انتقال فرکانس و
+کاهش نرخ با ضریب <span class="math inline">\(10\)</span>، فیلتر کانال،
+دو آشکارساز موازی، انتخابگر خروجی، فیلتر صوت و تبدیل به نرخ <span
+class="math inline">\(48\,\mathrm{kHz}\)</span>. محل ضبط خام بعد از
+فیلتر انتقال فرکانس، در نرخ <span
+class="math inline">\(240\,\mathrm{kHz}\)</span>، بود.</p>
+<div class="tbl"><table>
+<caption>تنظیمات اصلی بر اساس دستورکار و فایل فلوگراف</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">p<span>.46</span>Y</th>
+<th style="text-align: left;">مقدار یا روش</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">دستگاه</td>
+<td style="text-align: left;">PUZHI PZSDR P201PRO (AD9361)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">فایل گیرنده</td>
+<td style="text-align: left;">lab02_fm_rx.grc / .py</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فایل فرستنده اختیاری</td>
+<td style="text-align: left;">lab02_fm_tx.grc / .py</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نرخ سخت‌افزار / آشکارساز / صوت</td>
+<td style="text-align: left;">2.4 MS/s / 240 kS/s / 48 kS/s</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">جابه‌جایی فرکانسی برای دورماندن از DC</td>
+<td style="text-align: left;">250 kHz</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dev و پهنای صوت پخش رادیویی</td>
+<td style="text-align: left;">75 kHz / 15 kHz</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بهره واقعی تنظیم در حالت «۵۰»</td>
+<td style="text-align: left;">49.6 dB</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مرجع ضبط فایل خام</td>
+<td style="text-align: left;">complex64, 8 bytes/sample</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="بخش-اول-گیرنده-fm-با-آشکارساز-ناهمدوس"><span
+class="header-section-number">6</span> بخش اول: گیرنده FM با آشکارساز
+ناهمدوس</h2>
+<h2 data-number="6.1" id="یافتن-ایستگاه-و-محدودیت-آنتن"><span
+class="header-section-number">6.1</span> یافتن ایستگاه و محدودیت
+آنتن</h2>
+<p>در یادداشت‌های جلسه، نخست چند فرکانس از جمله 88.0، 92.0 و 102.5 MHz
+بررسی شد، ولی ایستگاه قابل استفاده‌ای در آن‌ها ثبت نشد. آنتن آزمایشگاه
+برای باندهای بالاتر (در حدود GSM 900/1800) طراحی شده بود و برای رادیو FM
+ایده‌آل نبود. در ادامه ایستگاه <span
+class="math inline">\(94.0\,\mathrm{MHz}\)</span> برای بخش نخست انتخاب
+شد و صدای قابل شنیدن دریافت گردید. نمایشگر SINAD نزدیک صفر در آغاز باعث
+برداشت نادرست «نبود ایستگاه» شده بود، ولی این شاخص برای برنامه رادیویی
+معیار مناسبی نیست.</p>
+<figure id="fig:initial">
+<a href="figs/initial_fm_receiver.jpg"><img src="figs/initial_fm_receiver.jpg" / loading="lazy"></a>
+<figcaption>نمایی از رابط گیرنده و طیف کانال هنگام جست‌وجوی ایستگاه در
+آغاز جلسه؛ منبع: اسکرین‌شات واقعی تیم.</figcaption>
+</figure>
+<h2 data-number="6.2" id="تأکیدزدایی-و-طیف-پایلوت"><span
+class="header-section-number">6.2</span> تأکیدزدایی و طیف پایلوت</h2>
+<p>در حالت آشکارسازی ناهمدوس، ثابت زمانی <span
+class="math inline">\(50\)</span> و <span
+class="math inline">\(75\)</span> میکروثانیه به‌صورت شنیداری مقایسه شد.
+اعضای حاضر تفاوت واضحی نشنیدند؛ در یادداشت‌ها، در حالت <span
+class="math inline">\(50\)</span> صدا نرم‌تر و در حالت <span
+class="math inline">\(75\)</span> صدای حروف «س» و «ش» پررنگ‌تر توصیف شده
+است. از نظر نظری، افزایش ثابت زمانی باید تضعیف مولفه‌های زیر را بیشتر
+کند؛ از این رو مشاهده شنیداری نباید بدون آزمون سطح‌ثابت و ثبت صوت به پاسخ
+فرکانسی نسبت داده شود. اختلاف سطح/محتوای برنامه و بلندگو نیز دخیل
+است.</p>
+<p>در خروجی آشکارساز، قله‌های باریک <span
+class="math inline">\(\pm19\,\mathrm{kHz}\)</span> دیده شدند که با وجود
+پایلوت استریو سازگارند. خطوط <span class="math inline">\(38\)</span> و
+<span class="math inline">\(57\,\mathrm{kHz}\)</span> در نمایشگر بالاتر
+از کف نویز به‌روشنی احراز نشدند. این موضوع با ضعیف‌بودن سیگنال و محدوده
+نمایش سازگار است و اثباتی بر نبود آن مؤلفه‌ها نیست.</p>
+<figure id="fig:livepilot">
+<a href="figs/stereo_pilot_live.jpg"><img src="figs/stereo_pilot_live.jpg" / loading="lazy"></a>
+<figcaption>خروجی هم‌زمان آشکارسازها و نمایی از خط پایلوت در باند پایه
+هنگام دریافت ایستگاه.</figcaption>
+</figure>
+<h2 data-number="6.3" id="تنظیم-ریزفرکانس-و-برآورد-ppm"><span
+class="header-section-number">6.3</span> تنظیم ریزفرکانس و برآورد
+ppm</h2>
+<p>با <span class="math inline">\(f_{\mathrm{fine}}=0\)</span>، خطای
+فرکانس حامل تقریباً <span
+class="math inline">\(+500\,\mathrm{Hz}\)</span> خوانده شد و با تنظیم
+<span class="math inline">\(f_{\mathrm{fine}}\)</span> در حدود <span
+class="math inline">\(500\,\mathrm{Hz}\)</span>، مقدار نمایشگر نزدیک صفر
+نوسان کرد. در نتیجه <span
+class="math display">\[\varepsilon_{\mathrm{ppm}} \simeq
+\frac{500}{94\times10^6}\times10^6 = 5.32\,\mathrm{ppm}.\]</span> از
+آنجا که اندازه‌گیری روی سیگنال تجاری انجام شده، این خطا علاوه بر ساعت
+گیرنده می‌تواند اثر خطای فرستنده، نوسانات در تخمین و محتوای سیگنال را هم
+در خود داشته باشد. بنابراین این مقدار یک <em>برآورد مبتنی بر جلسه</em>
+است، نه کالیبراسیون مطلق مرجع ساعت.</p>
+<figure id="fig:fine">
+<a href="figs/carrier_offset_tuning.jpg"><img src="figs/carrier_offset_tuning.jpg" / loading="lazy"></a>
+<figcaption>نمونه‌ای از نمودارهای نمایشگر گیرنده هنگام تنظیم ریزفرکانس و
+بررسی مولفه‌های باند پایه.</figcaption>
+</figure>
+<h2 data-number="6.4" id="اندازهگیری-توان-کانال-و-محاسبه-cnr"><span
+class="header-section-number">6.4</span> اندازه‌گیری توان کانال و محاسبه
+CNR</h2>
+<p>در یادداشت‌ها سطح کانال دریافت‌شده حدود <span
+class="math inline">\(-60\,\mathrm{dBFS}\)</span> (در خوانشی دیگر <span
+class="math inline">\(-57.1\)</span>) و سطح کانال خالی در <span
+class="math inline">\(94.4\,\mathrm{MHz}\)</span> حدود <span
+class="math inline">\(-67\,\mathrm{dBFS}\)</span> ثبت شده است. برای
+محاسبه یکسان، همان زوج مقادیر <span class="math inline">\(-60\)</span> و
+<span class="math inline">\(-67\)</span> در نظر گرفته شد: <span
+class="math display">\[\frac{P_{S+N}}{P_N}=10^{(-60+67)/10}=10^{0.7}\simeq5.012,\]</span>
+<span class="math display">\[\mathrm{CNR}_{\mathrm{dB}}
+=10\log_{10}(5.012-1)\simeq 6.03\,\mathrm{dB}.\]</span> این برآورد برای
+کانال فیلترشده‌ای با پهنای تنظیمی تقریباً <span
+class="math inline">\(180\,\mathrm{kHz}\)</span> است؛ دستورکار برای
+مقایسه عرض <span class="math inline">\(200\,\mathrm{kHz}\)</span> را نیز
+ذکر می‌کند، پس اختلاف تعریف پهنای باند باید هنگام مقایسه دقیق مدنظر باشد.
+مقدار <span class="math inline">\(6\,\mathrm{dB}\)</span> در حوالی/زیر
+آستانه متداول آشکارسازی FM با کیفیت خوب قرار می‌گیرد و با دریافت نه‌چندان
+شفاف سازگار است.</p>
+<h2 data-number="6.5" id="تغییر-dev-و-پاسخ-پرسش-اول"><span
+class="header-section-number">6.5</span> تغییر dev و پاسخ پرسش اول</h2>
+<p>با تغییر dev گیرنده از <span
+class="math inline">\(75\,\mathrm{kHz}\)</span> به <span
+class="math inline">\(37.5\,\mathrm{kHz}\)</span>، صدا بلندتر، تیزتر و
+خشن‌تر توصیف شد. نسبت ضرایب آشکارساز برابر <span
+class="math inline">\(75/37.5=2\)</span> و افزایش سطح متناظر در دامنه
+<span class="math inline">\(20\log_{10}2\simeq6.02\,\mathrm{dB}\)</span>
+است. هم‌زمان فیلتر کانال از <span class="math inline">\(180\)</span> به
+<span class="math inline">\(105\,\mathrm{kHz}\)</span> باریک‌تر می‌شود و
+قسمتی از تغییرات فرکانسی ایستگاه را قطع می‌کند. موج RF ارسال‌شده در هوا با
+تغییر پارامتر گیرنده تغییر نمی‌کند؛ اما <em>طیف سیگنال پس از فیلتر کانال
+داخلی گیرنده</em> ممکن است تغییر کند. بنابراین باید بین طیف سیگنال
+منتشرشده و طیف اندازه‌گیری‌شده بعد از فیلتر تمایز گذاشت.</p>
+<h2 id="بخش-دوم-pll-و-مقایسه-دو-روش-آشکارسازی"><span
+class="header-section-number">7</span> بخش دوم: PLL و مقایسه دو روش
+آشکارسازی</h2>
+<h2 data-number="7.1" id="جاروب-پهنای-حلقه"><span
+class="header-section-number">7.1</span> جاروب پهنای حلقه</h2>
+<p>در این بخش ایستگاه روی <span
+class="math inline">\(90.0\,\mathrm{MHz}\)</span> تنظیم شد و آشکارساز
+PLL با مقدارهای مختلف پارامتر حلقه آزمایش شد. جدول <a href="#tab:pll"
+data-reference-type="ref" data-reference="tab:pll">1</a> از فایل
+part2_pll_bandwidth.csv استخراج شده است. سطوح، خوانش نسبی نمودار نمایشگر
+هستند و ستون اختلاف، سطح پایلوت PLL منهای سطح پایلوت آشکارساز ناهمدوس
+است.</p>
+<div id="tab:pll">
+<div class="tbl"><table>
+<caption>تأثیر پهنای حلقه بر پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> و کیفیت
+شنیداری</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">pll_bw</th>
+<th style="text-align: center;"><span class="math inline">\(B_L\)</span>
+(kHz)</th>
+<th style="text-align: right;">Pilot PLL (dB)</th>
+<th style="text-align: right;">PLL - Quad (dB)</th>
+<th style="text-align: left;">کیفیت صدا</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">127.2</td>
+<td style="text-align: right;">-35</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: left;">سالم</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">76.3</td>
+<td style="text-align: right;">-36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">سالم</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">38.2</td>
+<td style="text-align: right;">-44</td>
+<td style="text-align: right;">-8</td>
+<td style="text-align: left;">سالم</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">20.4</td>
+<td style="text-align: right;">-54</td>
+<td style="text-align: right;">-18</td>
+<td style="text-align: left;">سالم</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;">10.2</td>
+<td style="text-align: right;">-66</td>
+<td style="text-align: right;">-30</td>
+<td style="text-align: left;">سالم</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">5.1</td>
+<td style="text-align: right;">-82</td>
+<td style="text-align: right;">-46</td>
+<td style="text-align: left;">کمی نویزی</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<figure id="fig:pllplot">
+<a href="figs/pll_pilot_vs_bandwidth.png"><img src="figs/pll_pilot_vs_bandwidth.png" / loading="lazy"></a>
+<figcaption>نمودار تولیدشده از داده‌های ثبت‌شده در جاروب PLL: کاهش سطح
+پایلوت با باریک‌شدن حلقه، در حالی‌که سطح آن در آشکارساز ناهمدوس تقریباً
+ثابت می‌ماند.</figcaption>
+</figure>
+<p>برای نمونه در <span
+class="math inline">\(b_{\mathrm{PLL}}=0.08\)</span>، <span
+class="math inline">\(B_L\simeq1.06\times0.08\times240=20.35\,\mathrm{kHz}\)</span>
+و پایلوت حدود <span class="math inline">\(18\,\mathrm{dB}\)</span> کمتر
+از آشکارساز ناهمدوس بود. در <span class="math inline">\(0.04\)</span>،
+پهنای معادل حلقه <span
+class="math inline">\(10.18\,\mathrm{kHz}\)</span> است و پایلوت حدود
+<span class="math inline">\(30\,\mathrm{dB}\)</span> افت می‌کند. در <span
+class="math inline">\(0.02\)</span> با <span
+class="math inline">\(B_L\simeq5.09\,\mathrm{kHz}\)</span>، صدا کمی
+نویزی شد. این روند به‌خوبی مبادله میان حذف نویز و تعقیب مولفه‌های سریع
+پیام را نشان می‌دهد.</p>
+<figure id="fig:pllshots">
+<figure>
+<a href="figs/pll_wide_loop.jpg"><img src="figs/pll_wide_loop.jpg" / loading="lazy"></a>
+<figcaption>نمایی از حلقه پهن</figcaption>
+</figure>
+<figure>
+<a href="figs/pll_narrow_loop.jpg"><img src="figs/pll_narrow_loop.jpg" / loading="lazy"></a>
+<figcaption>نمایی از حلقه باریک</figcaption>
+</figure>
+<figcaption>دو اسکرین‌شات اصلی جلسۀ مقایسه آشکارسازها؛ خطوط و دامنه‌ها با
+پهنای حلقه تغییر می‌کنند.</figcaption>
+</figure>
+<h2 data-number="7.2"
+id="اثر-پهنای-حلقه-بر-اطلاعات-بالای-باند-پایه"><span
+class="header-section-number">7.2</span> اثر پهنای حلقه بر اطلاعات بالای
+باند پایه</h2>
+<p>در خروجی مستقیم آشکارساز، پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> و در صورت کافی‌بودن SNR
+مؤلفه‌های <span class="math inline">\(38\)</span> و <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> دیده می‌شوند. وقتی حلقه
+باریک‌تر از این بسامدها باشد، خطای فاز سریع آن‌ها را با دامنه کافی دنبال
+نمی‌کند؛ پس خروجی PLL آن‌ها را به‌صورت تضعیف‌شده نشان می‌دهد. تضعیف <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> در جدول، شاهد عملی این
+رفتار است؛ در مورد خطوط <span class="math inline">\(38\)</span> و <span
+class="math inline">\(57\,\mathrm{kHz}\)</span>، مشاهده مستقیم قطعی در
+اسکرین‌شات‌ها ثبت نشده است.</p>
+<h2 data-number="7.3" id="مقایسه-در-سه-بهره-متفاوت"><span
+class="header-section-number">7.3</span> مقایسه در سه بهره متفاوت</h2>
+<p>کمترین مقدار حلقه که در آن صدای سالم گزارش شد <span
+class="math inline">\(0.04\)</span> بود و به همین دلیل آزمایش ضعیف‌کردن
+سیگنال در این تنظیم انجام شد. داده‌های جدول <a href="#tab:weak"
+data-reference-type="ref" data-reference="tab:weak">2</a> از فایل
+part2_weak_signal.csv گرفته شده‌اند. سطح پایلوت و نویز نزدیک <span
+class="math inline">\(17\,\mathrm{kHz}\)</span> با یکدیگر تفریق شده‌اند؛
+این کمیت، شاخص <em>کنتراست موضعی پایلوت</em> است و نباید بدون فیلتر و
+کالیبراسیون، معادل SNR کل صدای خروجی در نظر گرفته شود.</p>
+<div id="tab:weak">
+<div class="tbl"><table>
+<caption>اندازه‌گیری‌های ثبت‌شده در سه بهره، pll_bw = 0.04</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Gain</td>
+<td style="text-align: right;"><span
+class="math inline">\(P_{ch}\)</span></td>
+<td style="text-align: right;">Quad 19k</td>
+<td style="text-align: right;">Quad 17k</td>
+<td style="text-align: right;">Quad gap</td>
+<td style="text-align: right;">PLL 19k</td>
+<td style="text-align: right;">PLL gap</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(dB)</td>
+<td style="text-align: right;">(dBFS)</td>
+<td style="text-align: right;">(dB)</td>
+<td style="text-align: right;">(dB)</td>
+<td style="text-align: right;">(dB)</td>
+<td style="text-align: right;">(dB)</td>
+<td style="text-align: right;">(dB)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49.6</td>
+<td style="text-align: right;">-52</td>
+<td style="text-align: right;">-36.0</td>
+<td style="text-align: right;">-65</td>
+<td style="text-align: right;">29.0</td>
+<td style="text-align: right;">-70</td>
+<td style="text-align: right;">21.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">-60</td>
+<td style="text-align: right;">-35.7</td>
+<td style="text-align: right;">-63</td>
+<td style="text-align: right;">27.3</td>
+<td style="text-align: right;">-70</td>
+<td style="text-align: right;">18.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">30.0</td>
+<td style="text-align: right;">-71</td>
+<td style="text-align: right;">-40.0</td>
+<td style="text-align: right;">-52</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">-71</td>
+<td style="text-align: right;">12.0</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>در بهره <span class="math inline">\(49.6\,\mathrm{dB}\)</span>،
+اختلاف پایلوت و نویز موضعی برای آشکارساز ناهمدوس <span
+class="math inline">\(29\,\mathrm{dB}\)</span> و برای PLL برابر <span
+class="math inline">\(21\,\mathrm{dB}\)</span> بود؛ در بهره <span
+class="math inline">\(30\,\mathrm{dB}\)</span>، هر دو به <span
+class="math inline">\(12\,\mathrm{dB}\)</span> رسیدند. طی کاهش بهره از
+<span class="math inline">\(49.6\)</span> به <span
+class="math inline">\(30\,\mathrm{dB}\)</span>، افت این شاخص در آشکارساز
+ناهمدوس <span class="math inline">\(17\,\mathrm{dB}\)</span> و در PLL
+برابر <span class="math inline">\(9\,\mathrm{dB}\)</span> است. در
+یادداشت شنیداری، دو خروجی بسیار نزدیک و PLL کمی بهتر گزارش شده است. این
+برداشت شنیداری، با برتری عددی شاخص پایلوت ناهمدوس در بهره بالا تناقض
+ضروری ندارد؛ زیرا پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> خارج از پهنای حلقه <span
+class="math inline">\(10.2\,\mathrm{kHz}\)</span> بوده و خودش نیز سرکوب
+شده است.</p>
+<figure id="fig:weakplot">
+<a href="figs/weak_signal_comparison.png"><img src="figs/weak_signal_comparison.png" / loading="lazy"></a>
+<figcaption>مقایسه شاخص موضعی پایلوت به نویز در سه سطح بهره؛ نمودار از
+فایل ثبت‌شده تیم تولید شده است.</figcaption>
+</figure>
+<figure id="fig:weakshots">
+<figure>
+<a href="figs/weak_signal_gain_high.jpg"><img src="figs/weak_signal_gain_high.jpg" / loading="lazy"></a>
+<figcaption>بهره بالاتر</figcaption>
+</figure>
+<figure>
+<a href="figs/weak_signal_gain_low.jpg"><img src="figs/weak_signal_gain_low.jpg" / loading="lazy"></a>
+<figcaption>بهره پایین‌تر</figcaption>
+</figure>
+<figcaption>نمونه اسکرین‌شات‌های ثبت‌شده حین تغییر سطح سیگنال و مشاهده
+اختلاف دو آشکارساز.</figcaption>
+</figure>
+<h2 id="تحلیل-آفلاین-واقعی-فایلهای-iq"><span
+class="header-section-number">8</span> تحلیل آفلاین واقعی فایل‌های
+I/Q</h2>
+<h2 data-number="8.1" id="فهرست-و-اعتبار-فایلهای-خام"><span
+class="header-section-number">8.1</span> فهرست و اعتبار فایل‌های خام</h2>
+<p>در بسته ZIP سه فایل با قالب complex64 وجود داشت. اندازه هر فایل دقیقاً
+بر هشت بخش‌پذیر است؛ از رابطه <span
+class="math inline">\(N=\mathrm{bytes}/8\)</span> و <span
+class="math inline">\(T=N/240000\)</span> طول ضبط‌ها تعیین شد. نام‌ها را
+بدون تغییر نگه داشتیم زیرا هر سه با پیشوند Team-00_lab02_90000000 ذخیره
+شده‌اند، با اینکه متعلق به تیم ERSA هستند. این نام‌گذاری ناشی از
+تغییرندادن متغیر تیم در فلوگراف بوده و به معنی تعلق فایل به تیم دیگری
+نیست.</p>
+<div id="tab:raw">
+<div class="tbl"><table>
+<caption>مشخصات عددی سه فایل موجود، استخراج‌شده مستقیماً از حجم
+فایل‌ها</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">زمان شروع ضبط</th>
+<th style="text-align: right;">بهره (dB)</th>
+<th style="text-align: right;">نمونه مختلط</th>
+<th style="text-align: right;">مدت (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2026-11-18 09:30:19</td>
+<td style="text-align: right;">49.6</td>
+<td style="text-align: right;">6,822,297</td>
+<td style="text-align: right;">28.426</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-11-18 10:15:09</td>
+<td style="text-align: right;">49.6</td>
+<td style="text-align: right;">2,965,504</td>
+<td style="text-align: right;">12.356</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-11-18 10:15:28</td>
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">7,200,000</td>
+<td style="text-align: right;">30.000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>برای این فایل‌ها کد تحلیل با NumPy/SciPy نوشته و طیف توان متوسط به روش
+Welch از <span class="math inline">\(1.5\)</span> میلیون نمونه بخش میانی
+هر ضبط محاسبه شد. طول بخش Welch برابر <span
+class="math inline">\(8192\)</span> و هم‌پوشانی <span
+class="math inline">\(50\%\)</span> بود؛ پس فاصله اسمی خانه‌های طیف <span
+class="math inline">\(240000/8192=29.30\,\mathrm{Hz}\)</span> است. محور
+این نمودارها فرکانس باند پایه پس از فیلتر Frequency Xlating است.
+<strong>این اعداد نمودار، توان مطلقِ کالیبره‌شده آنتن نیستند.</strong></p>
+<figure id="fig:iqpsd">
+<figure>
+<a href="figs/iq_spectrum_2.png"><img src="figs/iq_spectrum_2.png" / loading="lazy"></a>
+<figcaption>ضبط ساعت ۰۹:۳۰، بهره ۴۹٫۶ دسی‌بل</figcaption>
+</figure>
+<figure>
+<a href="figs/iq_spectrum_1.png"><img src="figs/iq_spectrum_1.png" / loading="lazy"></a>
+<figcaption>ضبط ساعت ۱۰:۱۵:۲۸، بهره ۴۰ دسی‌بل</figcaption>
+</figure>
+<figcaption>چگالی طیف توان واقعی، تولیدشده از فایل‌های خام؛ مقیاس طیف
+نسبی و در سطح دیجیتال است.</figcaption>
+</figure>
+<h2 data-number="8.2" id="توان-متوسط-دیجیتال-و-اثر-زمان-ثبت"><span
+class="header-section-number">8.2</span> توان متوسط دیجیتال و اثر زمان
+ثبت</h2>
+<p>از هر سه فایل، مقدار <span
+class="math inline">\(10\log_{10}(\mathbb{E}|x[n]|^2)\)</span> بر مبنای
+دامنه نمونه دیجیتال محاسبه شد. نتیجه برای ضبط ساعت ۰۹:۳۰ با بهره <span
+class="math inline">\(49.6\)</span> برابر <span
+class="math inline">\(-49.87\,\mathrm{dB}\)</span>، ضبط ۱۰:۱۵:۰۹ با همان
+بهره برابر <span class="math inline">\(-53.53\,\mathrm{dB}\)</span> و
+ضبط ۱۰:۱۵:۲۸ با بهره <span class="math inline">\(40.0\)</span> برابر
+<span class="math inline">\(-57.98\,\mathrm{dB}\)</span> شد. چون این
+ضبط‌ها هم‌زمان نیستند و محتوای ایستگاه و شرایط دریافت ممکن است تغییر کند،
+این اختلاف‌ها <em>اندازه‌گیری دقیق بهره دستگاه</em> تلقی نمی‌شوند. ضمناً این
+مقدار با نمایشگر Channel power الزاما برابر نیست؛ یکی متوسط کل سیگنال
+ذخیره‌شده و دیگری خروجی مسیر اندازه‌گیر فلوگراف در شرایط لحظه‌ای است.</p>
+<h2 data-number="8.3" id="دمدولاسیون-آفلاین-و-پایلوت-19mathrmkhz"><span
+class="header-section-number">8.3</span> دمدولاسیون آفلاین و پایلوت
+<span class="math inline">\(19\,\mathrm{kHz}\)</span></h2>
+<p>برای بررسی مستقل، از روی داده ذخیره‌شده مشتق اختلاف فاز محاسبه شد:
+<span class="math display">\[\widehat{\Delta
+f}[n]=\frac{f_q}{2\pi}\arg\!\big(x[n]x^*[n-1]\big).\]</span> سپس مولفه
+ثابت با کم‌کردن میانه حذف و طیف خروجی به روش Welch با طول <span
+class="math inline">\(16384\)</span> محاسبه شد. همان‌طور که در شکل <a
+href="#fig:offline" data-reference-type="ref"
+data-reference="fig:offline">9</a> دیده می‌شود، افزون بر محتوای صوتی در
+فرکانس‌های پایین‌تر، خطی باریک نزدیک <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> در داده خام نیز وجود
+دارد. در این پردازش با طول <span class="math inline">\(16384\)</span>،
+فاصله خانه‌های طیف <span
+class="math inline">\(14.65\,\mathrm{Hz}\)</span> بود و بیشینه خط پایلوت
+در نزدیک‌ترین خانه به <span
+class="math inline">\(19000\,\mathrm{Hz}\)</span>، یعنی حدود <span
+class="math inline">\(18999.0\,\mathrm{Hz}\)</span>، قرار گرفت. اختلاف
+عددی <span class="math inline">\(0.98\,\mathrm{Hz}\)</span> از تفکیک یک
+خانه کوچک‌تر است و بنابراین نشانه اندازه‌گیری دقیق‌تر از توان تفکیک FFT
+نیست. این نتیجه از پردازش مستقل فایل به دست آمده و به برداشت بصری
+اسکرین‌شات محدود نیست.</p>
+<figure id="fig:offline">
+<a href="figs/offline_demod_spectrum.png"><img src="figs/offline_demod_spectrum.png" / loading="lazy"></a>
+<figcaption>طیف آشکارسازی ناهمدوس آفلاین از ضبط ساعت ۰۹:۳۰ با بهره 49.6
+dB؛ خط عمودی راهنما مکان پایلوت 19 kHz را نشان می‌دهد.</figcaption>
+</figure>
+<h2 data-number="8.4" id="آبشار-طیفی-و-رفتار-زمانی"><span
+class="header-section-number">8.4</span> آبشار طیفی و رفتار زمانی</h2>
+<p>از چهار ثانیه آغاز ضبط با بهره <span
+class="math inline">\(40\,\mathrm{dB}\)</span>، طیف‌های کوتاه‌مدت با طول
+پنجره <span class="math inline">\(2048\)</span>، هم‌پوشانی <span
+class="math inline">\(1024\)</span> و نرخ <span
+class="math inline">\(240\,\mathrm{kHz}\)</span> ساخته شد. شکل <a
+href="#fig:waterfall" data-reference-type="ref"
+data-reference="fig:waterfall">10</a> تغییرات طیف باند پایه را نسبت به
+زمان نمایش می‌دهد. این نمودار از داده موجود تولید شده و ابزار مستقلی برای
+بررسی تغییرات محتوای ایستگاه در طول زمان است. به علت دریافت پخش تجاری و
+تغییر محتوای پیام، رفتار سیگنال ایستا فرض نمی‌شود.</p>
+<figure id="fig:waterfall">
+<a href="figs/iq_waterfall.png"><img src="figs/iq_waterfall.png" / loading="lazy"></a>
+<figcaption>آبشار طیفی تولیدشده از ضبط خام ساعت ۱۰:۱۵:۲۸ با بهره 40 dB؛
+محورها و واحدها در کد تحلیل مشخص‌اند.</figcaption>
+</figure>
+<h2 data-number="8.5"
+id="محدودیت-تحلیل-فرکانس-مرجع-از-فایلهای-خام"><span
+class="header-section-number">8.5</span> محدودیت تحلیل فرکانس مرجع از
+فایل‌های خام</h2>
+<p>محاسبه میانه فرکانس لحظه‌ای روی داده خام، در سه فایل مقدارهای حدود
+<span class="math inline">\(-1.16\)</span>، <span
+class="math inline">\(-0.73\)</span> و <span
+class="math inline">\(-0.58\,\mathrm{kHz}\)</span> را به‌صورت شاخص عددی
+خروجی آشکارساز نشان داد؛ اما این کمیت به فیلتر، محتوای پیام، انتخاب بازه
+و وضعیت f_fine در لحظه ضبط وابسته است. چون مقدار واقعی f_fine و ساعت
+ایستگاه برای هر ضبط همراه داده ذخیره نشده، نباید این سه عدد را مستقیماً
+«خطای مرجع دستگاه» نامید یا با <span
+class="math inline">\(5.32\,\mathrm{ppm}\)</span> بخش اول یکی گرفت.</p>
+<h2 id="بخش-سوم-اختیاری-پیوند-کابلی-nbfm"><span
+class="header-section-number">9</span> بخش سوم اختیاری: پیوند کابلی
+NBFM</h2>
+<p>در پایان جلسه، فلوگراف فرستنده lab02_fm_tx.py با <span
+class="math inline">\(f_{tx}=434\,\mathrm{MHz}\)</span>، تن <span
+class="math inline">\(f_m=1\,\mathrm{kHz}\)</span>، <span
+class="math inline">\(\Delta f=5\,\mathrm{kHz}\)</span>، دامنه دیجیتال
+<span class="math inline">\(0.5\)</span> و تضعیف داخلی <span
+class="math inline">\(70\,\mathrm{dB}\)</span> راه‌اندازی شد. بر اساس
+تصویر و مکالمه، خطوط طیفی با فاصله <span
+class="math inline">\(1\,\mathrm{kHz}\)</span> در خروجی فرستنده دیده شده
+و هشدار U مبنی بر underflow در کنسول ظاهر شده است.</p>
+<figure id="fig:tx">
+<a href="figs/tx_nbfm_started.jpg"><img src="figs/tx_nbfm_started.jpg" / loading="lazy"></a>
+<figcaption>اسکرین‌شات ثبت‌شده از برنامه فرستنده هنگام آزمون اختیاری؛ وجود
+طیف خروجی به‌تنهایی به معنی تکمیل پیوند کابلی و اندازه‌گیری گیرنده
+نیست.</figcaption>
+</figure>
+<p><strong>تذکر ایمنی و اعتبار اجرا:</strong> دستورکار اتصال مستقیم TX
+به RX را بدون تضعیف‌گر خارجی ثابت <span
+class="math inline">\(30\,\mathrm{dB}\)</span> منع کرده است. در مکالمه
+جلسه نبود آن قطعه و جایگزین‌کردن تضعیف داخلی <span
+class="math inline">\(70\,\mathrm{dB}\)</span> ذکر شده است. این گزارش
+چنین جایگزینی را مطابق دستورکار یا تأیید ایمنی تلقی نمی‌کند. در داده‌های
+تحویلی، وضعیت نهایی اتصال فیزیکی و صورت‌جلسه تأیید ایمنی نیز مستقل از
+گفت‌وگو احراز نشده است.</p>
+<div class="tbl"><table>
+<caption>پیش‌بینی نظری بخش اختیاری و وضعیت مشاهده</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">نظری</th>
+<th style="text-align: left;">اندازه‌گیری از گیرنده</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">نخستین صفر حامل، <span
+class="math inline">\(f_m=1\)</span> kHz</td>
+<td style="text-align: left;">2405 Hz</td>
+<td style="text-align: left;">موجود نیست</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">دومین صفر حامل، <span
+class="math inline">\(f_m=1\)</span> kHz</td>
+<td style="text-align: left;">5520 Hz</td>
+<td style="text-align: left;">موجود نیست</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carson BW: <span
+class="math inline">\(\Delta f=5\)</span> kHz, <span
+class="math inline">\(f_m=1\)</span> kHz</td>
+<td style="text-align: left;">12 kHz</td>
+<td style="text-align: left;">موجود نیست</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carson BW: <span
+class="math inline">\(\Delta f=5\)</span> kHz, <span
+class="math inline">\(f_m=3\)</span> kHz</td>
+<td style="text-align: left;">16 kHz</td>
+<td style="text-align: left;">موجود نیست</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P<span
+class="math inline">\(_{off}\)</span>, P<span
+class="math inline">\(_{on}\)</span>, SINAD</td>
+<td style="text-align: left;">وابسته به آزمایش</td>
+<td style="text-align: left;">موجود نیست</td>
+</tr>
+</tbody>
+</table></div>
+<p>بنابراین از داده موجود نمی‌توان 99% occupied bandwidth اندازه‌گیری‌شده،
+انحراف صفر شدن حامل یا SINAD پیوند را گزارش کرد. این اعداد فقط با برداشت
+I/Q از خود پیوند کابلی در شرایط ایمن و ثبت تنظیمات قابل تعیین هستند. طبق
+دستورکار، مواردی که به بخش سوم وابسته‌اند تنها در صورت تکمیل عملی آن
+الزامی می‌شوند.</p>
+<h2 id="پاسخ-پرسشهای-دستورکار"><span
+class="header-section-number">10</span> پاسخ پرسش‌های دستورکار</h2>
+<h2 class="unnumbered" id="پرسش-۱-اثر-نصفکردن-dev">پرسش ۱: اثر نصف‌کردن
+dev</h2>
+<p>از آنجا که بهره آشکارساز ناهمدوس با <span
+class="math inline">\(1/\Delta f\)</span> متناسب است، وقتی پارامتر dev
+از <span class="math inline">\(75\)</span> به <span
+class="math inline">\(37.5\,\mathrm{kHz}\)</span> کاهش پیدا کند، دامنه
+خروجی آشکارساز تقریباً دو برابر، یعنی حدود <span
+class="math inline">\(6\,\mathrm{dB}\)</span> افزایش می‌یابد. افزون بر
+این، پهنای فیلتر کانال طبق فلوگراف از <span
+class="math inline">\(180\)</span> به <span
+class="math inline">\(105\,\mathrm{kHz}\)</span> تغییر می‌کند و امکان
+اعوجاج و قطع بخشی از انحراف‌های فرکانسی ایجاد می‌شود. در ثبت جلسه نیز صدا
+بلندتر و خشن‌تر توصیف شد. طبیعتاً سیگنال RF منتشرشده به سبب تغییر گیرنده
+عوض نمی‌شود؛ اما نمودار RF <em>بعد از فیلتر داخلی</em> ممکن است متفاوت
+باشد.</p>
+<h2 class="unnumbered"
+id="پرسش-۲-چرا-خطای-فرکانس-در-خروجی-تمایزگر-ثابت-است">پرسش ۲: چرا خطای
+فرکانس در خروجی تمایزگر ثابت است؟</h2>
+<p>اگر اختلاف ثابت <span class="math inline">\(\delta f\)</span> میان
+فرکانس حقیقی حامل و نوسان‌ساز گیرنده وجود داشته باشد، فاز باند پایه شامل
+جمله <span class="math inline">\(2\pi\delta f t\)</span> است. مشتق فاز
+این جمله مقدار ثابت <span class="math inline">\(2\pi\delta f\)</span> را
+تولید می‌کند؛ بنابراین در خروجی تمایزگر به‌صورت مولفه DC ظاهر می‌شود. مقدار
+<span class="math inline">\(500\,\mathrm{Hz}\)</span> روی <span
+class="math inline">\(94\,\mathrm{MHz}\)</span> برابر حدود <span
+class="math inline">\(5.32\,\mathrm{ppm}\)</span> است. در نتایج آزمایش
+پیشین برای همین فرکانس، اندازه‌گیری کالیبره‌شده مستقل از مرجع ساعت در
+دسترس این بسته نیست؛ پس سازگاری عددی دقیق با آزمایش یک قابل تأیید قطعی
+نیست.</p>
+<h2 class="unnumbered"
+id="پرسش-۳-چرا-حلقه-باریک-مؤلفههای-38-و-57mathrmkhz-را-از-دست-میدهد">پرسش
+۳: چرا حلقه باریک مؤلفه‌های <span class="math inline">\(38\)</span> و
+<span class="math inline">\(57\,\mathrm{kHz}\)</span> را از دست
+می‌دهد؟</h2>
+<p>وقتی PLL پهنای معادل <span class="math inline">\(B_L\)</span> کوچک
+داشته باشد، امکان تعقیب تغییرات فاز سریع ضعیف می‌شود. بنابراین مؤلفه‌های
+باند پایه بالاتر از گستره تعقیب، از جمله <span
+class="math inline">\(38\)</span> و <span
+class="math inline">\(57\,\mathrm{kHz}\)</span>، تضعیف می‌شوند. در
+داده‌های ثبت‌شده حتی پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> هنگام رسیدن حلقه به
+<span class="math inline">\(10.2\,\mathrm{kHz}\)</span> حدود <span
+class="math inline">\(30\,\mathrm{dB}\)</span> زیر آشکارساز ناهمدوس قرار
+گرفت. البته مشاهده مستقیم خطوط <span class="math inline">\(38\)</span> و
+<span class="math inline">\(57\,\mathrm{kHz}\)</span> در این جلسه قطعی
+ثبت نشده است.</p>
+<h2 class="unnumbered"
+id="پرسش-۴-در-سیگنال-ضعیف-کدام-آشکارساز-بهتر-است">پرسش ۴: در سیگنال ضعیف
+کدام آشکارساز بهتر است؟</h2>
+<p>اگر معیار، شاخص پایلوت منهای نویز نزدیک <span
+class="math inline">\(17\,\mathrm{kHz}\)</span> باشد، در بهره بالای
+<span class="math inline">\(49.6\,\mathrm{dB}\)</span>، ناهمدوس <span
+class="math inline">\(29\,\mathrm{dB}\)</span> و PLL برابر <span
+class="math inline">\(21\,\mathrm{dB}\)</span> است؛ اما در بهره <span
+class="math inline">\(30\,\mathrm{dB}\)</span> هر دو <span
+class="math inline">\(12\,\mathrm{dB}\)</span> هستند. کاهش این شاخص در
+ناهمدوس <span class="math inline">\(17\,\mathrm{dB}\)</span> و در PLL
+حدود <span class="math inline">\(9\,\mathrm{dB}\)</span> ثبت شده است. پس
+در این داده‌ها PLL از نظر <em>پایداری نسبی شاخص</em> در کاهش بهره افت
+کمتری دارد. از نظر شنیداری نیز PLL کمی بهتر گزارش شد. این تفسیر باید با
+این احتیاط همراه باشد که پایلوت خود بیرون از پهنای <span
+class="math inline">\(10.2\,\mathrm{kHz}\)</span> حلقه و در خروجی PLL
+شدیداً تضعیف شده است؛ بنابراین شاخص پایلوت معادل SNR صوت نیست.</p>
+<h2 class="unnumbered" id="پرسشهای-۵-و-۶-اختیاری">پرسش‌های ۵ و ۶
+اختیاری</h2>
+<p>برای دو صفر نخست حامل، مقادیر نظری <span
+class="math inline">\(2405\)</span> و <span
+class="math inline">\(5520\,\mathrm{Hz}\)</span>، و برای پهنای باند
+کارسون در <span class="math inline">\(f_m=1\)</span> و <span
+class="math inline">\(3\,\mathrm{kHz}\)</span>، به‌ترتیب <span
+class="math inline">\(12\)</span> و <span
+class="math inline">\(16\,\mathrm{kHz}\)</span> به دست می‌آید. چون مقادیر
+اندازه‌گیری‌شده در گیرنده و ضبط پیوند موجود نیستند، <em>خطای انحراف،
+عدم‌قطعیت آزمایشگاهی، پهنای باند واقعی و اینکه کارسون در کدام حالت
+کم‌برآورد کرده</em> قابل تعیین نیستند. تنها می‌توان گفت تخمین کارسون تقریب
+نظری است و نیاز به مقایسه با طیف اندازه‌گیری‌شده دارد.</p>
+<h2 id="پیشبینی-در-برابر-مشاهده-و-تحلیل-خطا"><span
+class="header-section-number">11</span> پیش‌بینی در برابر مشاهده و تحلیل
+خطا</h2>
+<div class="tbl"><table>
+<caption>جمع‌بندی پیش‌بینی‌ها و نتایج؛ خطا فقط برای مقادیر قابل مقایسه
+محاسبه شده است</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">انتظار/مرجع</th>
+<th style="text-align: left;">مشاهده/محاسبه</th>
+<th style="text-align: left;">اختلاف یا توضیح</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">بهره درخواستی گیرنده</td>
+<td style="text-align: left;">50 dB</td>
+<td style="text-align: left;">49.6 dB</td>
+<td style="text-align: left;">-0.4 dB اختلاف تنظیم</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">خطای حامل پیش از تنظیم</td>
+<td style="text-align: left;">نزدیک صفر پس از تنظیم</td>
+<td style="text-align: left;">500 Hz پیش از تنظیم</td>
+<td style="text-align: left;">5.32 ppm در 94 MHz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">برآورد CNR پخش</td>
+<td style="text-align: left;">آستانه تقریبی 10 dB</td>
+<td style="text-align: left;">6.03 dB</td>
+<td style="text-align: left;">حدود 3.97 dB زیر آستانه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پایلوت در PLL، bw=0.04</td>
+<td style="text-align: left;">تضعیف در حلقه باریک</td>
+<td style="text-align: left;">-30 dB نسبت به ناهمدوس</td>
+<td style="text-align: left;">مطابق جهت پیش‌بینی</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">آستانه حفظ کیفیت صوت در PLL</td>
+<td style="text-align: left;">وابسته به سیگنال</td>
+<td style="text-align: left;">0.04 سالم، 0.02 نویزی</td>
+<td style="text-align: left;">مشاهده کیفی</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carson: 5k / 1k</td>
+<td style="text-align: left;">12 kHz</td>
+<td style="text-align: left;">داده ندارد</td>
+<td style="text-align: left;">صرفاً نظری</td>
+</tr>
+</tbody>
+</table></div>
+<p>منابع خطا و عدم‌قطعیت اصلی عبارت‌اند از: نامناسب‌بودن پاسخ آنتن برای
+باند FM، نویز و تغییرات محتوای برنامه، نداشتن تکرار کنترل‌شده برای
+مقدارهای توان، اختلاف پهنای کانال <span
+class="math inline">\(180\)</span> و <span
+class="math inline">\(200\,\mathrm{kHz}\)</span>، تغییر هم‌زمان بهره و
+زمان ضبط، تفکیک محدود خواندن نمودار، و نبود پرونده جداگانه تنظیمات
+f_fine برای هر ضبط. اختلاف <span
+class="math inline">\(0.4\,\mathrm{dB}\)</span> میان بهره درخواستی <span
+class="math inline">\(50\)</span> و مقدار واقعی <span
+class="math inline">\(49.6\)</span> ناشی از گام‌های مجاز کنترل بهره
+دستگاه است؛ این اختلاف باید به شکل <span
+class="math inline">\(0.4\,\mathrm{dB}\)</span> بیان شود؛ درصدگیری
+مستقیم از عدد دسی‌بل معنا‌ی فیزیکی روشنی ندارد. چنانچه صرفاً نسبت بهره
+توانی متناظر مقایسه شود، <span
+class="math inline">\(10^{-0.4/10}\simeq0.912\)</span> و اختلاف نسبی آن
+حدود <span class="math inline">\(8.8\%\)</span> است، اما این نسبت نیز
+اندازه‌گیری مستقل عملکرد سخت‌افزار محسوب نمی‌شود.</p>
+<h2 id="مشکلات-اجرای-آزمایش-و-اقدام-اصلاحی"><span
+class="header-section-number">12</span> مشکلات اجرای آزمایش و اقدام
+اصلاحی</h2>
+<ul>
+<li><p><strong>دریافت ضعیف ایستگاه:</strong> برای آنتن باندهای بالاتر،
+بخش FM با نسبت سیگنال به نویز محدود دریافت شد. راهکار آزمایش تکراری،
+آنتن بهینه برای <span class="math inline">\(88\)</span> تا <span
+class="math inline">\(108\,\mathrm{MHz}\)</span> و اندازه‌گیری کنترل‌شده
+سطح نویز است.</p></li>
+<li><p><strong>تفسیر نادرست SINAD:</strong> در شروع به علت مقدار نزدیک
+صفر، دریافت ایستگاه زیر سؤال رفت. با بررسی هدف بلوک معلوم شد برای تن
+آزمون طراحی شده و در پخش گفتاری معیار مناسبی نیست.</p></li>
+<li><p><strong>شناسه ضبط Team-00:</strong> متغیر تیم در فلوگراف روی
+مقدار پیش‌فرض مانده بود؛ در خروجی آتی باید ERSA ثبت شود.</p></li>
+<li><p><strong>تفاوت فرکانس ضبط و روایت:</strong> در مکالمه دریافت بخش
+اول روی <span class="math inline">\(94\,\mathrm{MHz}\)</span> گزارش شده،
+ولی فایل ساعت ۰۹:۳۰ با <span
+class="math inline">\(90\,\mathrm{MHz}\)</span> نام‌گذاری شده است؛ برای
+جلوگیری از انتساب اشتباه، آفلاین با فرکانس فایل تحلیل شد.</p></li>
+<li><p><strong>کمبود داده اختیاری:</strong> راه‌اندازی فرستنده ثبت شده،
+اما داده کافی برای اثبات تکمیل اندازه‌گیری‌های NBFM و کنترل ایمنی در بسته
+وجود ندارد.</p></li>
+<li><p><strong>هشدار underflow:</strong> حرف U در کنسول فرستنده نشانه
+نرسیدن به‌موقع نمونه‌های ارسالی است و می‌تواند باعث گسست زمانی و آلودگی طیف
+شود؛ این مشکل باید پیش از ادعای اندازه‌گیری معتبر رفع شود.</p></li>
+</ul>
+<h2 id="اگر-آزمایش-را-دوباره-انجام-میدادیم"><span
+class="header-section-number">13</span> اگر آزمایش را دوباره انجام
+می‌دادیم</h2>
+<ol>
+<li><p>از آنتن مناسب باند FM استفاده می‌کردیم و پیش از اندازه‌گیری، پاسخ
+فرکانسی و سطح نویز کانال خالی را در شرایط یکسان ثبت می‌کردیم.</p></li>
+<li><p>در هر ضبط، فرکانس واقعی گیرنده، f_fine، بهره، dev، پهنای فیلتر،
+روش آشکارسازی، پهنای حلقه و tau را در یک فایل داده همراه می‌نوشتیم و نام
+تیم را اصلاح می‌کردیم.</p></li>
+<li><p>برای مقایسه منصفانه دو آشکارساز، از <em>همان فایل خام</em> به‌صورت
+آفلاین استفاده می‌کردیم تا تغییر محتوا و زمان، مقایسه را مخدوش نکند؛ سپس
+SNR خروجی را با روش مناسب و یک معیار ثابت محاسبه می‌کردیم.</p></li>
+<li><p>آزمایش اختیاری فرستنده را تنها با مسیر فیزیکی کاملاً مطابق
+دستورکار و تأیید ایمنی انجام می‌دادیم؛ فایل خام دریافت، مقادیر SINAD،
+P_on/P_off و تصاویر صفر حامل را برای تحلیل کمی ذخیره می‌کردیم.</p></li>
+</ol>
+<h2 id="نتیجهگیری-جلسه-اول"><span
+class="header-section-number">14</span> نتیجه‌گیری جلسه اول</h2>
+<p>در این جلسه، سیگنال FM با استفاده از SDR دریافت و دمدوله شد و خروجی
+دو آشکارساز ناهمدوس و PLL از نظر طیف فرکانسی و کیفیت صدا مقایسه شد.
+تنظیم ریزفرکانس، اثر تأکیدزدایی و شناسایی پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> از نتایج اصلی این آزمایش
+بودند. با کاهش پهنای باند حلقه PLL، هم نویز و هم مؤلفه‌های سریع سیگنال
+کاهش پیدا کردند. بنابراین پهنای حلقه باید متناسب با هدف دریافت انتخاب
+شود. تحلیل سه فایل خام I/Q نیز وجود خط پایلوت و محتوای طیفی را تأیید
+کرد.</p>
+<p>برخی از فراداده‌های ضبط درست نبودند و نتایج بخش اختیاری نیز کامل ثبت
+نشدند. این موارد نشان می‌دهند که ثبت دقیق تنظیمات و داده‌ها در کنار اجرای
+آزمایش اهمیت دارد. برای بخش‌های انجام‌نشده، نتیجه تجربی در گزارش ارائه
+نشده است.</p>
+<h2 id="جلسه-دوم-fm-استریو-و-داده-rds"><span
+class="header-section-number">15</span> جلسه دوم: FM استریو و داده
+RDS</h2>
+<h2 id="خلاصه-اجرایی-جلسه-دوم"><span
+class="header-section-number">16</span> خلاصه اجرایی جلسه دوم</h2>
+<p>جلسه دوم در ۴ آذر ۱۴۰۵ (2026-11-25) با فلوگراف‌های آماده درس
+lab02_stereo_rds_rx و lab02_stereo_rds_tx انجام شد. در بخش اول دو
+ایستگاه 90.0 و 98.0 مگاهرتز در حالت مونو دریافت و اجزای طیف باند پایه
+(MPX) خوانده شد: پایلوت در <span
+class="math inline">\(19.05\,\mathrm{kHz}\)</span> روی نمایشگر و <span
+class="math inline">\(19000.65\,\mathrm{Hz}\)</span> در تحلیل آفلاین
+فایل خام، باند تفاضل L<span class="math inline">\(-\)</span>R و برآمدگی
+RDS در <span class="math inline">\(57\,\mathrm{kHz}\)</span>. اختلاف کف
+نویز <span class="math inline">\(65\)</span> و <span
+class="math inline">\(17\,\mathrm{kHz}\)</span> روی نمایشگر <span
+class="math inline">\(10.9\,\mathrm{dB}\)</span> خوانده شد که با پیش‌بینی
+<span class="math inline">\(f^2\)</span> یعنی <span
+class="math inline">\(11.7\,\mathrm{dB}\)</span> سازگار است. شناسه
+برنامه ایستگاه 90 MHz برابر 8202 دیکد شد.</p>
+<p>در بخش دوم، با پیوند کابلی <span
+class="math inline">\(434\,\mathrm{MHz}\)</span> و تضعیف داخلی <span
+class="math inline">\(70\,\mathrm{dB}\)</span>، جداسازی استریو با
+lr_gain <span class="math inline">\(=-2.1\)</span> برابر <span
+class="math inline">\(47.9\)</span> تا <span
+class="math inline">\(48.9\,\mathrm{dB}\)</span> در جهت چپ و <span
+class="math inline">\(48.4\,\mathrm{dB}\)</span> در جهت راست اندازه‌گیری
+شد که به عدد <span class="math inline">\(49\,\mathrm{dB}\)</span>
+شبیه‌سازی دستورکار نزدیک است. جاروب lr_gain از <span
+class="math inline">\(-1.8\)</span> تا <span
+class="math inline">\(-2.4\)</span> نشان داد بیشینه دقیقاً در <span
+class="math inline">\(-2.1\)</span> است و همه نقطه‌ها حداکثر <span
+class="math inline">\(2.2\,\mathrm{dB}\)</span> با رابطه خطای بهره فاصله
+دارند. یک تا سه نمونه تأخیر اضافه، جداسازی را از بین برد و در سه نمونه
+کانال‌ها جابه‌جا شدند؛ حذف پایلوت هم خروجی را عملاً مونو کرد. در بخش سوم،
+RDS فرستنده کابلی با ۵۷ گروه در پنج ثانیه و نرخ خطای <span
+class="math inline">\(0.2\%\)</span> دیکد شد و صورت‌فلکی دو خوشه‌ای کاملاً
+جدا داشت. بخش چهارم (چالش تیمی RDS در برابر سطح سیگنال) انجام نشد؛
+بنابراین تحلیل الزامی سوم گزارش‌پذیر نیست.</p>
+<h2 id="مبانی-نظری-جلسه-دوم"><span
+class="header-section-number">17</span> مبانی نظری جلسه دوم</h2>
+<h2 data-number="17.1" id="سیگنال-مرکب-mpx"><span
+class="header-section-number">17.1</span> سیگنال مرکب MPX</h2>
+<p>خروجی آشکارساز FM ایستگاه استریو، طبق استاندارد ITU-R BS.450 و رابطه
+پیش‌گزارش، چنین است: <span
+class="math display">\[m(t)=0.9\Big[\tfrac{L+R}{2}+\tfrac{L-R}{2}\sin(2\omega_pt)\Big]+0.1\sin(\omega_pt)+m_{\mathrm{RDS}}(t),\qquad
+\omega_p=2\pi\times19\,\mathrm{kHz}.
+\label{eq:mpx}\]</span> جمع L+R در <span
+class="math inline">\(0\)</span> تا <span
+class="math inline">\(15\,\mathrm{kHz}\)</span>، پایلوت در <span
+class="math inline">\(19\,\mathrm{kHz}\)</span>، تفاضل L<span
+class="math inline">\(-\)</span>R به‌صورت DSB-SC در <span
+class="math inline">\(23\)</span> تا <span
+class="math inline">\(53\,\mathrm{kHz}\)</span> (بدون حامل در <span
+class="math inline">\(38\,\mathrm{kHz}\)</span>) و RDS به‌صورت BPSK
+دوفازی روی حامل حذف‌شده <span
+class="math inline">\(57\,\mathrm{kHz}=3\times19\,\mathrm{kHz}\)</span>
+قرار دارند. چون نماد دوفازی میانگین صفر دارد، طیف RDS در خود <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> صفر و در دو طرف آن، در
+حدود <span class="math inline">\(\pm1.19\,\mathrm{kHz}\)</span>، بیشینه
+دارد.</p>
+<h2 data-number="17.2" id="نویز-خروجی-تمایزگر"><span
+class="header-section-number">17.2</span> نویز خروجی تمایزگر</h2>
+<p>بالای آستانه، چگالی طیفی نویز خروجی تمایزگر با <span
+class="math inline">\(f^2\)</span> متناسب است: <span
+class="math display">\[\frac{S_n(f_2)}{S_n(f_1)}=20\log_{10}\frac{f_2}{f_1}\
+\mathrm{dB},\qquad 20\log_{10}\frac{65}{17}=11.65\,\mathrm{dB}.
+\label{eq:f2}\]</span></p>
+<h2 data-number="17.3" id="جداسازی-استریو-خطای-بهره-و-خطای-فاز"><span
+class="header-section-number">17.3</span> جداسازی استریو، خطای بهره و
+خطای فاز</h2>
+<p>گیرنده تفاضل را با بهره lr_gain بازسازی و ماتریس <span
+class="math inline">\(L=S+D\)</span>، <span
+class="math inline">\(R=S-D\)</span> را می‌سازد. اگر نسبت بهره تفاضل به
+مقدار بهینه <span class="math inline">\(k\)</span> باشد، با <span
+class="math inline">\(R=0\)</span>: <span
+class="math display">\[\mathrm{Sep}_{\mathrm{gain}}=20\log_{10}\left|\frac{1+k}{1-k}\right|,\qquad
+k=\frac{\text{lr\_gain}}{-2.1}.
+\label{eq:sepgain}\]</span> اگر حامل <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> بازسازی‌شده خطای فاز
+<span class="math inline">\(\phi\)</span> داشته باشد (پرسش ۲ پیش‌گزارش):
+<span
+class="math display">\[\mathrm{Sep}_{\phi}=20\log_{10}\frac{1+\cos\phi}{1-\cos\phi},\qquad
+\phi_n=n\times 360^\circ\times\frac{38}{240}=n\times57^\circ ,
+\label{eq:sepphi}\]</span> که <span class="math inline">\(n\)</span>
+تعداد نمونه تأخیر اضافه در نرخ <span
+class="math inline">\(240\,\mathrm{kHz}\)</span> است. برای <span
+class="math inline">\(n=1,2,3\)</span> به‌ترتیب <span
+class="math inline">\(+10.6\)</span>، <span
+class="math inline">\(-7.5\)</span> و <span
+class="math inline">\(-44.2\,\mathrm{dB}\)</span> به دست می‌آید؛ علامت
+منفی یعنی کانال مقابل بلندتر است.</p>
+<h2 data-number="17.4" id="ساختار-زمانی-rds"><span
+class="header-section-number">17.4</span> ساختار زمانی RDS</h2>
+<p>نرخ بیت <span class="math inline">\(57000/48=1187.5\)</span> بیت بر
+ثانیه و هر گروه <span class="math inline">\(104\)</span> بیت است؛ پس هر
+گروه <span class="math inline">\(87.6\,\mathrm{ms}\)</span> و نرخ اسمی
+<span class="math inline">\(11.4\)</span> گروه بر ثانیه، یعنی <span
+class="math inline">\(57\)</span> گروه در پنج ثانیه است. در شاخه RDS نرخ
+به <span class="math inline">\(19\,\mathrm{kHz}\)</span> برده می‌شود تا
+هر بیت <span class="math inline">\(16\)</span> و هر نیم‌بیت دوفازی <span
+class="math inline">\(8\)</span> نمونه داشته باشد.</p>
+<h2 id="تجهیزات-و-پیکربندی-جلسه-دوم"><span
+class="header-section-number">18</span> تجهیزات و پیکربندی جلسه دوم</h2>
+<ul>
+<li><p>دستگاه PZSDR P201PRO (AD9361)، آنتن روی RX1 برای بخش ایستگاه‌ها؛
+کابل TX1<span class="math inline">\(\to\)</span>RX1 برای پیوند
+کابلی.</p></li>
+<li><p>گیرنده lab02_stereo_rds_rx: نرخ‌های <span
+class="math inline">\(2.4\,\mathrm{MS/s}\)</span>، <span
+class="math inline">\(240\,\mathrm{kHz}\)</span> (باند پایه MPX) و <span
+class="math inline">\(48\,\mathrm{kHz}\)</span> (صوت)، تأکیدزدایی <span
+class="math inline">\(50\,\mu\mathrm{s}\)</span>، lr_gain <span
+class="math inline">\(=-2.1\)</span>، تأخیر
+(len(pilot_taps)-1)//2.</p></li>
+<li><p>فرستنده lab02_stereo_rds_tx: <span
+class="math inline">\(f_{tx}=434\,\mathrm{MHz}\)</span>، tx_atten <span
+class="math inline">\(=70\,\mathrm{dB}\)</span>، pilot level <span
+class="math inline">\(=0.1\)</span>، RDS level <span
+class="math inline">\(=0.027\)</span>، تن چپ <span
+class="math inline">\(1\,\mathrm{kHz}\)</span>، تن راست <span
+class="math inline">\(2.5\,\mathrm{kHz}\)</span>، دامنه دیجیتال <span
+class="math inline">\(0.5\)</span>.</p></li>
+<li><p>اتصال: کابل شبکه دستگاه در ابتدای جلسه پاسخ نداد و کار با اتصال
+USB و نشانی ip:192.168.2.1 ادامه یافت تا فرستنده و گیرنده هم‌زمان به
+دستگاه وصل شوند (بخش عیب‌یابی).</p></li>
+<li><p>ایمنی: تضعیف‌گر خارجی <span
+class="math inline">\(30\,\mathrm{dB}\)</span> در آزمایشگاه نبود و طبق
+دستور دستیار آموزشی تضعیف داخلی <span
+class="math inline">\(70\,\mathrm{dB}\)</span> به کار رفت. توان ورودی
+گیرنده با رابطه پیش‌گزارش حدود <span
+class="math inline">\(7-6-70-0.5\approx-69.5\,\mathrm{dBm}\)</span> است
+که بسیار کمتر از سقف <span
+class="math inline">\(-10\,\mathrm{dBm}\)</span> آیین‌نامه است؛ با این
+حال این روش با متن دستورکار متفاوت است و به‌عنوان انحراف از دستورکار ثبت
+می‌شود.</p></li>
+</ul>
+<h2 id="جلسه-دوم-بخش-اول-گیرنده-مونو-و-طیف-باند-پایه"><span
+class="header-section-number">19</span> جلسه دوم، بخش اول: گیرنده مونو و
+طیف باند پایه</h2>
+<h2 data-number="19.1" id="ایستگاه-90.0-mhz"><span
+class="header-section-number">19.1</span> ایستگاه 90.0 MHz</h2>
+<p>با بهره <span class="math inline">\(40.4\,\mathrm{dB}\)</span> توان
+کانال حدود <span class="math inline">\(-61.2\,\mathrm{dBFS}\)</span> و
+تنظیم دقیق <span class="math inline">\(690\,\mathrm{Hz}\)</span> بود؛
+شناسه برنامه PI = 8202 دیکد شد، اما صورت‌فلکی هنوز دو خوشه نشده بود و نام
+ایستگاه نیامد. با بیشینه بهره <span
+class="math inline">\(49.6\,\mathrm{dB}\)</span> توان کانال به <span
+class="math inline">\(-53\,\mathrm{dBFS}\)</span> رسید و اجزای MPX طبق
+جدول <a href="#tab:s2mpx" data-reference-type="ref"
+data-reference="tab:s2mpx">4</a> خوانده شد (شکل <a href="#fig:s2mpxlive"
+data-reference-type="ref" data-reference="fig:s2mpxlive">12</a>).</p>
+<figure id="fig:s2mpxlive">
+<a href="figs/s2_mpx_90MHz_live.jpg"><img src="figs/s2_mpx_90MHz_live.jpg" / loading="lazy"></a>
+<figcaption>نمایشگر MPX گیرنده روی 90.0 MHz با بهره 49.6 dB و FFT 4096؛
+مکان‌نما روی پایلوت: 19.05 kHz, <span
+class="math inline">\(-\)</span>38.49 dB (ساعت ۰۹:۱۶).</figcaption>
+</figure>
+<div id="tab:s2mpx">
+<div class="tbl"><table>
+<caption>اجزای طیف باند پایه (جدول tab:mpx دستورکار)، خوانده‌شده روی
+نمایشگر با بهره 49.6 dB</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">جزء</th>
+<th style="text-align: left;">مورد انتظار (kHz)</th>
+<th style="text-align: left;">90.0 MHz</th>
+<th style="text-align: left;">98.0 MHz</th>
+<th style="text-align: left;">واحد</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">پایلوت</td>
+<td style="text-align: left;">19.000</td>
+<td style="text-align: left;">19.05 kHz، <span
+class="math inline">\(-\)</span>38.5</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>36.0</td>
+<td style="text-align: left;">dB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">باند L<span
+class="math inline">\(-\)</span>R</td>
+<td style="text-align: left;">23 تا 53</td>
+<td style="text-align: left;">دیده می‌شود</td>
+<td style="text-align: left;">دیده می‌شود</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">برآمدگی RDS</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>58.5</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>54.6</td>
+<td style="text-align: left;">dB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">کف نویز حوالی 17 kHz</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>69.6</td>
+<td style="text-align: left;">ثبت نشد</td>
+<td style="text-align: left;">dB</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">کف نویز حوالی 65 kHz</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>58.7</td>
+<td style="text-align: left;">ثبت نشد</td>
+<td style="text-align: left;">dB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">توان کانال</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>53.0</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>55.6</td>
+<td style="text-align: left;">dBFS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">تنظیم دقیق (Fine tuning)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">690</td>
+<td style="text-align: left;">850</td>
+<td style="text-align: left;">Hz</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>لبه بالایی L+R و لبه‌های دقیق L<span class="math inline">\(-\)</span>R
+و پهنای RDS روی نمایشگر خوانده نشدند؛ این مقادیر در تحلیل آفلاین (بخش <a
+href="#sec:s2req1" data-reference-type="ref"
+data-reference="sec:s2req1">23.1</a>) از فایل خام استخراج شده‌اند.</p>
+<figure id="fig:s2mpx98">
+<a href="figs/s2_mpx_98MHz_live.jpg"><img src="figs/s2_mpx_98MHz_live.jpg" / loading="lazy"></a>
+<figcaption>نمایشگر MPX در ساعت ۰۹:۲۷، پیش از ضبط ایستگاه 98 MHz؛
+مکان‌نما روی پایلوت: 19.05 kHz, <span
+class="math inline">\(-\)</span>37.91 dB، توان کانال <span
+class="math inline">\(-\)</span>62.0 dBFS (خوانش لحظه‌ای).</figcaption>
+</figure>
+<h2 data-number="19.2" id="خطای-فرکانس-گیرنده"><span
+class="header-section-number">19.2</span> خطای فرکانس گیرنده</h2>
+<p>تنظیم دقیق لازم برای صفر کردن خطای حامل روی 90 و 98 مگاهرتز به‌ترتیب
+<span class="math inline">\(690\)</span> و <span
+class="math inline">\(850\,\mathrm{Hz}\)</span> بود که معادل <span
+class="math inline">\(690/90=7.7\,\mathrm{ppm}\)</span> و <span
+class="math inline">\(850/98=8.7\,\mathrm{ppm}\)</span> است. در جلسه اول
+روی 94 MHz مقدار <span class="math inline">\(500\,\mathrm{Hz}\)</span>
+یعنی <span class="math inline">\(5.3\,\mathrm{ppm}\)</span> خوانده شده
+بود.</p>
+<h2 data-number="19.3" id="تأکیدزدایی-و-ضبطها"><span
+class="header-section-number">19.3</span> تأکیدزدایی و ضبط‌ها</h2>
+<p>مقایسه شنیداری <span class="math inline">\(50\)</span> و <span
+class="math inline">\(75\,\mu\mathrm{s}\)</span> روی 98 MHz در
+یادداشت‌های جلسه ثبت نشده است. سه ضبط خام از ایستگاه‌ها گرفته شد (جدول <a
+href="#tab:s2files" data-reference-type="ref"
+data-reference="tab:s2files">5</a>)؛ ضبط از سیگنال کابلی گرفته نشد.</p>
+<div id="tab:s2files">
+<div class="tbl"><table>
+<caption>فایل‌های خام جلسه دوم (complex64، 240 kS/s، بهره 49.6
+dB)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">فایل</th>
+<th style="text-align: left;">مدت (s)</th>
+<th style="text-align: left;">توان متوسط I/Q (dBFS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td
+style="text-align: left;">Team-00_lab02_98000000_240000_49.6_20261125T092848.cf32</td>
+<td style="text-align: left;">11.00</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>56.16</td>
+</tr>
+<tr class="even">
+<td
+style="text-align: left;">Team-00_lab02_90000000_240000_49.6_20261125T092958.cf32</td>
+<td style="text-align: left;">7.80</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>50.76</td>
+</tr>
+<tr class="odd">
+<td
+style="text-align: left;">Team-00_lab02_90000000_240000_49.6_20261125T093036.cf32</td>
+<td style="text-align: left;">14.09</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>45.65</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>پیشوند Team-00 مقدار پیش‌فرض بلوک ضبط است؛ تغییر متغیر team در فلوگراف
+به بلوک ضبط اعمال نشد. فایل‌ها متعلق به تیم ERSA هستند. در این گزارش نام
+اصلی فایل‌ها آمده است؛ روی وب‌سایت تیم، همین فایل‌ها با نام استاندارد
+آیین‌نامه، مثلاً ersa_lab03_98000000_240000_49.6_20261125T092848.cf32،
+منتشر شده‌اند.</p>
+<h2 id="جلسه-دوم-بخش-دوم-بازسازی-استریو"><span
+class="header-section-number">20</span> جلسه دوم، بخش دوم: بازسازی
+استریو</h2>
+<h2 data-number="20.1" id="ایستگاه-روی-آنتن"><span
+class="header-section-number">20.1</span> ایستگاه روی آنتن</h2>
+<p>روی 98 MHz در حالت استریو صدا «خیلی پرخش‌تر» از مونو شنیده شد. هدفون
+در دسترس نبود و صدا با بلندگوی لپ‌تاپ شنیده شد؛ بنابراین جدایی فضایی چپ و
+راست با گوش قابل قضاوت نبود و این بخش با پیوند کابلی به‌صورت عددی
+اندازه‌گیری شد.</p>
+<h2 data-number="20.2" id="طیف-فرستنده-کابلی"><span
+class="header-section-number">20.2</span> طیف فرستنده کابلی</h2>
+<p>در پنجره فرستنده (شکل <a href="#fig:s2tx" data-reference-type="ref"
+data-reference="fig:s2tx">14</a>) با تن فقط در کانال چپ، خطوط <span
+class="math inline">\(1\,\mathrm{kHz}\)</span> (حدود <span
+class="math inline">\(-22\,\mathrm{dB}\)</span>)، پایلوت <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> (حدود <span
+class="math inline">\(-35\,\mathrm{dB}\)</span>)، دو باند کناری <span
+class="math inline">\(37\)</span> و <span
+class="math inline">\(39\,\mathrm{kHz}\)</span> (حدود <span
+class="math inline">\(-29\,\mathrm{dB}\)</span>) و RDS در <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> (حدود <span
+class="math inline">\(-62\,\mathrm{dB}\)</span>) دیده شدند و در <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> خطی نبود. اختلاف <span
+class="math inline">\(1\,\mathrm{kHz}\)</span> با <span
+class="math inline">\(37/39\,\mathrm{kHz}\)</span> حدود <span
+class="math inline">\(6\)</span> تا <span
+class="math inline">\(7\,\mathrm{dB}\)</span> و با پایلوت حدود <span
+class="math inline">\(13\)</span> تا <span
+class="math inline">\(14\,\mathrm{dB}\)</span> است؛ از دامنه‌های <span
+class="math inline">\(0.45\)</span>، <span
+class="math inline">\(0.225\)</span> و <span
+class="math inline">\(0.1\)</span> پرسش ۱ پیش‌گزارش، مقدار نظری <span
+class="math inline">\(20\log_{10}(0.45/0.225)=6.0\,\mathrm{dB}\)</span>
+و <span
+class="math inline">\(20\log_{10}(0.45/0.1)=13.1\,\mathrm{dB}\)</span>
+به دست می‌آید.</p>
+<figure id="fig:s2tx">
+<a href="figs/s2_tx_baseband.jpg"><img src="figs/s2_tx_baseband.jpg" / loading="lazy"></a>
+<figcaption>پنجره فرستنده کابلی: تنظیمات (tx_atten = 70، RDS level =
+0.027، pilot = 0.1، f_tx = 434 MHz) و طیف MPX ارسالی.</figcaption>
+</figure>
+<h2 data-number="20.3" id="جداسازی-استریو-و-جاروب-lr_gain"><span
+class="header-section-number">20.3</span> جداسازی استریو و جاروب
+lr_gain</h2>
+<p>گیرنده روی <span class="math inline">\(434\,\mathrm{MHz}\)</span>،
+بهره <span class="math inline">\(20.7\,\mathrm{dB}\)</span> و توان کانال
+حدود <span class="math inline">\(-48\,\mathrm{dBFS}\)</span> بود. چون
+فرستنده و گیرنده یک نوسان‌ساز مشترک دارند، خطای فرکانس یکدیگر را خنثی
+می‌کنند و تنظیم دقیق روی صفر ماند. سطح تن در نمایشگر Left / right audio
+با قرار دادن مکان‌نما روی قله‌ها خوانده شد (جدول <a href="#tab:s2sep"
+data-reference-type="ref" data-reference="tab:s2sep">6</a>، شکل‌های <a
+href="#fig:s2left" data-reference-type="ref"
+data-reference="fig:s2left">16</a> و <a href="#fig:s2right"
+data-reference-type="ref" data-reference="fig:s2right">17</a>).</p>
+<div id="tab:s2sep">
+<div class="tbl"><table>
+<caption>جداسازی استریو با فرستنده کابلی (جدول tab:sep دستورکار)؛ ستون
+نظری از روابط <a href="#eq:sepgain" data-reference-type="eqref"
+data-reference="eq:sepgain">[eq:sepgain]</a> و <a href="#eq:sepphi"
+data-reference-type="eqref"
+data-reference="eq:sepphi">[eq:sepphi]</a></caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">تنظیم</th>
+<th style="text-align: left;">چپ (dB)</th>
+<th style="text-align: left;">راست (dB)</th>
+<th style="text-align: left;">جداسازی (dB)</th>
+<th style="text-align: left;">نظری (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>2.1، تأخیر درست، تن چپ</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>18.8</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span>66.7
+/ <span class="math inline">\(-\)</span>67.7</td>
+<td style="text-align: left;">47.9 / 48.9</td>
+<td style="text-align: left;">بیشینه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تن فقط در راست (2.5 kHz)</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>66.7</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>18.3</td>
+<td style="text-align: left;">48.4</td>
+<td style="text-align: left;">بیشینه</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>1.8</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>19.3</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>39.4</td>
+<td style="text-align: left;">20.1</td>
+<td style="text-align: left;">22.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>1.9</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>19.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>44.5</td>
+<td style="text-align: left;">25.4</td>
+<td style="text-align: left;">26.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>2.0</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>19.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>51.8</td>
+<td style="text-align: left;">32.7</td>
+<td style="text-align: left;">32.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>2.2</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>18.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>48.9</td>
+<td style="text-align: left;">30.8</td>
+<td style="text-align: left;">32.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>2.3</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>18.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>42.8</td>
+<td style="text-align: left;">24.7</td>
+<td style="text-align: left;">26.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lr_gain = <span
+class="math inline">\(-\)</span>2.4</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>17.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>40.1</td>
+<td style="text-align: left;">23.0</td>
+<td style="text-align: left;">23.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بهترین lr_gain = <span
+class="math inline">\(-\)</span>2.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>18.8</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>67.7</td>
+<td style="text-align: left;">48.9</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تأخیر یک نمونه بیشتر</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>20.5</td>
+<td style="text-align: left;">هم‌قد چپ (خوانده نشد)</td>
+<td style="text-align: left;"><span class="math inline">\(\approx
+0\)</span></td>
+<td style="text-align: left;">+10.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">تأخیر دو نمونه بیشتر</td>
+<td style="text-align: left;">خوانده نشد</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>22.0</td>
+<td style="text-align: left;">راست بلندتر</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>7.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تأخیر سه نمونه بیشتر</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>70 (تخمین)</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>14 (تخمین)</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>56</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>44.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pilot_gain = 0</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>23</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>23</td>
+<td style="text-align: left;"><span class="math inline">\(\approx
+0\)</span></td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<figure id="fig:s2sepplot">
+<a href="figs/s2_separation_lr_gain.png"><img src="figs/s2_separation_lr_gain.png" style="width:78.0%" / loading="lazy"></a>
+<figcaption>جداسازی اندازه‌گیری‌شده بر حسب |lr_gain| و منحنی نظری رابطه <a
+href="#eq:sepgain" data-reference-type="eqref"
+data-reference="eq:sepgain">[eq:sepgain]</a>.</figcaption>
+</figure>
+<figure id="fig:s2left">
+<a href="figs/s2_sep_left_tone.jpg"><img src="figs/s2_sep_left_tone.jpg" / loading="lazy"></a>
+<figcaption>نمایشگرهای MPX و Left / right audio با تن 1 kHz فقط در کانال
+چپ و lr_gain = <span class="math inline">\(-\)</span>2.1؛ قله آبی (چپ)
+بلند و قرمز (راست) در حد نویز.</figcaption>
+</figure>
+<figure id="fig:s2right">
+<a href="figs/s2_sep_right_tone.jpg"><img src="figs/s2_sep_right_tone.jpg" / loading="lazy"></a>
+<figcaption>همان آزمون در جهت مخالف (تن 2.5 kHz فقط در راست)؛ مکان‌نما:
+2.54 kHz, <span class="math inline">\(-\)</span>18.33 dB.</figcaption>
+</figure>
+<p>خطوط کوچک در <span class="math inline">\(3\)</span> و <span
+class="math inline">\(5\,\mathrm{kHz}\)</span> کانال راست (برای نمونه
+<span class="math inline">\(2.95\,\mathrm{kHz}\)</span>، <span
+class="math inline">\(-65.25\,\mathrm{dB}\)</span>) هارمونیک‌های سوم و
+پنجم تن <span class="math inline">\(1\,\mathrm{kHz}\)</span> هستند.</p>
+<h2 data-number="20.4" id="اثر-تأخیر"><span
+class="header-section-number">20.4</span> اثر تأخیر</h2>
+<p>مقدار بلوک Delay یک، دو و سه نمونه افزایش یافت و هر بار گیرنده دوباره
+اجرا شد. با یک نمونه، قله قرمز تقریباً هم‌قد آبی شد؛ با دو نمونه قرمز از
+آبی بالاتر رفت؛ و با سه نمونه کانال‌ها تقریباً کامل جابه‌جا شدند (شکل‌های <a
+href="#fig:s2d1" data-reference-type="ref"
+data-reference="fig:s2d1">18</a> و <a href="#fig:s2d3"
+data-reference-type="ref" data-reference="fig:s2d3">19</a>). سطح‌های
+جدول <a href="#tab:s2sep" data-reference-type="ref"
+data-reference="tab:s2sep">6</a> برای تأخیر اضافه، به‌جز <span
+class="math inline">\(-20.5\)</span> و <span
+class="math inline">\(-22.0\)</span>، از روی تصویر تخمین زده شده‌اند و
+دقت آن‌ها چند دسی‌بل است.</p>
+<figure id="fig:s2d1">
+<a href="figs/s2_delay_plus1.jpg"><img src="figs/s2_delay_plus1.jpg" / loading="lazy"></a>
+<figcaption>تأخیر یک نمونه بیشتر (ساعت ۱۰:۱۹): قله‌های چپ و راست در 1 kHz
+تقریباً هم‌سطح.</figcaption>
+</figure>
+<figure id="fig:s2d3">
+<a href="figs/s2_delay_plus3.jpg"><img src="figs/s2_delay_plus3.jpg" / loading="lazy"></a>
+<figcaption>تأخیر سه نمونه بیشتر (ساعت ۱۰:۲۱): تن چپ در کانال راست
+(قرمز) بلند و در کانال چپ کوتاه است.</figcaption>
+</figure>
+<h2 data-number="20.5" id="اثر-حذف-پایلوت"><span
+class="header-section-number">20.5</span> اثر حذف پایلوت</h2>
+<p>با pilot_gain = 0 خط <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> از طیف MPX حذف شد، چپ و
+راست هر دو حدود <span class="math inline">\(-23\,\mathrm{dB}\)</span> در
+<span class="math inline">\(1\,\mathrm{kHz}\)</span> شدند و دامنه پهنی
+بین <span class="math inline">\(-40\)</span> تا <span
+class="math inline">\(-80\,\mathrm{dB}\)</span> در <span
+class="math inline">\(\pm3\,\mathrm{kHz}\)</span> دور قله‌ها پدید آمد
+(شکل <a href="#fig:s2pilot" data-reference-type="ref"
+data-reference="fig:s2pilot">20</a>). صورت‌فلکی RDS در همین حالت دو
+خوشه‌ای ماند و ساعت RDS از ۰۶:۲۲ به ۰۶:۵۱ به‌روز شد.</p>
+<figure id="fig:s2pilot">
+<a href="figs/s2_pilot_off.jpg"><img src="figs/s2_pilot_off.jpg" / loading="lazy"></a>
+<figcaption>pilot_gain = 0: نبود خط 19 kHz و هم‌سطح شدن دو کانال با دامنه
+پهن دور تن.</figcaption>
+</figure>
+<h2 data-number="20.6" id="جابهجا-ماندن-کانالها-پس-از-آزمونها"><span
+class="header-section-number">20.6</span> جابه‌جا ماندن کانال‌ها پس از
+آزمون‌ها</h2>
+<p>پس از بازگرداندن تأخیر و پایلوت، تن چپ همچنان در کانال راست ظاهر شد
+(شکل <a href="#fig:s2swap" data-reference-type="ref"
+data-reference="fig:s2swap">21</a>). مقدار Delay برابر
+(len(pilot_taps)-1)//2 و lr_gain برابر <span
+class="math inline">\(-2.1\)</span> بازبینی شد و با اجرای دوباره هر دو
+فلوگراف هم مشکل رفع نشد. علت در جلسه پیدا نشد. همه اندازه‌گیری‌های جداسازی
+جدول <a href="#tab:s2sep" data-reference-type="ref"
+data-reference="tab:s2sep">6</a> پیش از این رخداد انجام شده‌اند.</p>
+<figure id="fig:s2swap">
+<a href="figs/s2_channel_swap.jpg"><img src="figs/s2_channel_swap.jpg" / loading="lazy"></a>
+<figcaption>وضعیت جابه‌جا ماندن کانال‌ها پس از آزمون تأخیر و پایلوت (ساعت
+۱۰:۳۰).</figcaption>
+</figure>
+<h2 id="جلسه-دوم-بخش-سوم-دیکد-rds"><span
+class="header-section-number">21</span> جلسه دوم، بخش سوم: دیکد RDS</h2>
+<p>با پیوند کابلی، صورت‌فلکی RDS دو خوشه کاملاً جدا روی محور حقیقی تشکیل
+داد (شکل <a href="#fig:s2rds" data-reference-type="ref"
+data-reference="fig:s2rds">22</a>). مقادیر دیکدشده در جدول <a
+href="#tab:s2rds" data-reference-type="ref"
+data-reference="tab:s2rds">7</a> آمده است. شمارنده کنسول <span
+class="math inline">\(57\)</span> گروه در پنج ثانیه با نرخ خطای <span
+class="math inline">\(0.2\%\)</span> نشان داد؛ یک سطر <span
+class="math inline">\(42\)</span> گروه (<span
+class="math inline">\(26.4\%\)</span> خطا) هم دیده شد که هم‌زمان با قطع و
+وصل پایلوت یا شروع گیرنده بود.</p>
+<div id="tab:s2rds">
+<div class="tbl"><table>
+<caption>خروجی پنل RDS با فرستنده کابلی (بهره 20.7 dB، توان کانال <span
+class="math inline">\(-\)</span>48.1 dBFS)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">مقدار</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">نام ایستگاه (PS)</td>
+<td style="text-align: left;">TEAM-00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">شناسه برنامه (PI)</td>
+<td style="text-align: left;">D300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">نوع برنامه (PTY)</td>
+<td style="text-align: left;">Serious Classical</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">فرکانس جایگزین (AF)</td>
+<td style="text-align: left;">89.8 MHz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ساعت (CT)</td>
+<td style="text-align: left;">25.11.2026, 06:22 (+3.0h)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">متن رادیویی (RT)</td>
+<td style="text-align: left;">SDR LAB</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پرچم‌ها در تصویر ۰۹:۵۷</td>
+<td style="text-align: left;">TP، Music، Mono، stPTY</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">گروه در پنج ثانیه / نرخ خطا</td>
+<td style="text-align: left;">57 / 0.2%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>مقادیر PS، CT و RT از یادداشت جلسه است؛ در تصویر ساعت ۰۹:۵۷ هنوز کامل
+نشده بودند. شناسه D300 برابر D3 به‌اضافه pi_ref = 0 است و با مقدار مورد
+انتظار فلوگراف می‌خواند. تغییر ps_name به ERSA و pi_ref به <span
+class="math inline">\(1\)</span> ذخیره و اعمال نشد؛ بنابراین زمان کامل
+شدن نام و شناسه D301 اندازه‌گیری نشد.</p>
+<figure id="fig:s2rds">
+<a href="figs/s2_rds_cable_decode.jpg"><img src="figs/s2_rds_cable_decode.jpg" / loading="lazy"></a>
+<figcaption>دیکد RDS فرستنده کابلی: پنل RDS و صورت‌فلکی دو خوشه‌ای (ساعت
+۰۹:۵۷).</figcaption>
+</figure>
+<p>بررسی چهار ایستگاه با آنتن کامل نشد: در پایان جلسه پس از جدا کردن
+کابل و بستن آنتن، توان کانال 90 MHz به <span
+class="math inline">\(-64.4\,\mathrm{dBFS}\)</span> افت کرد (در ابتدای
+جلسه با همان بهره <span class="math inline">\(-53\)</span>). از دو
+ایستگاه، داده بخش اول موجود است: 90 MHz با PI = 8202، پایلوت و RDS؛ و 98
+MHz با پایلوت، باند استریو و RDS.</p>
+<h2 id="جلسه-دوم-بخش-چهارم-rds-در-برابر-سطح-سیگنال"><span
+class="header-section-number">22</span> جلسه دوم، بخش چهارم: RDS در
+برابر سطح سیگنال</h2>
+<p>این بخش (چالش تیمی، جدول tab:rdslevel دستورکار) انجام نشد. زمان جلسه
+صرف رفع مشکل اتصال در ابتدای جلسه و مشکل جابه‌جایی کانال‌ها شد. هیچ عددی
+برای این بخش در گزارش ساخته نشده است.</p>
+<h2 id="تحلیلهای-الزامی-جلسه-دوم"><span
+class="header-section-number">23</span> تحلیل‌های الزامی جلسه دوم</h2>
+<h2 data-number="23.1" id="sec:s2req1"><span
+class="header-section-number">23.1</span> تحلیل ۱: طیف باند پایه از فایل
+خام با کد خودمان</h2>
+<p>هر سه فایل جلسه دوم با کد analysis/analyze_s2.py پردازش شدند:
+آشکارساز قطبی <span class="math inline">\(\hat
+f[n]=\frac{f_s}{2\pi}\arg\!\left(x[n]\,x^*[n-1]\right)\)</span>، حذف
+میانگین، و طیف Welch با N = 4096 (فاصله خانه‌ها <span
+class="math inline">\(58.6\,\mathrm{Hz}\)</span>) و پنجره
+Blackman–Harris، مثل نمایشگر جلسه. سطح‌ها نسبت به خط پایلوت بیان شده‌اند.
+برای فرکانس دقیق پایلوت، یک FFT بلند <span
+class="math inline">\(2^{19}\)</span> نقطه‌ای (فاصله خانه <span
+class="math inline">\(0.46\,\mathrm{Hz}\)</span>) با درون‌یابی سهمی به
+کار رفت.</p>
+<figure id="fig:s2mpx98raw">
+<a href="figs/s2_mpx_98MHz_20261125T092848.png"><img src="figs/s2_mpx_98MHz_20261125T092848.png" / loading="lazy"></a>
+<figcaption>طیف MPX به‌دست‌آمده از فایل خام 98 MHz با کد تیم. پایلوت،
+<span class="math inline">\(2f_p\)</span> (مرکز L<span
+class="math inline">\(-\)</span>R)، مرکز RDS و <span
+class="math inline">\(3f_p\)</span> علامت خورده‌اند؛ مثلث‌ها دو لوب RDS را
+نشان می‌دهند.</figcaption>
+</figure>
+<figure id="fig:s2mpx90raw">
+<a href="figs/s2_mpx_90MHz_20261125T093036.png"><img src="figs/s2_mpx_90MHz_20261125T093036.png" / loading="lazy"></a>
+<figcaption>طیف MPX فایل خام 90 MHz (ساعت ۰۹:۳۰:۳۶، 14.1
+s).</figcaption>
+</figure>
+<div id="tab:s2raw">
+<div class="tbl"><table>
+<caption>اجزای MPX استخراج‌شده از فایل‌های خام (سطح‌ها نسبت به پایلوت،
+dB)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">98 MHz, 092848</th>
+<th style="text-align: left;">90 MHz, 092958</th>
+<th style="text-align: left;">90 MHz, 093036</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">فرکانس پایلوت، Welch / دقیق (Hz)</td>
+<td style="text-align: left;">18984.4 / 19000.20</td>
+<td style="text-align: left;">18984.4 / 19000.65</td>
+<td style="text-align: left;">18984.4 / 19000.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">لوب‌های RDS (Hz)</td>
+<td style="text-align: left;">55839.8 / 58183.6</td>
+<td style="text-align: left;">55839.8 / 58183.6</td>
+<td style="text-align: left;">55781.2 / 58242.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">مرکز RDS و فاصله لوب‌ها (Hz)</td>
+<td style="text-align: left;">57011.7، 2343.8</td>
+<td style="text-align: left;">57011.7، 2343.8</td>
+<td style="text-align: left;">57011.7، 2460.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">سطح لوب RDS</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>17.3</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>17.8</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>11.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">باند L<span
+class="math inline">\(-\)</span>R منهای کف 60–70 kHz</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>3.5</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>3.0</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>1.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">کف نویز 17 kHz / 65 kHz</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span>27.1
+/ <span class="math inline">\(-\)</span>18.8</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span>27.2
+/ <span class="math inline">\(-\)</span>22.4</td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span>14.7
+/ <span class="math inline">\(-\)</span>12.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">اختلاف نویز 65 و 17 kHz</td>
+<td style="text-align: left;">8.3</td>
+<td style="text-align: left;">4.7</td>
+<td style="text-align: left;">2.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">آفست DC خروجی آشکارساز (Hz)</td>
+<td style="text-align: left;">7.1</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>394.2</td>
+<td style="text-align: left;">191.8</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>تفسیر.</strong> پایلوت در هر سه فایل در <span
+class="math inline">\(19000.2\)</span> تا <span
+class="math inline">\(19000.65\,\mathrm{Hz}\)</span> است؛ خطای کمتر از
+<span class="math inline">\(0.7\,\mathrm{Hz}\)</span> (<span
+class="math inline">\(34\,\mathrm{ppm}\)</span> نسبی) هم‌مرتبه دقت <span
+class="math inline">\(\pm2\,\mathrm{Hz}\)</span> استاندارد و خطای ساعت
+نمونه‌برداری است و نشان می‌دهد عدد <span
+class="math inline">\(19.05\,\mathrm{kHz}\)</span> نمایشگر صرفاً حاصل
+تفکیک <span class="math inline">\(58.6\,\mathrm{Hz}\)</span> خانه‌های FFT
+و جای مکان‌نما بوده است. RDS با دو لوب متقارن به فاصله حدود <span
+class="math inline">\(2.34\,\mathrm{kHz}\)</span> و مرکز <span
+class="math inline">\(57.01\,\mathrm{kHz}=3f_p\)</span> دیده می‌شود؛ این
+شکل دقیقاً امضای BPSK دوفازی با نرخ <span
+class="math inline">\(1187.5\)</span> بیت بر ثانیه است (لوب‌ها در <span
+class="math inline">\(\pm1187.5\,\mathrm{Hz}\)</span> از مرکز). باند
+L<span class="math inline">\(-\)</span>R در فایل‌های خام از کف نویز مجاور
+بالاتر نیست، در حالی که روی نمایشگر زنده «دیده می‌شد»؛ این تفاوت نشان
+می‌دهد محتوای تفاضل برنامه در لحظه‌های ضبط کم بوده یا نسبت حامل به نویز
+ضبط‌ها برای بیرون آمدن آن از کف نویز <span
+class="math inline">\(f^2\)</span> کافی نبوده است. کف نویز در همه فایل‌ها
+با فرکانس بالا می‌رود، اما شیب آن (<span
+class="math inline">\(2.7\)</span> تا <span
+class="math inline">\(8.3\,\mathrm{dB}\)</span> میان <span
+class="math inline">\(17\)</span> و <span
+class="math inline">\(65\,\mathrm{kHz}\)</span>) کمتر از <span
+class="math inline">\(11.7\,\mathrm{dB}\)</span> نظری است و طیف بالای
+حدود <span class="math inline">\(60\,\mathrm{kHz}\)</span> تقریباً صاف
+می‌شود؛ این رفتار نزدیک آستانه FM مورد انتظار است که در آن جهش‌های فاز
+(click) نویز سفید به خروجی می‌افزایند. فایل 093036 که کمترین اختلاف را
+دارد، بالاترین کف نسبی را هم دارد و ضعیف‌ترین نسبت حامل به نویز را نشان
+می‌دهد.</p>
+<h2 data-number="23.2" id="تحلیل-۲-جداسازی-استریو"><span
+class="header-section-number">23.2</span> تحلیل ۲: جداسازی استریو</h2>
+<p>بیشینه جداسازی در lr_gain = <span class="math inline">\(-\)</span>2.1
+است و با <span class="math inline">\(47.9\)</span> تا <span
+class="math inline">\(48.9\,\mathrm{dB}\)</span> فقط حدود <span
+class="math inline">\(0.1\)</span> تا <span
+class="math inline">\(1.1\,\mathrm{dB}\)</span> کمتر از <span
+class="math inline">\(49\,\mathrm{dB}\)</span> شبیه‌سازی کانال ایده‌آل
+دستورکار است. تکرار همان تنظیم اختلاف <span
+class="math inline">\(1\,\mathrm{dB}\)</span> داد که عدم‌قطعیت خواندن با
+مکان‌نما است. جداسازی در دو جهت (<span
+class="math inline">\(47.9\)</span> و <span
+class="math inline">\(48.4\,\mathrm{dB}\)</span>) تقریباً برابر است و
+گیرنده متقارن رفتار می‌کند. در شکل <a href="#fig:s2sepplot"
+data-reference-type="ref" data-reference="fig:s2sepplot">15</a>، نقطه‌های
+خطای بهره با رابطه <a href="#eq:sepgain" data-reference-type="eqref"
+data-reference="eq:sepgain">[eq:sepgain]</a> در فاصله <span
+class="math inline">\(-2.2\)</span> تا <span
+class="math inline">\(+0.4\,\mathrm{dB}\)</span> هستند (برای <span
+class="math inline">\(-\)</span>2.0: <span
+class="math inline">\(32.7\)</span> در برابر <span
+class="math inline">\(32.3\)</span>، خطای نسبی <span
+class="math inline">\(1.2\%\)</span>؛ دستورکار برای این مقدار <span
+class="math inline">\(34\,\mathrm{dB}\)</span> گفته بود). اندازه‌گیری‌ها
+در سمت <span class="math inline">\(|k|&gt;1\)</span> به‌طور سامان‌مند
+<span class="math inline">\(2\)</span> تا <span
+class="math inline">\(2.2\,\mathrm{dB}\)</span> کمتر از نظری‌اند؛ یکی از
+دلایل ممکن این است که بهینه واقعی کمی کمتر از <span
+class="math inline">\(2.1\)</span> است و با گام <span
+class="math inline">\(0.1\)</span> دقیق پیدا نشده است. بنابراین مقدار
+پیش‌فرض <span class="math inline">\(-2.1\)</span> برای این سخت‌افزار و
+پیوند کابلی بهینه است و جداسازی گیرنده را خطای بهره، نه خطای فاز، محدود
+می‌کند.</p>
+<p>اثر تأخیر از رابطه <a href="#eq:sepphi" data-reference-type="eqref"
+data-reference="eq:sepphi">[eq:sepphi]</a> پیروی می‌کند: پیش‌بینی برای یک
+نمونه <span class="math inline">\(+10.6\,\mathrm{dB}\)</span> بود و
+مشاهده هم‌سطح شدن دو کانال (جداسازی نزدیک صفر) بود؛ برای دو نمونه، علامت
+منفی (راست بلندتر) پیش‌بینی و مشاهده شد؛ و برای سه نمونه با <span
+class="math inline">\(171^\circ\)</span> خطا، جابه‌جایی تقریباً کامل
+پیش‌بینی و دیده شد (<span class="math inline">\(\approx-56\)</span> در
+برابر <span class="math inline">\(-44\,\mathrm{dB}\)</span>، با تخمین
+تصویری). اختلاف یک نمونه با نظریه از دقیق‌تر بودن پیش‌بینی برای یک سامانه
+ایده‌آل و از خوانش تصویری بدون عدد دقیق قرمز ناشی است. جهت همه تغییرات
+درست است و نشان می‌دهد هم‌زمانی تأخیر <span
+class="math inline">\(289\)</span> نمونه‌ای بلوک Delay با تأخیر فیلتر
+پایلوت شرط لازم جداسازی است.</p>
+<h2 data-number="23.3" id="تحلیل-۳-نرخ-خطای-rds-در-برابر-cnr"><span
+class="header-section-number">23.3</span> تحلیل ۳: نرخ خطای RDS در برابر
+CNR</h2>
+<p>چون بخش چهارم انجام نشد، منحنی نرخ خطای گروه بر حسب CNR، CNR متناظر
+با ۵۰ درصد و عدم‌قطعیت آن قابل گزارش نیست. تنها نقطه موجود، سیگنال کابلی
+قوی با نرخ خطای <span class="math inline">\(0.2\%\)</span> است که در
+ناحیه بی‌خطای منحنی قرار دارد.</p>
+<h2 id="پاسخ-پرسشهای-دستورکار-جلسه-دوم"><span
+class="header-section-number">24</span> پاسخ پرسش‌های دستورکار جلسه
+دوم</h2>
+<h2 class="unnumbered" id="پرسش-۱-چرا-کف-نویز-با-فرکانس-بالا-میرود">پرسش
+۱: چرا کف نویز با فرکانس بالا می‌رود؟</h2>
+<p>تمایزگر مشتق فاز را می‌دهد؛ نویز جمعی گاوسی روی حامل، نویز فاز با
+چگالی تقریباً ثابت می‌سازد و مشتق‌گیری در حوزه فرکانس ضرب در <span
+class="math inline">\(j2\pi f\)</span> است؛ پس چگالی توان نویز خروجی با
+<span class="math inline">\(f^2\)</span> رشد می‌کند. روی نمایشگر زنده
+اختلاف <span class="math inline">\(65\)</span> و <span
+class="math inline">\(17\,\mathrm{kHz}\)</span> برابر <span
+class="math inline">\(-58.7-(-69.6)=10.9\,\mathrm{dB}\)</span> بود که با
+<span class="math inline">\(11.65\,\mathrm{dB}\)</span> رابطه <a
+href="#eq:f2" data-reference-type="eqref"
+data-reference="eq:f2">[eq:f2]</a> فقط <span
+class="math inline">\(0.75\,\mathrm{dB}\)</span> (<span
+class="math inline">\(6.4\%\)</span>) اختلاف دارد. در فایل‌های خام اختلاف
+کمتر بود (<span class="math inline">\(2.7\)</span> تا <span
+class="math inline">\(8.3\,\mathrm{dB}\)</span>)، که به نزدیکی سیگنال
+ضبط‌شده به آستانه و افزوده شدن نویز ضربه‌ای سفید نسبت داده می‌شود (تحلیل
+۱).</p>
+<h2 class="unnumbered" id="پرسش-۲-دقت-خواندن-فرکانس-پایلوت">پرسش ۲: دقت
+خواندن فرکانس پایلوت</h2>
+<p>روی نمایشگر <span class="math inline">\(19.05\,\mathrm{kHz}\)</span>
+خوانده شد؛ اختلاف <span class="math inline">\(50\,\mathrm{Hz}\)</span>
+از یک خانه FFT (<span
+class="math inline">\(240000/4096=58.6\,\mathrm{Hz}\)</span>) کمتر است،
+پس دقت را تفکیک نمایشگر محدود می‌کند. در تحلیل آفلاین با FFT بلند، <span
+class="math inline">\(19000.2\)</span> تا <span
+class="math inline">\(19000.65\,\mathrm{Hz}\)</span> به دست آمد. خطای
+نوسان‌ساز محلی گیرنده (<span class="math inline">\(7.7\)</span> تا <span
+class="math inline">\(8.7\,\mathrm{ppm}\)</span> در این جلسه) فقط فرکانس
+حامل را جابه‌جا می‌کند و پس از آشکارسازی به یک آفست DC تبدیل می‌شود؛ روی
+پایلوت اثری ندارد. تنها خطای ساعت نمونه‌برداری محور فرکانس باند پایه را
+به‌صورت نسبی تغییر می‌دهد که برای چند ده ppm در <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> کمتر از یک هرتز است.</p>
+<h2 class="unnumbered" id="پرسش-۳-چرا-بلوک-delay-لازم-است">پرسش ۳: چرا
+بلوک Delay لازم است؟</h2>
+<p>فیلتر میان‌گذر فاز خطی پایلوت با <span
+class="math inline">\(N=579\)</span> ضریب، <span
+class="math inline">\((N-1)/2=289\)</span> نمونه تأخیر دارد. حامل <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> از پایلوت فیلترشده ساخته
+می‌شود، پس سیگنال MPX مسیر ضرب هم باید همین قدر عقب بیفتد تا فاز حامل با
+زیرحامل ارسالی هم‌خوان باشد. هر نمونه خطا <span
+class="math inline">\(57^\circ\)</span> خطای فاز در <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> می‌سازد و طبق رابطه <a
+href="#eq:sepphi" data-reference-type="eqref"
+data-reference="eq:sepphi">[eq:sepphi]</a> جداسازی را به <span
+class="math inline">\(10.6\,\mathrm{dB}\)</span> می‌رساند؛ اندازه‌گیری با
+یک نمونه، دو کانال تقریباً هم‌سطح را نشان داد (بخش تحلیل ۲).</p>
+<h2 class="unnumbered" id="پرسش-۴-با-حذف-پایلوت-چه-رخ-داد">پرسش ۴: با
+حذف پایلوت چه رخ داد؟</h2>
+<p>بدون پایلوت، PLL پایلوت چیزی برای قفل شدن ندارد و روی نویز سرگردان
+می‌شود؛ حامل <span class="math inline">\(38\,\mathrm{kHz}\)</span> با فاز
+و فرکانس تصادفی ساخته می‌شود و <span
+class="math inline">\(\cos\phi\)</span> میانگین صفر پیدا می‌کند. در نتیجه
+<span class="math inline">\(D\approx0\)</span>، چپ و راست هر دو برابر
+<span class="math inline">\(S\)</span> و هم‌سطح (<span
+class="math inline">\(-23\,\mathrm{dB}\)</span>) شدند و جمله تفاضل که با
+حامل تصادفی ضرب شده بود، به‌صورت دامنه پهن <span
+class="math inline">\(\pm3\,\mathrm{kHz}\)</span> دور تن ظاهر شد. شاخه
+RDS وابسته به پایلوت نیست و گیرنده صورت‌فلکی آن با حلقه خودش قفل می‌کند؛
+برای همین RDS سالم ماند. گیرنده‌های تجاری نبود پایلوت را آشکار می‌کنند و
+خودکار به مونو می‌روند تا نه این اعوجاج و نه نویز باند <span
+class="math inline">\(23\)</span> تا <span
+class="math inline">\(53\,\mathrm{kHz}\)</span> وارد صدا شود.</p>
+<h2 class="unnumbered"
+id="پرسش-۵-چرا-استریو-روی-ایستگاه-ضعیف-پرنویزتر-است">پرسش ۵: چرا استریو
+روی ایستگاه ضعیف پرنویزتر است؟</h2>
+<p>صدای مونو فقط نویز <span class="math inline">\(0\)</span> تا <span
+class="math inline">\(15\,\mathrm{kHz}\)</span> را می‌گیرد، اما سیگنال
+تفاضل از باند <span class="math inline">\(23\)</span> تا <span
+class="math inline">\(53\,\mathrm{kHz}\)</span> پایین آورده می‌شود که
+چگالی نویز <span class="math inline">\(f^2\)</span> در آن چند برابر است.
+طبق پیش‌گزارش، توان نویز باند تفاضل حدود <span
+class="math inline">\(16\,\mathrm{dB}\)</span> بیشتر از باند مونو است و
+این نویز در ماتریس به هر دو کانال افزوده می‌شود. این با شنیده شدن صدای
+«خیلی پرخش‌تر» در حالت استریو روی 98 MHz هم‌خوان است.</p>
+<h2 class="unnumbered"
+id="پرسش-۶-چرا-شاخه-rds-به-نرخ-19mathrmkhz-برده-میشود">پرسش ۶: چرا شاخه
+RDS به نرخ <span class="math inline">\(19\,\mathrm{kHz}\)</span> برده
+می‌شود؟</h2>
+<p>در <span class="math inline">\(19\,\mathrm{kHz}\)</span> هر بیت <span
+class="math inline">\(19000/1187.5=16\)</span> نمونه و هر نیم‌بیت دوفازی
+<span class="math inline">\(8\)</span> نمونه دارد. عدد صحیح نمونه در هر
+نماد به بلوک Symbol Sync اجازه می‌دهد با نسبت ثابت sps = 16 و آشکارساز
+خطای زمانی ساده کار کند و فیلتر منطبق دوفازی (تفاضل دو RRC با فاصله
+<span class="math inline">\(8\)</span> نمونه) بدون درون‌یابی کسری ساخته
+شود. نرخ <span class="math inline">\(19\,\mathrm{kHz}\)</span> هم از
+<span class="math inline">\(24\,\mathrm{kHz}\)</span> با نسبت گویای
+<span class="math inline">\(19/24\)</span> به دست می‌آید و هم با پایلوت
+هم‌نسبت است (<span class="math inline">\(57=3\times19\)</span>).</p>
+<h2 class="unnumbered" id="پرسشهای-۷-و-۸-بخش-چهارم">پرسش‌های ۷ و ۸ (بخش
+چهارم)</h2>
+<p>این دو پرسش به نتایج چالش تیمی وابسته‌اند که انجام نشد. پیش‌بینی
+پیش‌گزارش این بود که با کم شدن سیگنال، اول RDS، تقریباً هم‌زمان استریو و در
+آخر مونو از بین می‌رود؛ زیرا RDS هم در ناحیه پرنویز <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> قرار دارد و هم فقط حدود
+<span class="math inline">\(2\,\mathrm{kHz}\)</span> انحراف دارد (<span
+class="math inline">\(30.6\,\mathrm{dB}\)</span> کمتر از صدا). این
+پیش‌بینی در این جلسه آزموده نشد.</p>
+<h2 class="unnumbered"
+id="پرسش-گسترشی-چرا-پایلوت-19mathrmkhz-و-نه-حامل-38mathrmkhz">پرسش
+گسترشی: چرا پایلوت <span class="math inline">\(19\,\mathrm{kHz}\)</span>
+و نه حامل <span class="math inline">\(38\,\mathrm{kHz}\)</span>؟</h2>
+<ol>
+<li><p><strong>فاصله طیفی:</strong> <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> در شکاف خالی بین لبه
+<span class="math inline">\(15\,\mathrm{kHz}\)</span> صدای مونو و لبه
+<span class="math inline">\(23\,\mathrm{kHz}\)</span> باند تفاضل قرار
+دارد و با یک فیلتر باریک به‌آسانی جدا می‌شود؛ حامل <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> درست وسط باند تفاضل است
+و جدا کردنش از باندهای کناری با محتوای پایین صوت ممکن نیست.</p></li>
+<li><p><strong>توان:</strong> حذف حامل <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> (DSB-SC) سهم انحراف را
+برای صدا آزاد می‌کند؛ پایلوت فقط <span
+class="math inline">\(10\%\)</span> انحراف (<span
+class="math inline">\(-20\,\mathrm{dB}\)</span>) می‌گیرد، در حالی که
+ارسال حامل کامل <span class="math inline">\(38\,\mathrm{kHz}\)</span> با
+دامنه قابل قفل، سهم بیشتری از انحراف محدود <span
+class="math inline">\(75\,\mathrm{kHz}\)</span> را مصرف و سطح صدا را کم
+می‌کرد.</p></li>
+<li><p><strong>نویز:</strong> چگالی نویز <span
+class="math inline">\(f^2\)</span> در <span
+class="math inline">\(19\,\mathrm{kHz}\)</span> حدود <span
+class="math inline">\(6\,\mathrm{dB}\)</span> (<span
+class="math inline">\(20\log_{10}2\)</span>) کمتر از <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> است، پس قفل روی پایلوت
+با همان توان پایدارتر است.</p></li>
+<li><p><strong>سازگاری:</strong> گیرنده مونو قدیمی با فیلتر <span
+class="math inline">\(15\,\mathrm{kHz}\)</span> پایلوت را نمی‌شنود. دو
+برابر کردن فرکانس پایلوت، حامل <span
+class="math inline">\(38\,\mathrm{kHz}\)</span> را با فاز دقیق می‌سازد (و
+سه برابر کردن آن مرجع <span
+class="math inline">\(57\,\mathrm{kHz}\)</span> را)؛ به شرطی که مقدار
+Delay درست باشد، چون خطای فاز پایلوت در حامل دو برابر می‌شود.</p></li>
+</ol>
+<h2 id="پیشبینی-در-برابر-اندازهگیری-جلسه-دوم"><span
+class="header-section-number">25</span> پیش‌بینی در برابر اندازه‌گیری،
+جلسه دوم</h2>
+<div id="tab:s2pred">
+<div class="tbl"><table>
+<caption>پیش‌بینی‌های پیش‌گزارش و دستورکار در برابر اندازه‌گیری جلسه
+دوم</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">پیش‌بینی</th>
+<th style="text-align: left;">اندازه‌گیری</th>
+<th style="text-align: left;">اختلاف / منبع خطا</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">فرکانس پایلوت (kHz)</td>
+<td style="text-align: left;">19.000</td>
+<td style="text-align: left;">19.05 نمایشگر؛ 19.0007 خام</td>
+<td style="text-align: left;">0.26% (یک خانه FFT)؛ 0.003%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مرکز RDS (kHz)</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57.01 (خام)</td>
+<td style="text-align: left;">0.02%، تفکیک 58.6 Hz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">خطوط فرستنده: 1 kHz منهای 37/39 (dB)</td>
+<td style="text-align: left;">6.0</td>
+<td style="text-align: left;">6–7</td>
+<td style="text-align: left;">خوانش تصویری</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">خطوط فرستنده: 1 kHz منهای پایلوت (dB)</td>
+<td style="text-align: left;">13.1</td>
+<td style="text-align: left;">13–14</td>
+<td style="text-align: left;">خوانش تصویری</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">نویز 65 منهای 17 kHz (dB)</td>
+<td style="text-align: left;">11.65</td>
+<td style="text-align: left;">10.9 نمایشگر؛ 2.7–8.3 خام</td>
+<td style="text-align: left;">6.4%؛ نزدیکی به آستانه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">جداسازی lr_gain = <span
+class="math inline">\(-\)</span>2.1 (dB)</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">47.9–48.9</td>
+<td style="text-align: left;">0.2–2.2%، خوانش مکان‌نما</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">جداسازی lr_gain = <span
+class="math inline">\(-\)</span>2.0 (dB)</td>
+<td style="text-align: left;">34 (دستورکار)؛ 32.3 (رابطه)</td>
+<td style="text-align: left;">32.7</td>
+<td style="text-align: left;">3.8%؛ 1.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">جداسازی، یک نمونه تأخیر (dB)</td>
+<td style="text-align: left;">10.6</td>
+<td style="text-align: left;"><span class="math inline">\(\approx
+0\)</span></td>
+<td style="text-align: left;">عدد قرمز خوانده نشد</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">جداسازی، سه نمونه تأخیر (dB)</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>44.2</td>
+<td style="text-align: left;"><span
+class="math inline">\(\approx-\)</span>56</td>
+<td style="text-align: left;">تخمین تصویری</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">گروه RDS در پنج ثانیه</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57، خطای 0.2%</td>
+<td style="text-align: left;">0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">زمان نام کامل (s)</td>
+<td style="text-align: left;"><span class="math inline">\(\geq
+0.35\)</span></td>
+<td style="text-align: left;">اندازه‌گیری نشد</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تضعیف تأکیدزدایی در 10 kHz (dB)</td>
+<td style="text-align: left;"><span
+class="math inline">\(-\)</span>10.4</td>
+<td style="text-align: left;">اندازه‌گیری نشد</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ترتیب از بین رفتن RDS/استریو/مونو</td>
+<td style="text-align: left;">RDS اول</td>
+<td style="text-align: left;">انجام نشد</td>
+<td style="text-align: left;">بخش ۴</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="عیبیابی-جلسه-دوم"><span
+class="header-section-number">26</span> عیب‌یابی جلسه دوم</h2>
+<div class="tbl"><table>
+<caption>مشکلات جلسه دوم، علت و راه‌حل</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">نشانه</th>
+<th style="text-align: left;">علت</th>
+<th style="text-align: left;">راه‌حل</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">خطای Unable to create context در اجرای
+گیرنده</td>
+<td style="text-align: left;">گیرنده به ip:192.168.1.10 وصل نمی‌شد</td>
+<td style="text-align: left;">بررسی اتصال</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ping پاسخ داد ولی iio_info خطای 10060
+داد</td>
+<td style="text-align: left;">کارت شبکه سیمی نشانی 192.168.1.20 نداشت و
+پاسخ ping از دستگاه دیگری روی وای‌فای بود</td>
+<td style="text-align: left;">تنظیم دستی نشانی؛ چون باز هم timeout شد،
+کار با اتصال USB ادامه یافت</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">iio_info در PowerShell شناخته نشد</td>
+<td style="text-align: left;">ابزار فقط در محیط Radioconda Prompt
+است</td>
+<td style="text-align: left;">اجرا در Radioconda Prompt</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No Pluto device found در گیرنده هنگام
+اجرای فرستنده</td>
+<td style="text-align: left;">با URI خالی، اتصال مستقیم USB انحصاری
+است</td>
+<td style="text-align: left;">URI هر دو فلوگراف ip:192.168.2.1 (شبکه روی
+USB)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">توان کانال <span
+class="math inline">\(-\)</span>78 dBFS و نبود سیگنال کابلی</td>
+<td style="text-align: left;">گیرنده هنوز روی 98 MHz بود</td>
+<td style="text-align: left;">تنظیم fc = 434000000 و Enter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">توان کانال <span
+class="math inline">\(-\)</span>77.9 در آزمون تأخیر</td>
+<td style="text-align: left;">فرستنده در حال اجرا نبود</td>
+<td style="text-align: left;">اجرای دوباره فرستنده</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Left tone = 2500 و RDS level = 0.01 به‌جای
+مقدار پیش‌فرض</td>
+<td style="text-align: left;">تغییر ناخواسته تنظیمات فرستنده</td>
+<td style="text-align: left;">بازگرداندن به 1000 و 0.027</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PS = TEAM-00، PI = D300 به‌جای نام تیم</td>
+<td style="text-align: left;">تغییر ps_name و pi_ref ذخیره نشد</td>
+<td style="text-align: left;">ثبت در گزارش؛ آزمون با مقدار پیش‌فرض</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">جابه‌جا ماندن کانال‌ها پس از آزمون تأخیر و
+پایلوت</td>
+<td style="text-align: left;">علت پیدا نشد؛ Delay و lr_gain درست
+بودند</td>
+<td style="text-align: left;">ثبت مشاهده؛ اندازه‌گیری‌ها پیش از رخداد
+معتبرند</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">افت توان 90 MHz به <span
+class="math inline">\(-\)</span>64.4 در پایان جلسه</td>
+<td style="text-align: left;">احتمالاً بسته نشدن درست آنتن پس از جدا کردن
+کابل</td>
+<td style="text-align: left;">بررسی ایستگاه‌ها ناتمام ماند</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فرستنده پس از جدا کردن کابل روشن ماند</td>
+<td style="text-align: left;">فراموشی بستن فلوگراف</td>
+<td style="text-align: left;">بستن فوری فرستنده</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="اگر-جلسه-دوم-را-دوباره-انجام-میدادیم"><span
+class="header-section-number">27</span> اگر جلسه دوم را دوباره انجام
+می‌دادیم</h2>
+<ol>
+<li><p>پیش از جلسه نشانی کارت شبکه سیمی و وای‌فای را بررسی و از ابتدا از
+ip:192.168.2.1 برای اجرای هم‌زمان فرستنده و گیرنده استفاده می‌کردیم تا وقت
+بخش چهارم از دست نرود.</p></li>
+<li><p>پس از هر تغییر در فلوگراف، فایل را ذخیره و نام تیم را در بلوک ضبط
+هم تنظیم می‌کردیم تا ضبط‌ها ersa و PS برابر ERSA باشد.</p></li>
+<li><p>برای هر خوانش با مکان‌نما، اسکرین‌شات همراه مقدار lr_gain و تأخیر
+ثبت می‌کردیم و عدد هر دو قله را جداگانه با پنهان کردن منحنی دیگر
+می‌خواندیم.</p></li>
+<li><p>یک ضبط ده‌ثانیه‌ای از سیگنال کابلی می‌گرفتیم تا جداسازی را آفلاین هم
+محاسبه کنیم، و هدفون می‌آوردیم.</p></li>
+</ol>
+<h2 id="نتیجهگیری-جلسه-دوم"><span
+class="header-section-number">28</span> نتیجه‌گیری جلسه دوم</h2>
+<p>رفتار گیرنده استریو و RDS روی سخت‌افزار با پیش‌بینی‌های پیش‌گزارش سازگار
+بود. اجزای MPX در فرکانس‌های مورد انتظار دیده شدند. تحلیل فایل خام،
+فرکانس پایلوت را با دقت کسری از هرتز نشان داد و طیف RDS نیز شکل دو لوبی
+در اطراف <span class="math inline">\(3f_p\)</span> داشت. جداسازی <span
+class="math inline">\(48\)</span> تا <span
+class="math inline">\(49\,\mathrm{dB}\)</span> در پیوند کابلی به حد
+شبیه‌سازی نزدیک بود. با تنظیم درست تأخیر، دقت بهره تفاضلی جداسازی را
+محدود می‌کند، اما حتی یک نمونه خطای تأخیر می‌تواند جداسازی را به‌هم بزند.
+با حذف پایلوت، خروجی استریو از بین رفت ولی RDS همچنان قابل دریافت بود.
+افزایش کف نویز با <span class="math inline">\(f^2\)</span> نیز علت
+پرنویزتر بودن استریو و آسیب‌پذیری RDS در ایستگاه ضعیف را نشان می‌دهد. بخش
+چهارم انجام نشد و بررسی نرخ خطای RDS بر حسب CNR باقی ماند.</p>
+<h2 id="تقسیم-کار-و-استفاده-از-ابزارهای-هوش-مصنوعی"><span
+class="header-section-number">29</span> تقسیم کار و استفاده از هوش مصنوعی</h2>
+<p>اجرای هر دو جلسه، همه اندازه‌گیری‌ها، ثبت تصاویر و شش ضبط خام <span class="ltr">.cf32</span>، پیش‌گزارش‌ها، گزارش جلسه اول (محمد محمدیان بیشه) و بازبینی نهایی را تیم انجام داده است.
+از هوش مصنوعی (<span class="ltr">Claude</span> و <span class="ltr">ChatGPT</span>) در نگارش گزارش، تحلیل‌های جلسه دوم، پاسخ به پرسش‌ها و تهیه کد و نمودارها کمک گرفته شده است؛ همه داده‌ها از اندازه‌گیری‌های تیم است.</p>
+<h2 id="مراجع-و-منابع-داده">مراجع و منابع داده</h2>
+<ol>
+<li><p>دستورکار آزمایش، «آزمایش ۲: رادیو FM»، جلسه اول، ۱۰ صفحه، فایل
+lab03_fm_manual.pdf.</p></li>
+<li><p>فایل گفت‌وگوی ثبت‌شده حین جلسه تیم ERSA با Claude،
+lab03_session_chat.pdf.</p></li>
+<li><p>فایل session_log.md و جدول‌های part2_pll_bandwidth.csv و
+part2_weak_signal.csv.</p></li>
+<li><p>فایل‌های فلوگراف lab02_fm_rx.grc و lab02_fm_tx.grc و سه ضبط خام
+complex64 جلسه.</p></li>
+<li><p>J. G. Proakis and M. Salehi, Communication Systems Engineering,
+2nd ed., 2002.</p></li>
+<li><p>GNU Radio Wiki, https://wiki.gnuradio.org/.</p></li>
+<li><p>دستورکار جلسه دوم، lab_03_fm_part2.pdf، و فلوگراف‌های
+lab02_stereo_rds_rx.grc و lab02_stereo_rds_tx.grc.</p></li>
+<li><p>پیش‌گزارش جلسه دوم تیم ersa،
+https://ersa-sdr.github.io/lab03/prelab_s2.html.</p></li>
+<li><p>تاریخچه گفت‌وگوی جلسه دوم (Lab3 session2 chat history.md)، ۲۲
+اسکرین‌شات جلسه، و سه ضبط خام complex64 جلسه دوم.</p></li>
+<li><p>M. Lichtman, PySDR: A Guide to SDR and DSP using Python, chapter
+“End-to-End Example”, https://pysdr.org.</p></li>
+<li><p>ITU-R Recommendation BS.450, Transmission standards for FM sound
+broadcasting at VHF.</p></li>
+<li><p>IEC 62106 / ITU-R BS.643, Radio Data System (RDS).</p></li>
+<li><p>B. Bloessl, gr-rds: FM RDS/TMC transceiver for GNU Radio,
+https://github.com/bastibl/gr-rds.</p></li>
+</ol>
+
+
+<section id="review">
+  <h2>نظرات داوری همتا</h2>
+  <p>داوران همتا لطفاً نظرات خود را در این بخش ثبت کنند.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo="ersa-sdr/ersa-sdr.github.io"
+      data-repo-id="REPO_ID"
+      data-category="Announcements"
+      data-category-id="CATEGORY_ID"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="0"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="fa"
+      crossorigin="anonymous"
+      async></script>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used: see the AI-use section of this report.</span></div>
+</footer>
+</body>
+</html>

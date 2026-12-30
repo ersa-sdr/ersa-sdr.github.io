@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌گزارش آزمایش ۴: شکل‌دهی پالس و فیلتر منطبق | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۴</p>
+  <h1>پیش‌گزارش آزمایش ۴: شکل‌دهی پالس و فیلتر منطبق</h1>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: امیرمهدی میرعلیاری، محمد محمدیان</span><span>۲۵ آذر ۱۴۰۵ <span class="ltr">(2026-12-16)</span></span></div>
+  <ul class="files">
+    <li><a href="prelab.pdf">prelab.pdf</a><span class="note">نسخه‌ی کامل با همه‌ی اثبات‌ها و جدول‌ها</span></li>
+    <li><a href="files/prelab_tex.zip">prelab_tex.zip</a><span class="note">فایل‌های LaTeX و شکل‌ها</span></li>
+    <li><a href="files/lab04_prelab_code.zip">lab04_prelab_code.zip</a><span class="note">کد شبیه‌سازی پایتون، نتایج عددی و فلوگراف</span></li>
+  </ul>
+  <div class="aside"><p><b>درباره‌ی این گزارش.</b> این آزمایش به‌صورت شبیه‌سازی برگزار می‌شود. برای شبیه‌سازی آفلاین یک برنامه‌ی پایتون نوشته شد که طراحی فیلتر <code>firdes.root_raised_cosine</code> گنورادیو و الگوریتم بلوک اندازه‌گیر چشم درس را خط به خط پیاده می‌کند. عددهای آن با «مشاهده‌ی مورد انتظار» دستورکار تا رقم دوم یکی است. پارامترها: $f_s=1$ MS/s، $\text{sps}=10$، $R_s=100$ kBaud، BPSK، $\alpha=0.35$، طول فیلتر ۱۱ نماد.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۱: خلاصه‌ی یک‌صفحه‌ای</h2>
+  <p><b>دو مشکلی که شکل‌دهی پالس حل می‌کند.</b> پالس مربعی طیف سینک دارد: نخستین لوب جانبی فقط ۱۳ دسی‌بل پایین‌تر از قله است و دامنه با $1/f$ کم می‌شود، پس به کانال‌های همسایه نشت می‌کند. اگر پالس را بی‌ملاحظه نرم کنیم، در زمان کش می‌آید و روی نمادهای همسایه می‌افتد (ISI). شکل‌دهی پالس یعنی پالسی که طیفش محدود باشد و ISI هم نسازد.</p>
+  <p><b>معیار نایکوئیست.</b> هم‌پوشانی در زمان اشکالی ندارد؛ کافی است پالس کلی در مضارب غیرصفر $T_s$ صفر باشد:</p>
+  <div class="math-box">$$h(nT_s)=\delta[n]\iff\sum_k H\!\left(f-\tfrac{k}{T_s}\right)=T_s$$</div>
+  <p>کسینوس بالارفته لبه‌ی طیف را با نیم‌کسینوسی که حول $R_s/2$ تقارن فرد دارد نرم می‌کند؛ شرط نایکوئیست برقرار می‌ماند، پهنای باند $(1+\alpha)R_s/2$ می‌شود و دنباله‌ها با $1/t^3$ میرا می‌شوند.</p>
+  <p><b>چرا دو نیمه.</b> فیلتر منطبق $h(t)=g(T_0-t)$ بیشترین نسبت سیگنال به نویز ($2E_g/N_0$) را می‌دهد و حاصل دو فیلتر باید RC باشد. هر دو خواسته با تقسیم مساوی برآورده می‌شود: در هر طرف یک RRC با $|H|=\sqrt{H_\text{RC}}$. RRC به‌تنهایی نایکوئیستی نیست و چشم فقط بعد از فیلتر گیرنده باز می‌شود.</p>
+  <p><b>در عمل.</b> فیلتر محدود ($N_\text{span}\cdot\text{sps}+1$ ضریب) هم ISI باقی‌مانده می‌سازد و هم لوب جانبی. $\alpha$ کوچک‌تر یعنی فیلتر بلندتر، چشم باریک‌تر و PAPR بیشتر.</p>
+</section>
+
+<section>
+  <h2>تکلیف ۲: پرسش‌های نظری</h2>
+  <h3>پرسش ۱: معیار نایکوئیست</h3>
+  <div class="math-box">$$h_\text{RC}(t)=\frac{\sin(\pi t/T_s)}{\pi t/T_s}\cdot\frac{\cos(\pi\alpha t/T_s)}{1-(2\alpha t/T_s)^2}$$</div>
+  <p>در $t=nT_s$ با $n\neq0$ ضریب سینک صفر است. ضریب دوم فقط در $t=\pm T_s/2\alpha$ شکل $0/0$ دارد و حدش با هوپیتال $\pi/4$ است (محدود)؛ پس حتی وقتی $1/2\alpha$ صحیح است، $h_\text{RC}=\text{sinc}(m)\cdot\pi/4=0$. شرط برای هر $\alpha$ برقرار است. در حوزه‌ی فرکانس: $H_\text{RC}(\tfrac{1}{2T_s}+x)+H_\text{RC}(\tfrac{1}{2T_s}-x)=T_s$.</p>
+  <p><b>RRC:</b> جمع تاخورده‌ی آن $\sqrt{c}+\sqrt{1-c}>1$ است (در $R_s/2$ برابر $\sqrt2$)، پس صاف نیست. با ضرایب گنورادیو ($\alpha=0.35$) نمونه‌های RRC در $T_s$، $2T_s$ و $3T_s$ برابر $-0.077$، $+0.052$ و $-0.023$ است و برای RC همه زیر $7\times10^{-4}$.</p>
+
+  <h3>پرسش ۲: پهنای باند و بازده</h3>
+  <div class="tbl"><table><thead><tr><th>$\alpha$</th><th>$B=(1+\alpha)R_s$ (kHz)</th><th>بازده (b/s/Hz)</th><th>پهنای ۹۹٪ شبیه‌سازی (kHz)</th></tr></thead><tbody>
+    <tr><td class="n">0.20</td><td class="n">120</td><td class="n">0.833</td><td class="n">107</td></tr>
+    <tr><td class="n">0.35</td><td class="n">135</td><td class="n">0.741</td><td class="n">116</td></tr>
+    <tr><td class="n">0.50</td><td class="n">150</td><td class="n">0.667</td><td class="n">127</td></tr>
+  </tbody></table></div>
+
+  <h3>پرسش ۳: فیلتر منطبق</h3>
+  <div class="math-box">$$\text{SNR}=\frac{\left(\int h(\tau)g(T_0-\tau)d\tau\right)^2}{\frac{N_0}{2}\int h^2(\tau)d\tau}\le\frac{\int h^2\cdot E_g}{\frac{N_0}{2}\int h^2}=\frac{2E_g}{N_0}$$</div>
+  <p>با کوشی–شوارتز؛ تساوی فقط برای $h(t)=k\,g(T_0-t)$. بیشینه فقط به انرژی پالس بستگی دارد، نه به شکل آن. RRC متقارن است، پس RRC گیرنده همان فیلتر منطبق است.</p>
+
+  <h3>پرسش ۴: چرا فقط دو دامنه در ۰، ۱۰ و ۲۰ میکروثانیه</h3>
+  <p>این لحظه‌ها مضارب $T_s=10~\mu$s هستند. آنجا همه‌ی دنباله‌ها صفرند و $y(nT_s)=a_n=\pm1$. بین آن‌ها مقدار سیگنال به الگوی تصادفی نمادهای همسایه بستگی دارد و هر الگو یک مسیر می‌سازد. در شبیه‌سازی نمونه‌های تصمیم بین 0.985 و 1.001 بودند.</p>
+
+  <h3>پرسش ۵: RC یا RRC</h3>
+  <p>لبه‌ی مطلق هر دو $(1+\alpha)R_s/2$ است، ولی در بازه‌ی گذار RRC توان بیشتری دارد ($-3$ در برابر $-6$ دسی‌بل در $R_s/2$). پهنای ۹۹ درصد با $\alpha=0.35$: RRC برابر ۱۱۶ و RC برابر ۱۰۶ کیلوهرتز. اهمیتش این است که روی کانال RRC می‌رود؛ با فیلتر کوتاه‌شده هم لوب جانبی RRC (حدود $-37$ دسی‌بل) نصف لوب جانبی RC (حدود $-75$) بر حسب دسی‌بل است.</p>
+
+  <h3>پرسش ۶: تشخیص رول‌آف</h3>
+  <p>$(1-\alpha)R_s/2=32.5$ و $(1+\alpha)R_s/2=67.5$ کیلوهرتز؛ هر کدام $\alpha=0.35$ می‌دهد. بدون دانستن $R_s$ هم: جمع دو لبه $R_s=100$ کیلوهرتز و $\alpha=(67.5-32.5)/(67.5+32.5)=0.35$.</p>
+
+  <h3>پرسش ۷: بهترین رول‌آف</h3>
+  <ul>
+    <li><b>پهنای باند</b> ($\alpha$ کوچک بهتر): ۱۲۰ تا ۲۰۰ کیلوهرتز برای $\alpha$ از 0.2 تا 1.</li>
+    <li><b>PAPR</b> ($\alpha$ بزرگ بهتر): 5.6 دسی‌بل برای 0.2 و 3.3 دسی‌بل برای 0.5.</li>
+    <li><b>پهنای چشم و تحمل خطای زمان‌بندی</b> ($\alpha$ بزرگ بهتر): $0.5T_s$ تا $0.9T_s$.</li>
+    <li><b>طول فیلتر و تأخیر</b> ($\alpha$ بزرگ بهتر): ۷ نماد برای 0.2 و ۳ نماد برای 0.5 (بازشدگی 0.9).</li>
+    <li><b>حساسیت به نقص پیاده‌سازی:</b> $\alpha$ کوچک حساس‌تر است. استانداردها عدد میانه می‌گیرند (0.22 در UMTS، 0.35 در DVB-S).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>تکلیف ۳: شبیه‌سازی آفلاین</h2>
+  <p>زنجیره همان فلوگراف <code>lab04_sim.grc</code> است: نمادهای $\pm1$، شاخه‌ی پالس مربعی با <code>Repeat</code>، RRC فرستنده (درون‌یاب، بهره‌ی sps)، نویز گاوسی، RRC گیرنده. راهنما می‌گوید «۱۱ نمونه در هر نماد»، ولی متن مرجع با sps=10 کار می‌کند و ۱۱ طول فیلتر است؛ ما sps=10 و طول ۱۱ نماد گرفتیم.</p>
+  <figure><a href="figs/fig01_single_pulse.png"><img src="figs/fig01_single_pulse.png" alt="single pulse"></a><figcaption>شکل ۱: پالس تنها در زمان و فرکانس. RC در همه‌ی مضارب $T_s$ صفر است و طیفش در 67.5 کیلوهرتز به زیر ‎−70‎ دسی‌بل می‌رسد؛ لوب جانبی پالس مربعی ‎−13‎ دسی‌بل است.</figcaption></figure>
+  <figure><a href="figs/fig02_mf_output.png"><img src="figs/fig02_mf_output.png" alt="matched filter output"></a><figcaption>شکل ۲: سیگنال تصادفی پس از فیلتر منطبق؛ همه‌ی نمونه‌های تصمیم روی $\pm1$ می‌نشینند.</figcaption></figure>
+  <figure><a href="figs/fig03_three_spectra.png"><img src="figs/fig03_three_spectra.png" alt="three spectra"></a><figcaption>شکل ۳: طیف سه سیگنال. پهنای ۹۹٪: مربعی ۸۳۲، RRC ۱۱۶ و RC ۱۰۶ کیلوهرتز.</figcaption></figure>
+  <figure><a href="figs/fig04_eye_before_after.png"><img src="figs/fig04_eye_before_after.png" alt="eye diagrams"></a><figcaption>شکل ۴: نمودار چشمی پیش از فیلتر منطبق (بازشدگی 0.69) و پس از آن (0.99).</figcaption></figure>
+  <h3>جدول بازشدگی چشم</h3>
+  <div class="tbl"><table><thead><tr><th>$\alpha$ (طول ۱۱)</th><th>0.2</th><th>0.35</th><th>0.5</th><th>1</th></tr></thead><tbody>
+    <tr><td>بازشدگی</td><td class="n">0.982</td><td class="n">0.991</td><td class="n">0.994</td><td class="n">0.998</td></tr>
+    <tr><td>پهنای چشم ($T_s$)</td><td class="n">0.5</td><td class="n">0.7</td><td class="n">0.7</td><td class="n">0.9</td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>طول فیلتر (نماد)</th><th>2</th><th>4</th><th>6</th><th>8</th><th>11</th><th>12</th><th>16</th></tr></thead><tbody>
+    <tr><td>تأخیر کل (µs)</td><td class="n">20</td><td class="n">40</td><td class="n">60</td><td class="n">80</td><td class="n">110</td><td class="n">120</td><td class="n">160</td></tr>
+    <tr><td>بازشدگی، $\alpha=0.35$</td><td class="n">0.65</td><td class="n">0.87</td><td class="n">0.99</td><td class="n">0.97</td><td class="n">0.99</td><td class="n">1.00</td><td class="n">0.99</td></tr>
+    <tr><td>بازشدگی، $\alpha=0.2$</td><td class="n">0.56</td><td class="n">0.71</td><td class="n">0.84</td><td class="n">0.93</td><td class="n">0.98</td><td class="n">0.98</td><td class="n">0.98</td></tr>
+  </tbody></table></div>
+  <figure><a href="figs/fig05_eye_tables.png"><img src="figs/fig05_eye_tables.png" alt="eye opening tables"></a><figcaption>شکل ۵: بازشدگی بر حسب طول فیلتر و رول‌آف. بازشدگی یکنواخت نیست و $\alpha$ کوچک‌تر فیلتر بلندتری می‌خواهد.</figcaption></figure>
+  <div class="result"><p>اگر به‌جای طول فیلتر خود sps عوض شود (طول ۱۱ نماد ثابت)، بازشدگی برای sps از ۲ تا ۱۲ تقریباً 0.99 می‌ماند؛ پس عددهای مورد انتظار بخش ۳ دستورکار به طول فیلتر مربوط‌اند. شبیه‌سازی ما بازشدگی‌ها، PAPR (5.6، 4.0، 3.3، 3.6 دسی‌بل) و پهنای ۹۹٪ (107، 116، 127، 164 کیلوهرتز) دستورکار را تکرار می‌کند.</p></div>
+</section>
+
+<section>
+  <h2>تکلیف ۴: جدول پیش‌بینی</h2>
+  <div class="tbl"><table><thead><tr><th>ردیف</th><th>کمیت</th><th>پیش‌بینی</th><th>اندازه‌گیری</th></tr></thead><tbody>
+    <tr><td>۱</td><td>پهنای باند برای $\alpha=0.2, 0.35, 0.5$ (kHz)</td><td>نظری 120، 135، 150؛ پهنای ۹۹٪: 107، 116، 127؛ در ‎−20‎ دسی‌بل: 119، 130، 143</td><td></td></tr>
+    <tr><td>۲</td><td>بازشدگی با فیلتر منطبق ($\alpha=0.35$، طول ۱۱)</td><td>0.99</td><td></td></tr>
+    <tr><td>۳</td><td>بازشدگی بدون فیلتر گیرنده</td><td>0.69</td><td></td></tr>
+    <tr><td>۴</td><td>بازشدگی با طول ۲ و ۴</td><td>0.65 و 0.87</td><td></td></tr>
+    <tr><td>۵</td><td>کدام $\alpha$ قله‌ی بلندتر می‌سازد</td><td>0.2 (PAPR 5.6 در برابر 3.3 دسی‌بل)؛ دنباله‌های کندتر</td><td></td></tr>
+    <tr><td>۶</td><td>تأخیر کل دو فیلتر، طول ۱۱</td><td>110 µs (۱۱ نماد)</td><td></td></tr>
+    <tr><td>۷</td><td>توان ورودی گیرنده با تنظیمات آغازین (dBm)</td><td>‎−69.5‎ (با تضعیف ۴۰ دسی‌بل حدود ‎−39.5‎؛ در شبیه‌سازی سخت‌افزاری نداریم)</td><td></td></tr>
+    <tr><td>۸</td><td>رول‌آف تیم: پهنای باند و کمترین طول برای بازشدگی 0.9</td><td>$B=(1+\alpha)\times100$ کیلوهرتز؛ طول از جدول زیر</td><td></td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>$\alpha$</th><th>0.1</th><th>0.15</th><th>0.2</th><th>0.25</th><th>0.3</th><th>0.35</th><th>0.4</th><th>0.5</th><th>0.6–0.7</th><th>0.8–1</th></tr></thead><tbody>
+    <tr><td>کمترین طول (نماد)</td><td class="n">13</td><td class="n">9</td><td class="n">7</td><td class="n">6</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">1</td></tr>
+  </tbody></table></div>
+
+  <h3>پیش‌بینی جدول‌های جلسه</h3>
+  <div class="tbl"><table><thead><tr><th>دامنه‌ی نویز</th><th>0</th><th>0.1</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th></tr></thead><tbody>
+    <tr><td>SNR (dB)</td><td class="n">∞</td><td class="n">20.0</td><td class="n">13.9</td><td class="n">10.4</td><td class="n">7.9</td><td class="n">6.0</td><td class="n">4.4</td><td class="n">3.1</td></tr>
+    <tr><td>بازشدگی، فیلتر منطبق</td><td class="n">0.99</td><td class="n">0.91</td><td class="n">0.82</td><td class="n">0.73</td><td class="n">0.64</td><td class="n">0.55</td><td class="n">0.46</td><td class="n">0.38</td></tr>
+    <tr><td>بازشدگی، بدون فیلتر</td><td class="n">0.69</td><td class="n">0.58</td><td class="n">0.39</td><td class="n">0.20</td><td class="n">0.07</td><td class="n">0.03</td><td class="n">0.02</td><td class="n">0.02</td></tr>
+  </tbody></table></div>
+  <figure><a href="figs/fig08_noise_sweep.png"><img src="figs/fig08_noise_sweep.png" alt="noise sweep"></a><figcaption>شکل ۶: بازشدگی بر حسب SNR. بازشدگی 0.5 با فیلتر منطبق در 5.0 و بدون فیلتر در 16.7 دسی‌بل؛ سود حدود 11.7 دسی‌بل در برابر $10\log_{10}10=10$.</figcaption></figure>
+  <div class="tbl"><table><thead><tr><th>طول فیلتر</th><th>2</th><th>6</th><th>8</th><th>12</th></tr></thead><tbody>
+    <tr><td>$\alpha=0.35$: بازشدگی</td><td class="n">0.65</td><td class="n">0.99</td><td class="n">0.97</td><td class="n">1.00</td></tr>
+    <tr><td>$\alpha=0.35$: بیرون از باند (dB)</td><td class="n">−27</td><td class="n">−50</td><td class="n">−47</td><td class="n">−57</td></tr>
+    <tr><td>$\alpha=0.2$: بازشدگی</td><td class="n">0.56</td><td class="n">0.84</td><td class="n">0.93</td><td class="n">0.98</td></tr>
+    <tr><td>$\alpha=0.2$: بیرون از باند (dB)</td><td class="n">−26</td><td class="n">−39</td><td class="n">−46</td><td class="n">−55</td></tr>
+  </tbody></table></div>
+  <figure><a href="figs/fig07_span_spectrum.png"><img src="figs/fig07_span_spectrum.png" alt="spectrum vs span"></a><figcaption>شکل ۷: طیف پس از فیلتر منطبق برای سه طول فیلتر.</figcaption></figure>
+  <div class="tbl"><table><thead><tr><th>کمیت (طول ۱۱)</th><th>0.2</th><th>0.35</th><th>0.5</th><th>1</th></tr></thead><tbody>
+    <tr><td>پهنای نظری (kHz)</td><td class="n">120</td><td class="n">135</td><td class="n">150</td><td class="n">200</td></tr>
+    <tr><td>پهنا در ‎−20‎ دسی‌بل (kHz)</td><td class="n">119</td><td class="n">130</td><td class="n">143</td><td class="n">187</td></tr>
+    <tr><td>PAPR (dB)</td><td class="n">5.6</td><td class="n">4.0</td><td class="n">3.3</td><td class="n">3.6</td></tr>
+    <tr><td>بازشدگی</td><td class="n">0.98</td><td class="n">0.99</td><td class="n">0.99</td><td class="n">1.00</td></tr>
+    <tr><td>پهنای چشم ($T_s$)</td><td class="n">0.5</td><td class="n">0.7</td><td class="n">0.7</td><td class="n">0.9</td></tr>
+  </tbody></table></div>
+  <figure><a href="figs/fig06_papr_bw.png"><img src="figs/fig06_papr_bw.png" alt="PAPR and bandwidth"></a><figcaption>شکل ۸: PAPR و پهنای باند بر حسب رول‌آف.</figcaption></figure>
+</section>
+
+<section>
+  <h2>آمادگی برای جلسه و ریسک‌ها</h2>
+  <ol>
+    <li><b>ابهام sps و طول فیلتر:</b> دستورکار می‌گوید sps عوض شود ولی عددهای مورد انتظار مال طول فیلترند؛ سر جلسه می‌پرسیم و هر دو مقدار را در لاگ می‌نویسیم.</li>
+    <li><b>اندازه‌گیر چشم بدون فیلتر:</b> در فلوگراف درس فقط بعد از فیلتر گیرنده وصل است؛ برای ستون «بدون فیلتر» اندازه‌گیر دوم را به خروجی جمع‌کننده وصل می‌کنیم.</li>
+    <li><b>اندازه‌گیر SNR:</b> دو بلوک RMS به سیگنال و نویز <b>پیش از جمع</b>، با Log10 ($n=20$) و Subtract.</li>
+    <li><b>داده‌ی خام:</b> چون Pluto نداریم، خروجی فرستنده را برای هر رول‌آف با File Sink ذخیره می‌کنیم.</li>
+    <li><b>سرعت اجرا:</b> بلوک Throttle را نگه می‌داریم و PAPR را بیشترین عدد حدود ده ثانیه می‌خوانیم.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>کارهای تیم و استفاده از هوش مصنوعی</h2>
+  <p><b>کارهای تیم:</b></p>
+  <ul>
+    <li>تعیین محتوای لازم پیش‌گزارش از روی راهنما، مبانی نظری و دستورکار.</li>
+    <li>تهیه‌ی دو پیش‌نویس مستقل و مقایسه‌ی عددهای آن‌ها با هم و با عددهای مورد انتظار دستورکار.</li>
+    <li>بازبینی نهایی متن، عددها و شکل‌ها و انتشار روی سایت تیم.</li>
+  </ul>
+  <p><b>استفاده از هوش مصنوعی:</b> پیش‌نویس پاسخ پرسش‌ها، کد شبیه‌سازی و شکل‌ها و قالب‌بندی با کمک ابزارهای هوش مصنوعی تهیه شد و تیم آن را بازبینی و تأیید کرد.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used for this site: HTML/CSS template and visual design.</span></div>
+</footer>
+</body>
+</html>
