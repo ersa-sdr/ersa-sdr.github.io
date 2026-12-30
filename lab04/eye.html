@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمودار چشمی تعاملی | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> <a href="report.html">آزمایش ۴</a></p>
+  <h1>نمودار چشمی تعاملی</h1>
+  <div class="meta"><span>شبیه‌سازی <span class="ltr">BPSK</span> با فیلتر <span class="ltr">RRC</span> در مرورگر شما؛ اندازه‌گیری سخت‌افزاری نیست.</span></div>
+</section>
+<section>
+  <p><label>رول‌آف <span class="ltr">α</span>: <b id="alphaV"></b><br><input id="alpha" type="range" min="0.2" max="1" step="0.05" value="0.35" style="width:100%"></label></p>
+  <p><label>طول فیلتر (نماد): <b id="spanV"></b><br><input id="span" type="range" min="2" max="16" step="1" value="11" style="width:100%"></label></p>
+  <p><label>دامنه نویز: <b id="noiseV"></b><br><input id="noise" type="range" min="0" max="0.7" step="0.02" value="0" style="width:100%"></label></p>
+  <p><label><input id="mf" type="checkbox" checked> فیلتر منطبق در گیرنده</label></p>
+  <figure><canvas id="eye" width="800" height="420" style="width:100%;height:auto;background:#fff;border-radius:6px" role="img" aria-label="Eye diagram"></canvas>
+  <figcaption>دو دوره نماد، ۴۰۰ رد.</figcaption></figure>
+  <p>بازشدگی چشم: <b id="out" class="ltr"></b> · پهنای نظری <span class="ltr">(1+α)Rs</span>: <span id="bw" class="ltr"></span> <span class="ltr">kHz</span> · ضرایب هر فیلتر: <span id="taps" class="ltr"></span></p>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used for this page: written with Claude.</span></div>
+</footer>
+<script>
+/* lab04-eye-core */
+function rrc(gain, sps, alpha, n) {           // same formula as GNU Radio firdes.root_raised_cosine
+  n |= 1; const t = new Float64Array(n); let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const k = i - (n >> 1); let x1 = Math.PI * k / sps, x2 = 4 * alpha * k / sps, x3 = x2 * x2 - 1, num, den;
+    if (Math.abs(x3) >= 1e-6) {
+      num = i !== (n >> 1) ? Math.cos((1 + alpha) * x1) + Math.sin((1 - alpha) * x1) / (4 * alpha * k / sps)
+                           : Math.cos((1 + alpha) * x1) + (1 - alpha) * Math.PI / (4 * alpha);
+      den = x3 * Math.PI;
+    } else {
+      if (alpha === 1) { t[i] = -1; sum += -1; continue; }
+      x3 = (1 - alpha) * x1; x2 = (1 + alpha) * x1;
+      num = Math.sin(x2) * (1 + alpha) * Math.PI - Math.cos(x3) * ((1 - alpha) * Math.PI * sps) / (4 * alpha * k)
+            + Math.sin(x3) * sps * sps / (4 * alpha * k * k);
+      den = -32 * Math.PI * alpha * alpha * k / sps;
+    }
+    t[i] = 4 * alpha * num / den; sum += t[i];
+  }
+  return t.map(v => v * gain / sum);
+}
+function simulate(alpha, span, noise, mf) {
+  const sps = 10, nsym = 2000, n = span * sps + 1;
+  let seed = 2026;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  const htx = rrc(sps, sps, alpha, n), hrx = rrc(1, sps, alpha, n), N = nsym * sps;
+  const s = new Float64Array(N);
+  for (let m = 0; m < nsym; m++) { const a = rnd() < 0.5 ? -1 : 1, o = m * sps;
+    for (let j = 0; j < htx.length && o + j < N; j++) s[o + j] += a * htx[j]; }
+  const r = s.map(v => v + (noise > 0 ? noise * gauss() : 0));
+  let y = r;
+  if (mf) { y = new Float64Array(N);
+    for (let i = 0; i < N; i++) { let acc = 0; for (let j = 0; j < hrx.length && j <= i; j++) acc += hrx[j] * r[i - j]; y[i] = acc; } }
+  const x = y.subarray((span + 2) * sps);
+  // eye opening: same algorithm as the course "SDR Lab Eye Meter" block (500 symbols per block)
+  const size = sps * 500; let total = 0, blocks = Math.floor(x.length / size);
+  for (let b = 0; b < blocks; b++) {
+    let level = 0, best = 0; const hi = new Array(sps).fill(Infinity), lo = new Array(sps).fill(-Infinity), mean = new Array(sps).fill(0);
+    for (let k = 0; k < 500; k++) for (let p = 0; p < sps; p++) { const v = x[b * size + k * sps + p];
+      mean[p] += Math.abs(v) / 500; if (v > 0 && v < hi[p]) hi[p] = v; if (v < 0 && v > lo[p]) lo[p] = v; }
+    level = Math.max(...mean) + 1e-12;
+    for (let p = 0; p < sps; p++) { const o = (hi[p] - lo[p]) / (2 * level); if (isFinite(o) && o > best) best = o; }
+    total += best;
+  }
+  return { x, sps, opening: total / blocks, taps: n };
+}
+/* end-core */
+const $ = id => document.getElementById(id), cv = $('eye'), g = cv.getContext('2d');
+function draw() {
+  const alpha = +$('alpha').value, span = +$('span').value, noise = +$('noise').value, mf = $('mf').checked;
+  $('alphaV').textContent = alpha.toFixed(2); $('spanV').textContent = span; $('noiseV').textContent = noise.toFixed(2);
+  const r = simulate(alpha, span, noise, mf), W = cv.width, H = cv.height, L = 2 * r.sps;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#ccc'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
+  g.strokeStyle = 'rgba(31,58,95,0.13)';
+  for (let k = 0; k < 400; k++) { g.beginPath();
+    for (let i = 0; i <= L; i++) { const v = r.x[k * L + i], px = i / L * W, py = H / 2 - v / 2.2 * H / 2; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+    g.stroke(); }
+  $('out').textContent = r.opening.toFixed(3); $('bw').textContent = Math.round((1 + alpha) * 100); $('taps').textContent = r.taps;
+}
+['alpha', 'span', 'noise', 'mf'].forEach(id => $(id).addEventListener('input', draw)); draw();
+</script>
+</body>
+</html>

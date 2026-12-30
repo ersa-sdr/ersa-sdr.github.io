@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش آزمایش ۵، جلسهٔ اولارسال و دریافت ASK و BPSK و اندازه‌گیری نرخ خطای بیت | Team ERSA</title>
+<style>
+@font-face { font-family: Vazirmatn; src: url("assets/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap }
+@font-face { font-family: Vazirmatn; src: url("assets/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap }
+</style>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/katex.min.css">
+<script defer src="assets/katex.min.js"></script>
+<script defer src="assets/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$$',right:'$$',display:true}],throwOnError:false});"></script>
+<style>
+.katex { font-size: 1.05em }
+.tbl { overflow-x: auto }
+.tbl caption { caption-side: top; font-size: .92rem; padding: 6px 0; text-align: start }
+.center { text-align: center; direction: ltr; overflow-x: auto; font-size: .9rem }
+.note { border-inline-start: 3px solid #d98b2b; padding: 6px 12px; margin: 12px 0; background: rgba(217,139,43,.08) }
+.result { border-inline-start: 3px solid var(--trace, #3ee6c8); padding: 6px 12px; margin: 12px 0 }
+.math.display { display:block; overflow-x:auto }
+.toc ul { columns: 2; column-gap: 22px; list-style: none; padding: 0 }
+@media (max-width: 700px) { .toc ul { columns: 1 } }
+figure img { max-width: 100%; height: auto; background: #fff }
+.widget { border: 1px solid var(--line, #ccc); padding: 12px; border-radius: 8px; margin: 14px 0 }
+.widget canvas { max-width: 100%; background: #fff; border-radius: 6px }
+.widget .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.widget output { font-family: var(--font-mono, monospace) }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۵</p>
+  <h1>گزارش آزمایش ۵، جلسهٔ اول<br>ارسال و دریافت <span class="ltr">ASK</span> و <span class="ltr">BPSK</span> و اندازه‌گیری نرخ خطای بیت</h1>
+  <p class="subtitle" dir="ltr">Lab 5, Session 1: ASK and BPSK Links and Bit-Error-Rate Measurement</p>
+  <div class="meta"><span>تیم <span class="ltr">ERSA</span>، محمد محمدیان بیشه و امیرمهدی میرعلیاری · جلسهٔ مجازی (شبیه‌سازی) · موعد اصلی تحویل ۲۵ آذر ۱۴۰۵ · تاریخ گزارش ۹ دی ۱۴۰۵</span></div>
+  <ul class="files">
+    <li><a dir="ltr" href="report_s1.pdf" download>report_s1.pdf</a><span class="note">نسخهٔ کامل گزارش</span></li>
+    <li><a dir="ltr" href="files/lab05_report_tex.zip" download>lab05_report_tex.zip</a><span class="note">سورس LaTeX هر دو گزارش</span></li>
+    <li><a dir="ltr" href="files/lab05_flowgraphs.zip" download>lab05_flowgraphs.zip</a><span class="note">فلوگراف‌های درس</span></li>
+    <li><a dir="ltr" href="files/lab05_report_code_data.zip" download>lab05_report_code_data.zip</a><span class="note">کدها و نتایج (csv/npz)</span></li>
+    <li><a dir="ltr" href="files/iq/SIM_B.cf32" download>SIM_B.cf32</a><span class="note">دادهٔ خام BPSK، ۱۶ MB</span></li>
+    <li><a dir="ltr" href="files/iq/SIM_Q.cf32" download>SIM_Q.cf32</a><span class="note">دادهٔ خام QPSK، ۱۶ MB</span></li>
+  </ul>
+</section>
+<nav class="toc" id="contents"><h2>فهرست مطالب</h2><ul>
+    <li><a href="#-">۱. خلاصهٔ اجرایی</a></li>
+    <li><a href="#-----">۲. مبنای تهیهٔ گزارش و نوع داده‌ها</a></li>
+    <li><a href="#-">۳. مبانی نظری</a></li>
+    <li><a href="#-----">۴. پیکربندی شبیه‌سازی و ارتباط با پیش‌گزارش</a></li>
+    <li><a href="#-------ltrsbpskltre">۵. بخش اول: تنظیم زمان و فاز گیرندهٔ <span class="ltr">BPSK</span></a></li>
+    <li><a href="#------">۶. بخش دوم: ابهام فاز و کدگذاری تفاضلی</a></li>
+    <li><a href="#-------ltrsaskltre">۷. بخش سوم: آشکارسازی همدوس و پوش در <span class="ltr">ASK</span></a></li>
+    <li><a href="#--------">۸. بخش چهارم: نرخ خطای بیت در نویز سفید گوسی</a></li>
+    <li><a href="#---">۹. تحلیل‌های الزامی دستور کار</a></li>
+    <li><a href="#-----">۱۰. مقایسهٔ پیش‌بینی پیش‌گزارش با نتایج جلسه</a></li>
+    <li><a href="#---">۱۱. محدودیت‌ها و منابع خطا</a></li>
+    <li><a href="#------">۱۲. آنچه اگر آزمایش را دوباره انجام می‌دادیم</a></li>
+    <li><a href="#sec13">۱۳. نتیجه‌گیری</a></li>
+    <li><a href="#-----">۱۴. پیوست: تمرین‌های اختیاری ۴ و ۱</a></li>
+    <li><a href="#---">۱۵. فایل‌ها و بازتولید نتایج</a></li>
+    <li><a href="#------">۱۶. تقسیم کار و استفاده از هوش مصنوعی</a></li>
+    <li><a href="#sec17">مراجع</a></li>
+    <li><a href="#interactive">نمودار تعاملی</a></li>
+    <li><a href="#review">نظرات داوری همتا</a></li>
+</ul></nav>
+<section>
+  <h2 id="-">۱. خلاصهٔ اجرایی</h2>
+<p>در این جلسه دو روش ارسال یک بیت در هر نماد، یعنی <span class="ltr">BPSK</span> و <span class="ltr">ASK</span> روشن‌ـ‌خاموش، را در توان متوسط یکسان مقایسه کردیم. برای هر حالت، بیت‌های خروجی گیرنده را هم با دنبالهٔ ارسالی (شمارش مستقیم) و هم با آزمونگر خطای دستور کار (<span class="ltr">Descrambler</span>) سنجیدیم. مقایسهٔ این دو شمارش، محدودیتی از آزمونگر را در گیرندهٔ <span class="ltr">ASK</span> آشکار کرد: وقتی همهٔ تصمیم‌ها صفر شوند، آزمونگر خطایی نشان نمی‌دهد، در حالی که نیمی از بیت‌ها غلط‌اند.</p>
+<div class="result">
+<p>در <span class="math inline">\(E_b/N_0=8\,\mathrm{dB}\)</span> نرخ خطای مستقیم برای <span class="ltr">BPSK</span> برابر <span class="math inline">\(0.02065\%\)</span>، برای <span class="ltr">ASK</span> همدوس <span class="math inline">\(0.60245\%\)</span> و برای آشکارساز پوش <span class="math inline">\(1.32405\%\)</span> شد. با همین انرژی بیت، خطای <span class="ltr">ASK</span> همدوس تقریباً ۲۹ برابر <span class="ltr">BPSK</span> است. در نرخ خطای <span class="math inline">\(10^{-3}\)</span>، <span class="ltr">ASK</span> همدوس حدود <span class="math inline">\(3.08\,\mathrm{dB}\)</span> و آشکارساز پوش حدود <span class="math inline">\(3.73\,\mathrm{dB}\)</span> از <span class="ltr">BPSK</span> عقب‌تر بود. همهٔ نقاط <span class="ltr">BPSK</span> با فاصلهٔ کمتر از <span class="math inline">\(0.06\,\mathrm{dB}\)</span> روی منحنی نظری نشستند و مقدار نظری در هر چهار نقطه داخل بازهٔ اطمینان ۹۵ درصد قرار گرفت.</p>
+</div>
+<p>ابهام ۱۸۰ درجهٔ <span class="ltr">BPSK</span> در عبور از ۹۰ درجه دیده شد (جهش آزمونگر از صفر به یک) و کدگذاری تفاضلی آن را در همهٔ زاویه‌ها رفع کرد؛ بهای آن تقریباً دو برابر شدن تعداد خطاها در حضور نویز بود. آشکارساز پوش <span class="ltr">ASK</span> به فاز حساس نبود، ولی در <span class="math inline">\(10\,\mathrm{dB}\)</span> حدود ۲٫۴ برابر آشکارساز همدوس خطا داشت.</p>
+</section>
+<section>
+  <h2 id="-----">۲. مبنای تهیهٔ گزارش و نوع داده‌ها</h2>
+<p>جلسه به‌صورت مجازی برگزار شد و به دستگاه <span class="ltr">SDR</span> دسترسی نداشتیم. به همین دلیل مسیر فرستنده تا گیرنده را در باند پایه شبیه‌سازی کردیم. مدل ما همان زنجیرهٔ فلوگراف <code>lab05_bpsk_ask_sim.grc</code> همراه دستور کار است (منبع بیت، نگاشت، فیلتر <span class="ltr">RRC</span>، کانال با تأخیر و چرخش فاز، نویز، فیلتر منطبق، نمونه‌برداری، تصمیم و آزمونگر) و با کد پایتون تیم اجرا شده است. نکته‌های زیر برای خواندن درست نتایج لازم است:</p>
+<ul>
+<li><p>همهٔ اعداد این گزارش نتیجهٔ شبیه‌سازی‌اند، نه اندازه‌گیری روی سخت‌افزار. فایل‌های <code>.grc</code> از نظر ساختار و پارامتر بررسی شدند، اما در این گزارش از محیط <span class="ltr">GNU Radio</span> خروجی (تصویر نمایشگر) نگرفته‌ایم؛ شکل‌ها از کد پایتون تیم رسم شده‌اند.</p></li>
+<li><p>فایل خام <code>SIM_B.cf32</code> نمونه‌های مختلط همین مسیر را پیش از تزریق نویز نگه می‌دارد و تحلیل‌های «دادهٔ خام» روی آن انجام شده است.</p></li>
+<li><p>عدد <span class="ltr">dBFS</span> جدول‌ها از نمونه‌های شبیه‌سازی به دست آمده و مستقیماً به توان رادیویی (<span class="ltr">dBm</span>) تبدیل نمی‌شود. برآورد بودجهٔ پیوند کابلی پیش‌گزارش (توان ورودی <span class="math inline">\(-69.02\,\mathrm{dBm}\)</span> و نسبت سیگنال به نویز <span class="math inline">\(47.68\,\mathrm{dB}\)</span>) در این جلسه قابل آزمون نبود.</p></li>
+<li><p>در دستور کار، نام فایل‌ها و پوشه‌ها گاهی <span class="ltr">lab06</span> آمده است (مثلاً <code>/lab06/report_s1</code>)؛ برای بازتولیدپذیری، نام فایل‌های درس را تغییر نداده‌ایم. دستور کار برای این جلسه «پرسش‌های ۱ تا ۹» را نام می‌برد، اما متن آن فقط هشت پرسش دارد؛ هر هشت پرسش پاسخ داده شده‌اند.</p></li>
+</ul>
+</section>
+<section>
+  <h2 id="-">۳. مبانی نظری</h2>
+<h2 id="صورتفلکیها-در-انرژی-متوسط-برابر">صورت‌فلکی‌ها در انرژی متوسط برابر</h2>
+<p>در <span class="ltr">BPSK</span> نمادها <span class="math inline">\(\pm1\)</span> و در <span class="ltr">ASK</span> روشن‌ـ‌خاموش نمادها <span class="math inline">\(0\)</span> و <span class="math inline">\(\sqrt2\)</span> هستند؛ با بیت‌های هم‌احتمال، انرژی متوسط نماد در هر دو حالت یک است. فاصلهٔ دو نقطه در <span class="ltr">BPSK</span> برابر ۲ و در <span class="ltr">ASK</span> برابر <span class="math inline">\(\sqrt2\)</span> است؛ نسبت مربع فاصله‌ها ۲ یعنی <span class="math inline">\(3.01\,\mathrm{dB}\)</span>، و همین اختلاف دو منحنی خطاست: <span class="math display">\[P_{b,\mathrm{BPSK}}=Q\!\left(\sqrt{2\gamma}\right),\qquad
+P_{b,\mathrm{ASK}}=Q\!\left(\sqrt{\gamma}\right),\qquad
+P_{b,\mathrm{env}}\approx\tfrac12 e^{-\gamma/2},\qquad \gamma=10^{D/10},\]</span> که <span class="math inline">\(D\)</span> مقدار <span class="math inline">\(E_b/N_0\)</span> بر حسب دسی‌بل است. رابطهٔ سوم تقریب جزوه برای آشکارساز پوش است. در مدل دقیق، پوش نماد خاموش توزیع رایلی و پوش نماد روشن توزیع رایس دارد و آستانهٔ بهینه از تقاطع این دو چگالی به دست می‌آید.</p>
+<h2 id="تزریق-نویز">تزریق نویز</h2>
+<p>نویز مختلط پیش از فیلتر گیرنده اضافه می‌شود. با توان سیگنال <span class="math inline">\(P_s\)</span> (در نرخ نمونه)، <span class="math inline">\(\mathrm{sps}\)</span> نمونه در هر نماد و <span class="math inline">\(k\)</span> بیت در هر نماد، دامنهٔ مؤثر نویز چنین است: <span class="math display">\[\sigma=\sqrt{\frac{P_s\cdot \mathrm{sps}}{k\,\gamma}} .\]</span> در مدل انرژی واحد <span class="math inline">\(P_s=0.1\)</span> و <span class="math inline">\(k=1\)</span> است. در صورت استفاده از فایل خام، <span class="math inline">\(P_s\approx0.25\)</span> است و دامنهٔ نویز هم باید با همان مقیاس تنظیم شود. این همان عبارت <code>noise_amp</code> فلوگراف است.</p>
+<h2 id="کدگذاری-تفاضلی-و-آزمونگر-خطا">کدگذاری تفاضلی و آزمونگر خطا</h2>
+<p>کدگذار تفاضلی <span class="math inline">\(d_k=d_{k-1}\oplus b_k\)</span> و کدگشا <span class="math inline">\(\hat b_k=\hat d_k\oplus\hat d_{k-1}\)</span> است. وارونگی مشترک دو بیت متوالی در کدگشا حذف می‌شود، اما یک خطای منفرد دو تصمیم را خراب می‌کند: <span class="math display">\[P_{b,\mathrm{diff}}=2p(1-p).\]</span> آزمونگر خطا هر خطای ورودی را در سه جایگاه خروجی تکرار می‌کند. برای خطاهای مستقل با احتمال <span class="math inline">\(p\)</span>، احتمال یک‌بودن خروجی آزمونگر برابر است با <span class="math display">\[r=P(e_k\oplus e_{k-1}\oplus e_{k-15}=1)=3p-6p^2+4p^3,\]</span> پس در خطاهای کم، «عدد آزمونگر تقسیم بر سه» نرخ خطای کانال را تقریب می‌زند. طبق آزمون صفحهٔ ۴ پیش‌گزارش، ماسک <code>0x4001</code> در <span class="ltr">GNU Radio</span> با فاصله‌های <span class="math inline">\((0,1,15)\)</span> کار می‌کند؛ رابطهٔ جزوه با فاصله‌های <span class="math inline">\((0,14,15)\)</span> است. در هر دو حالت یک خطای منفرد سه خروجی خطادار می‌سازد. در مدل ما مولد و آزمونگر با قرارداد <span class="ltr">GNU Radio</span> پیاده شده‌اند.</p>
+</section>
+<section>
+  <h2 id="-----">۴. پیکربندی شبیه‌سازی و ارتباط با پیش‌گزارش</h2>
+<div id="tab:cond">
+<div class="tbl"><table>
+<caption>جدول ۱: شرایط جلسه در مقایسه با طراحی پیش‌گزارش</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">پیش‌گزارش تیم</th>
+<th style="text-align: left;">شبیه‌سازی این جلسه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">نرخ نماد و نرخ بیت</td>
+<td style="text-align: left;"><span class="ltr">100 ksym/s · 100 kbit/s</span></td>
+<td style="text-align: left;"><span class="ltr">100 ksym/s · 100 kbit/s</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نمونه در نماد و نرخ نمونه</td>
+<td style="text-align: left;"><span class="ltr">4 · 400 kS/s</span></td>
+<td style="text-align: left;"><span class="ltr">10 · 1 MS/s</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ضریب غلتش و پهنای کل</td>
+<td style="text-align: left;"><span class="ltr">0.35 · 135 kHz</span></td>
+<td style="text-align: left;"><span class="ltr">0.35 · 135 kHz</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">سطح مبنا</td>
+<td style="text-align: left;"><span class="ltr">−20 dBFS</span></td>
+<td style="text-align: left;"><span class="ltr">−6.021 dBFS</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فیلتر گیرنده</td>
+<td style="text-align: left;">۴۹ ضریب در روش دوم</td>
+<td style="text-align: left;">۱۱۱ ضریب، طول ۱۱ نماد</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">روش بررسی</td>
+<td style="text-align: left;">صورت‌فلکی آفلاین</td>
+<td style="text-align: left;">شمارش خطا و بازخوانی <span class="ltr">I/Q</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>دستور کار و فلوگراف‌های همراه آن <span class="math inline">\(\mathrm{sps}=10\)</span> و نرخ نمونهٔ <span class="ltr">1 MS/s</span> دارند، در حالی که جدول طراحی پیش‌گزارش چهار نمونه در نماد خواسته بود؛ نرخ نماد در هر دو یکی است. سطح مبنا در شبیه‌سازی از دامنهٔ فرستندهٔ <span class="math inline">\(0.5\)</span> می‌آید (<span class="math inline">\(20\log_{10}0.5=-6.02\)</span>).</p>
+<p>مسیر تولید و بازیابی بیت چنین است:</p>
+<div class="center">
+<p><span class="ltr">PRBS-15 → Mapper → RRC ↑10 → Channel + AWGN → Phase correction → Matched RRC → ↓10 → Gain normalization → Decision → Error count</span></p>
+</div>
+<p>بیت‌های تقریباً هم‌احتمال برای <span class="ltr">BPSK</span> به <span class="math inline">\(-1,+1\)</span> و برای <span class="ltr">ASK</span> به <span class="math inline">\(0,\sqrt2\)</span> نگاشته شدند. دو فیلتر ریشهٔ کسینوس بالارفته به‌صورت جفت منطبق عمل می‌کنند. در مدل اصلی، تقسیم نمونه‌ها بر میانگین اندازهٔ آن‌ها، حالت ماندگار کنترل خودکار بهره (<span class="ltr">AGC</span>) را تقریب می‌زند. در کانال، تأخیر ۲۰ نمونه و چرخش فاز <span class="math inline">\(80^\circ\)</span> (مقادیر فلوگراف) اعمال شد.</p>
+</section>
+<section>
+  <h2 id="-------ltrsbpskltre">۵. بخش اول: تنظیم زمان و فاز گیرندهٔ <span class="ltr">BPSK</span></h2>
+<p>فایل <code>SIM_B.cf32</code> شامل دو میلیون نمونهٔ مختلط در دو ثانیه، پیش از تزریق نویز، است (دامنهٔ فرستنده <span class="math inline">\(0.5\)</span>، تأخیر کانال ۲۰ نمونه و چرخش <span class="math inline">\(80^\circ\)</span>). برای یافتن فاز از نصف زاویهٔ میانگین مربع نمونه‌ها استفاده شد؛ از دو جواب ممکن، جوابی برگزیده شد که خروجی آزمونگر کوچک‌تری داشت.</p>
+<a id="fig:s1timing"></a><figure><a href="figs/s1_fig1.png"><img src="figs/s1_fig1.png" loading="lazy" /></a>
+<figcaption>شکل ۱: از چپ به راست: نمونه‌های تصمیم در زمان بهینه، دو نمونه دیرتر و در نیمهٔ فاصلهٔ دو نماد (پنج نمونه دیرتر). در نبود نویز، بخش موهومی پس از اصلاح فاز تقریباً صفر است.</figcaption>
+</figure>
+<div id="tab:bpsk">
+<div class="tbl"><table>
+<caption>جدول ۲: تنظیم دستی گیرندهٔ <span class="ltr">BPSK</span> (معادل جدول <span class="ltr">tab:bpsk</span> دستور کار)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">نتیجهٔ شبیه‌سازی</th>
+<th style="text-align: left;">تفسیر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">سطح دریافتی</td>
+<td style="text-align: left;"><span class="ltr">−6.021 dBFS</span></td>
+<td style="text-align: left;">بهرهٔ آنالوگ (<code>rx_gain</code>) در مدل وجود ندارد</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">بهترین و بدترین <span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span> / <span class="math inline">\(5\)</span></td>
+<td style="text-align: left;">کمینه و بیشینهٔ خطای برداری</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فازهای هم‌تراز</td>
+<td style="text-align: left;"><span class="math inline">\(80^\circ\)</span> / <span class="math inline">\(-100^\circ\)</span></td>
+<td style="text-align: left;">دو پاسخ با فاصلهٔ نیم‌دور</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">عدد آزمونگر در دو فاز</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span> / <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">ترتیب: بیت‌ها درست یا همه وارونه</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">EVM</span> در دو زمان</td>
+<td style="text-align: left;"><span class="math inline">\(0.486\%\)</span> / <span class="math inline">\(77.94\%\)</span></td>
+<td style="text-align: left;">مرجع، نزدیک‌ترین نماد است</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">شکل صورت‌فلکی در بدترین <span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">دو لکهٔ پخش روی محور حقیقی</td>
+<td style="text-align: left;">تداخل بین‌نمادی بیشینه (شکل <a href="#fig:s1timing" data-reference-type="ref" data-reference="fig:s1timing">1</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">نام فایل ضبط</td>
+<td style="text-align: left;"><code>SIM_B.cf32</code></td>
+<td style="text-align: left;">دو ثانیه، پیش از نویز</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<figure><a href="figs/s1_fig2.png"><img src="figs/s1_fig2.png" loading="lazy" /></a>
+<figcaption>شکل ۲: ارزیابی هر ده زمان نمونه‌برداری با بازخوانی مستقل فایل خام. محور چپ خطای برداری و محور راست نسبت یک‌های خروجی آزمونگر است.</figcaption>
+</figure>
+<h2 class="unnumbered" id="پرسش-۱-چرا-تنظیمهای-tau-و-phase-پس-از-یک-بار-ثابت-میمانند">پرسش ۱: چرا تنظیم‌های <code>tau</code> و <code>phase</code> پس از یک بار ثابت می‌مانند؟</h2>
+<p>فرستنده و گیرندهٔ یک دستگاه مرجع ساعت مشترک دارند؛ پس در طول اجرای پیوسته، اختلاف نرخ ساعت و آفست فرکانسی پایداری انتظار نمی‌رود و فاز و لحظهٔ نمونه‌برداری ثابت می‌مانند. دو دستگاه مستقل، چرخش فاز پیوستهٔ <span class="math inline">\(2\pi\Delta f\,t\)</span> و لغزش تدریجی زمان نمونه‌برداری ایجاد می‌کنند؛ پس از هر شروع مجدد هم ممکن است فاز اولیه تغییر کند. در این شبیه‌سازی کانال تأخیر و فاز ثابت دارد و همین رفتار تک‌دستگاهی را بازسازی می‌کند.</p>
+<h2 class="unnumbered" id="پرسش-۲-دقت-تنظیم-لحظه-نمونهبرداری-با-tau-چقدر-است">پرسش ۲: دقت تنظیم لحظهٔ نمونه‌برداری با <code>tau</code> چقدر است؟</h2>
+<p>هر گام <code>tau</code> یک نمونه، یعنی <span class="math inline">\(1\,\mu\mathrm{s}\)</span> یا ۱۰ درصد دورهٔ نماد است. با انتخاب نزدیک‌ترین گام، بیشینهٔ خطای گردکردن ۵ درصد دورهٔ نماد است. برای دقت بیشتر می‌توان نرخ نمونه (و <span class="ltr">sps</span>) را بالا برد، یا از درون‌یابی چندفازی یا فیلتر تأخیر کسری استفاده کرد؛ این همان کاری است که حلقهٔ بازیابی زمان‌بندی در آزمایش ۷ به‌طور خودکار انجام می‌دهد.</p>
+</section>
+<section>
+  <h2 id="------">۶. بخش دوم: ابهام فاز و کدگذاری تفاضلی</h2>
+<figure><a href="figs/s1_fig3.png"><img src="figs/s1_fig3.png" loading="lazy" /></a>
+<figcaption>شکل ۳: دو رنگ، هویت دو نماد ارسالی را مشخص می‌کنند. بین ۸۵ و ۹۵ درجه علامت تصویر هر دو نقطه روی محور حقیقی عوض می‌شود.</figcaption>
+</figure>
+<div id="tab:amb">
+<div class="tbl"><table>
+<caption>جدول ۳: عدد آزمونگر خطا بر حسب خطای فاز (<span class="ltr">BPSK</span>، بدون نویز تزریقی)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">خطای فاز (درجه)</th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(30\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(60\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(85\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(95\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(120\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(180\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">آزمونگر، بدون تفاضل</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">آزمونگر، با تفاضل</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">حاشیهٔ علامت‌دار <span class="math inline">\(\cos\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.866\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.087\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.087\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>دستور کار ردیف «با تفاضل» را فقط در ۰، ۹۵ و ۱۸۰ درجه خواسته بود؛ ما همهٔ زاویه‌ها را آزمودیم.</p>
+<h2 class="unnumbered" id="پرسش-۳-چرا-عدد-آزمونگر-میان-صفر-و-یک-میپرد">پرسش ۳: چرا عدد آزمونگر میان صفر و یک می‌پرد؟</h2>
+<p>متغیر تصمیم <span class="math inline">\(I=\pm A\cos\theta+n\)</span> است. در حالت بی‌نویز، تا وقتی <span class="math inline">\(\cos\theta&gt;0\)</span> است همهٔ علامت‌ها درست‌اند و با عبور از ۹۰ درجه همهٔ علامت‌ها هم‌زمان عوض می‌شوند؛ پس عدد آزمونگر مقدار میانی نمی‌گیرد. در خود مرز ۹۰ درجه، تصویر مفید صفر است و با نویز متقارن، خطای واقعی به نیم میل می‌کند. در ۱۸۰ درجه دو لکه همچنان واضح‌اند، اما برچسب‌هایشان جابه‌جا شده است.</p>
+<h2 class="unnumbered" id="پرسش-۴-کدگذاری-تفاضلی-کدام-مشکل-را-حل-کرد-و-کدام-را-نه">پرسش ۴: کدگذاری تفاضلی کدام مشکل را حل کرد و کدام را نه؟</h2>
+<p>وارونگی مشترک در دو بیت متوالی حذف می‌شود؛ پس ابهام ۱۸۰ درجه حل شد. اما خطای منفرد دو تصمیم را تغییر می‌دهد (<span class="math inline">\(P_{b,\mathrm{diff}}=2p(1-p)\)</span>). کدگذاری تفاضلی افت حاشیهٔ نویز را هم جبران نمی‌کند: در ۶۰ درجه دامنهٔ مؤثر نصف و نسبت توان روی محور تصمیم <span class="math inline">\(6.02\,\mathrm{dB}\)</span> کمتر می‌شود، چه کدگذاری روشن باشد چه خاموش. بیت گذرای مرجع و حافظهٔ آزمونگر در شمارش کنار گذاشته شدند.</p>
+<div class="note">
+<p><strong>چرا یک قرائت صفر کافی نیست؟</strong> اگر گیرنده همیشه صفر بفرستد، آزمونگر هم صفر می‌دهد. بنابراین در <span class="ltr">ASK</span> با فاز ۹۰ درجه (همهٔ تصمیم‌ها صفر) آزمونگر خطایی نشان نمی‌دهد. کنترل تعداد صفرها و یک‌ها و مقایسه با دنبالهٔ مرجع ضروری است. رابطهٔ <span class="math inline">\(r=3p-6p^2+4p^3\)</span> نیز به استقلال خطاها وابسته است.</p>
+</div>
+</section>
+<section>
+  <h2 id="-------ltrsaskltre">۷. بخش سوم: آشکارسازی همدوس و پوش در <span class="ltr">ASK</span></h2>
+<figure><a href="figs/s1_fig4.png"><img src="figs/s1_fig4.png" loading="lazy" /></a>
+<figcaption>شکل ۴: هیستوگرام متغیر تصمیم در <span class="math inline">\(24\,\mathrm{dB}\)</span> (نویز کم، برای نمایش پهنای قله‌ها). آستانه برای <span class="ltr">BPSK</span> صفر و برای <span class="ltr">ASK</span> در حالت بی‌نویز یک است.</figcaption>
+</figure>
+<div id="tab:ask">
+<div class="tbl"><table>
+<caption>جدول ۴: <span class="ltr">ASK</span> بدون نویز با آستانهٔ ثابت <span class="math inline">\(1\)</span> (معادل جدول <span class="ltr">tab:ask</span> دستور کار)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">خطای فاز (درجه)</th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(45\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(60\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(90\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">سطح روشن ایده‌آل</td>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.414\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">قرائت آزمونگر، همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.0915\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">خطای مستقیم، همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4675\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">قرائت و خطای مستقیم، پوش</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>در ۶۰ درجه قلهٔ روشن دقیقاً روی آستانه می‌افتد؛ تداخل کوچک نمادهای مجاور و برآورد بهره تعیین می‌کنند کدام نمونه‌ها رد شوند، پس عدد <span class="math inline">\(0.4675\)</span> به همین پیاده‌سازی وابسته است. در ۹۰ درجه همهٔ تصمیم‌های همدوس صفر شدند: خطای واقعی <span class="math inline">\(0.5\)</span> است، اما آزمونگر صفر نشان می‌دهد (پنهان‌ماندن خطا، بخش قبل). دستور کار آشکارساز پوش را فقط در ۹۰ درجه خواسته بود؛ ما هر چهار زاویه را آزمودیم.</p>
+<a id="fig:s1thr"></a><figure><a href="figs/s1_fig5.png"><img src="figs/s1_fig5.png" loading="lazy" /></a>
+<figcaption>شکل ۵: مدل ایده‌آل با آستانهٔ متغیر پس از تنظیم بهره. خط پیوسته آشکارساز همدوس و خط‌چین آشکارساز پوش است. آستانه‌های آزمون با گام <span class="math inline">\(0.05\)</span> از روی این مدل انتخاب شدند.</figcaption>
+</figure>
+<h2 class="unnumbered" id="پرسش-۵-چرا-آشکارساز-پوش-به-فاز-حامل-نیاز-ندارد-و-بهای-آن-چیست">پرسش ۵: چرا آشکارساز پوش به فاز حامل نیاز ندارد و بهای آن چیست؟</h2>
+<p>چرخش مختلط اندازهٔ بردار را تغییر نمی‌دهد؛ پس <span class="math inline">\(|r|\)</span> مستقل از فاز است. با این حال هر دو مؤلفهٔ نویز در اندازه دخالت دارند، در حالی که آشکارساز همدوس فقط مؤلفهٔ هم‌فاز را می‌بیند. در <span class="math inline">\(10\,\mathrm{dB}\)</span> نرخ خطای پوش <span class="math inline">\(0.0019095\)</span> و نرخ خطای همدوس <span class="math inline">\(0.0008005\)</span> شد؛ با هم‌ترازی درست، آشکارساز همدوس حدود ۲٫۴ برابر کمتر خطا کرد. در نرخ <span class="math inline">\(10^{-3}\)</span> این تفاوت حدود <span class="math inline">\(0.65\,\mathrm{dB}\)</span> است (جدول <a href="#tab:q8" data-reference-type="ref" data-reference="tab:q8">7</a>).</p>
+<h2 class="unnumbered" id="پرسش-۶-نقش-ltrsagcltre-در-تصمیمگیری-ltrsaskltre-چیست">پرسش ۶: نقش <span class="ltr">AGC</span> در تصمیم‌گیری <span class="ltr">ASK</span> چیست؟</h2>
+<p>برای دو سطح <span class="math inline">\(0\)</span> و <span class="math inline">\(A\)</span> با احتمال برابر، میانگین اندازه در حالت بی‌نویز <span class="math inline">\(A/2\)</span> است؛ پس از نرمال‌سازی به یک، سطح روشن به ۲ و آستانهٔ میانی به ۱ می‌رسد. آستانهٔ <span class="ltr">ASK</span> به سطح مطلق سیگنال وابسته است و بدون <span class="ltr">AGC</span> با هر تغییر بهره جابه‌جا می‌شود. در حضور نویز، میانگین اندازهٔ نماد خاموش مثبت می‌شود و بهره تغییر می‌کند؛ به همین دلیل آستانهٔ بهینه زیر یک افتاد (جدول <a href="#tab:ber1" data-reference-type="ref" data-reference="tab:ber1">5</a>). در <span class="ltr">BPSK</span> آستانه صفر است و ضرب در یک عدد مثبت علامت را عوض نمی‌کند؛ پس <span class="ltr">BPSK</span> بدون <span class="ltr">AGC</span> هم درست کار می‌کند.</p>
+</section>
+<section>
+  <h2 id="--------">۸. بخش چهارم: نرخ خطای بیت در نویز سفید گوسی</h2>
+<p>در آزمون خطا، نویز مختلط پیش از فیلتر گیرنده اضافه شد (بخش ۳). هر بلوک صد هزار بیت دارد. در جدول <a href="#tab:ber1" data-reference-type="ref" data-reference="tab:ber1">5</a> ستون «مستقیم» معیار اصلی است و از مقایسه با بیت‌های معلوم به دست آمده است. آزمونگر روی همهٔ بلوک‌ها میانگین‌گیری شده است؛ یک‌سوم آن برای خطاهای کم به مقدار مستقیم نزدیک می‌شود. علامت مثبت <span class="math inline">\(\Delta\)</span> یعنی شبیه‌سازی برای همان نرخ خطا به انرژی بیشتری از مرجع نیاز داشته است. مرجع پوش در جدول، تقریب جزوه است.</p>
+<a id="fig:s1ber"></a><figure><a href="figs/s1_fig6.png"><img src="figs/s1_fig6.png" loading="lazy" /></a>
+<figcaption>شکل ۶: خط‌ها پیش‌بینی و نشانگرها نتایج شبیه‌سازی‌اند. خط‌چین تیره مدل دقیق آشکارساز پوش با آستانهٔ بهینه است. بازه‌های اطمینان کوچک‌تر از نشانگرند و در جدول <a href="#tab:ci1" data-reference-type="ref" data-reference="tab:ci1">6</a> آمده‌اند.</figcaption>
+</figure>
+<figure><a href="figs/s1_fig7.png"><img src="figs/s1_fig7.png" loading="lazy" /></a>
+<figcaption>شکل ۷: پراکندگی نویز در خروجی فیلتر منطبق: <span class="ltr">BPSK</span> در <span class="math inline">\(4\)</span> و <span class="math inline">\(8\,\mathrm{dB}\)</span> (خواستهٔ دستور کار) و <span class="ltr">ASK</span> در <span class="math inline">\(8\,\mathrm{dB}\)</span>. محورهای دو نمودار اول یکسان‌اند. در <span class="ltr">ASK</span> به علت نرمال‌سازی، سطح روشن در حضور نویز از ۲ کوچک‌تر می‌شود.</figcaption>
+</figure>
+<div id="tab:ber1">
+<div class="tbl"><table>
+<caption>جدول ۵: نرخ خطای بیت جلسهٔ اول (معادل جدول <span class="ltr">tab:ber1</span> دستور کار)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">حالت</th>
+<th style="text-align: left;"><span class="math inline">\(D\)</span> (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">آزمونگر</th>
+<th style="text-align: left;">یک‌سوم</th>
+<th style="text-align: left;">مستقیم</th>
+<th style="text-align: left;">نظری</th>
+<th style="text-align: left;"><span class="math inline">\(\Delta\)</span> (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">آستانه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.635\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.212\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.243\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.250\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.009\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7.010\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.337\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.346\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.388\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.018\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.195\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.065\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.065\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.909\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.051\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.120\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.733\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.733\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.872\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.015\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.786\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.953\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.025\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.004\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.004\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.80\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.401\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.002\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.005\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7.827\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.018\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.85\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.125\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.750\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.750\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.430\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.046\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.85\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.869\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.290\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.324\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.132\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.611\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.95\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.712\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.904\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.909\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.369\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.467\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.95\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.790\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9.300\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9.300\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.809\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.350\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.95\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="tab:ci1">
+<div class="tbl"><table>
+<caption>جدول ۶: تعداد خطاهای شمرده‌شده و بازهٔ اطمینان تقریبی ۹۵ درصد</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">حالت</th>
+<th style="text-align: left;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: left;">بلوک</th>
+<th style="text-align: left;">خطا</th>
+<th style="text-align: left;">نرخ</th>
+<th style="text-align: left;">کران پایین</th>
+<th style="text-align: left;">کران بالا</th>
+<th style="text-align: left;">درون بازه؟</th>
+<th style="text-align: left;">اختلاف %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(24{,}850\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.243\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.226\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.259\times10^{-2}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(-0.61\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4{,}692\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.346\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.277\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.415\times10^{-3}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(-1.77\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(413\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.065\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.851\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.279\times10^{-4}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(+8.17\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(300\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(112\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.733\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.056\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.410\times10^{-6}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(-3.58\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(12{,}049\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.025\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5.918\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.131\times10^{-3}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(+0.33\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1{,}601\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.005\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7.694\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.316\times10^{-4}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(+2.27\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(150\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.750\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.072\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4.428\times10^{-5}\)</span></td>
+<td style="text-align: left;">بله</td>
+<td style="text-align: left;"><span class="math inline">\(+9.32\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(26{,}481\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.324\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.307\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.341\times10^{-2}\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(-37.91\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3{,}819\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.909\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.846\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.973\times10^{-3}\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(-43.32\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پوش</td>
+<td style="text-align: left;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(372\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9.300\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.461\times10^{-5}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.014\times10^{-4}\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(-48.59\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>خطاها با مقایسهٔ مستقیم شمرده شده‌اند. کران‌ها از میانگین نرخ بلوک‌ها به‌صورت <span class="math inline">\(\pm t_{0.975}\,s/\sqrt{M}\)</span> محاسبه شده‌اند که <span class="math inline">\(M\)</span> تعداد بلوک‌ها، <span class="math inline">\(s\)</span> انحراف معیار نمونه‌ای و درجهٔ آزادی <span class="math inline">\(M-1\)</span> است. ستون آخر اختلاف نسبی با مرجع نظری جدول <a href="#tab:ber1" data-reference-type="ref" data-reference="tab:ber1">5</a> است؛ برای پوش، مرجع تقریب جزوه است و ستون «درون بازه» برای آن معنا ندارد (بخش پرسش ۸).</p>
+<h2 class="unnumbered" id="پرسش-۷-فاصله-پیادهسازی-ltrsbpskltre-چقدر-است">پرسش ۷: فاصلهٔ پیاده‌سازی <span class="ltr">BPSK</span> چقدر است؟</h2>
+<p>فاصله را از رابطهٔ زیر حساب کردیم که <span class="math inline">\(\hat p\)</span> نرخ خطای مستقیم است: <span class="math display">\[\Delta=D-10\log_{10}\!\left(\frac{\left(Q^{-1}(\hat p)\right)^2}{2}\right)\ [\mathrm{dB}].\]</span> برای <span class="ltr">BPSK</span> بیشترین قدر مطلق فاصله در نقاط آزموده‌شده <span class="math inline">\(0.051\,\mathrm{dB}\)</span> است و هر چهار مقدار نظری داخل بازه‌های متناظر قرار دارند؛ یعنی در این مدل فاصلهٔ پیاده‌سازی معنادار نیست. در <span class="math inline">\(10\,\mathrm{dB}\)</span> فقط ۱۱۲ خطا در ۳۰ میلیون بیت رخ داد؛ یک قرائت صدهزاربیتی در همین نقطه با احتمال تقریباً ۶۸ درصد هیچ خطایی نمی‌بیند.</p>
+<p>منابع فاصلهٔ پیاده‌سازی در یک زنجیرهٔ واقعی (و اندازهٔ آن‌ها در این زنجیره):</p>
+<ol>
+<li><p><strong>خطای فاز باقی‌مانده:</strong> در گیرندهٔ همدوس، خطای فاز ۱۰ درجه به‌تنهایی <span class="math inline">\(20\log_{10}\cos10^\circ=0.133\,\mathrm{dB}\)</span> افت ایجاد می‌کند.</p></li>
+<li><p><strong>خطای زمان نمونه‌برداری:</strong> خطای یک‌نمونه‌ای در این زنجیره خطای برداری را به <span class="math inline">\(13.67\%\)</span> می‌رساند.</p></li>
+<li><p><strong>خطای ورود سطح سیگنال (<code>sig_db</code>):</strong> اگر توان سیگنال <span class="math inline">\(1\,\mathrm{dB}\)</span> بالاتر وارد شود، توان نویز تزریقی هم <span class="math inline">\(1\,\mathrm{dB}\)</span> زیاد و منحنی همان مقدار جابه‌جا می‌شود.</p></li>
+<li><p><strong>فیلترهای محدود و <span class="ltr">AGC</span>:</strong> تداخل باقی‌ماندهٔ فیلترهای ۱۱ نمادی (<span class="ltr">EVM</span> حدود <span class="math inline">\(0.49\%\)</span>) و نوسان بهره.</p></li>
+</ol>
+<p>در اجرای مرجع، فاز و زمان را پیش از تزریق نویز تنظیم کردیم؛ به همین دلیل سه منبع اول عملاً صفر بودند.</p>
+<h2 class="unnumbered" id="پرسش-۸-در-نرخ-خطای-10-3-هر-روش-چقدر-انرژی-لازم-دارد">پرسش ۸: در نرخ خطای <span class="math inline">\(10^{-3}\)</span> هر روش چقدر انرژی لازم دارد؟</h2>
+<div id="tab:q8">
+<div class="tbl"><table>
+<caption>جدول ۷: انرژی بیت لازم برای نرخ خطای <span class="math inline">\(10^{-3}\)</span></caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">روش</th>
+<th style="text-align: left;">مرجع (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">درون‌یابی شبیه‌سازی (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">فاصله از <span class="ltr">BPSK</span> در شبیه‌سازی</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.790\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.702\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">ASK</span> همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(9.800\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9.780\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.078\,\mathrm{dB}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">ASK</span> پوش</td>
+<td style="text-align: left;"><span class="math inline">\(10.944\)</span> (تقریب) / <span class="math inline">\(10.510\)</span> (بهینه)</td>
+<td style="text-align: left;"><span class="math inline">\(10.428\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.726\,\mathrm{dB}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>درون‌یابی بین دو نقطهٔ مجاور روی لگاریتم نرخ خطا انجام شد. اختلاف نظری همدوس با <span class="ltr">BPSK</span> برابر <span class="math inline">\(3.010\,\mathrm{dB}\)</span> است. برای پوش، تقریب جزوه اختلاف <span class="math inline">\(4.155\,\mathrm{dB}\)</span> و مدل بهینه اختلاف <span class="math inline">\(3.721\,\mathrm{dB}\)</span> می‌دهد؛ نتیجهٔ شبیه‌سازی (<span class="math inline">\(3.726\,\mathrm{dB}\)</span>) با مدل بهینه سازگار است. در <span class="math inline">\(12\,\mathrm{dB}\)</span> پیش‌بینی دقیق پوش <span class="math inline">\(9.284\times10^{-5}\)</span> و نتیجهٔ شبیه‌سازی <span class="math inline">\(9.300\times10^{-5}\)</span> است؛ بنابراین بخش عمدهٔ اختلاف <span class="math inline">\(-48.59\%\)</span> جدول <a href="#tab:ci1" data-reference-type="ref" data-reference="tab:ci1">6</a> از تقریب مرجع می‌آید، نه از گیرنده.</p>
+<div class="note">
+<p><strong>سوگیری درون‌یابی.</strong> درون‌یابی خطی لگاریتم بین <span class="math inline">\(6\)</span> و <span class="math inline">\(8\,\mathrm{dB}\)</span> روی خود منحنی نظری <span class="ltr">BPSK</span> هم <span class="math inline">\(6.689\,\mathrm{dB}\)</span> می‌دهد، نه <span class="math inline">\(6.790\)</span>. پس پایین‌تر بودن <span class="math inline">\(6.702\)</span> از <span class="math inline">\(6.790\)</span> به معنای بهتر بودن شبیه‌سازی از نظریه نیست؛ با مرجعی که به همان روش درون‌یابی شده باشد، شبیه‌سازی <span class="math inline">\(0.013\,\mathrm{dB}\)</span> بدتر است. این سوگیری در هر سه روش هم‌جهت است و اختلاف نسبی ستون آخر را تغییر چندانی نمی‌دهد.</p>
+</div>
+<p>چرا آستانهٔ بهینه با <span class="math inline">\(E_b/N_0\)</span> جابه‌جا می‌شود؟ با تغییر نویز در آشکارساز پوش تقاطع چگالی‌های رایلی و رایس جابه‌جا می‌شود و هم مقیاس بهرهٔ <span class="ltr">AGC</span> تغییر می‌کند، چون میانگین اندازهٔ نماد خاموش با نویز بالا می‌رود (شکل <a href="#fig:s1thr" data-reference-type="ref" data-reference="fig:s1thr">5</a>).</p>
+</section>
+<section>
+  <h2 id="---">۹. تحلیل‌های الزامی دستور کار</h2>
+<h2 id="منحنیهای-ltrsberltre-و-فاصله-پیادهسازی-تحلیل-۱">منحنی‌های <span class="ltr">BER</span> و فاصلهٔ پیاده‌سازی (تحلیل ۱)</h2>
+<p>منحنی شبیه‌سازی، نظری و مدل دقیق در شکل <a href="#fig:s1ber" data-reference-type="ref" data-reference="fig:s1ber">6</a> روی یک نمودار آمده‌اند و تعداد خطاها و بازهٔ اطمینان هر نقطه در جدول <a href="#tab:ci1" data-reference-type="ref" data-reference="tab:ci1">6</a>. فاصلهٔ پیاده‌سازی <span class="ltr">BPSK</span> و <span class="ltr">ASK</span> همدوس در همهٔ نقاط کمتر از <span class="math inline">\(0.06\,\mathrm{dB}\)</span> و داخل خطای آماری است. چون اندازه‌گیری سخت‌افزاری نداشتیم، «منحنی اندازه‌گیری‌شده» در این گزارش همان منحنی شبیه‌سازی زنجیرهٔ کامل است.</p>
+<h2 id="ابهام-فاز-و-بهای-کدگذاری-تفاضلی-تحلیل-۳">ابهام فاز و بهای کدگذاری تفاضلی (تحلیل ۳)</h2>
+<p>نتیجهٔ جدول <a href="#tab:amb" data-reference-type="ref" data-reference="tab:amb">3</a> در پرسش‌های ۳ و ۴ تحلیل شد. برای سنجش بهای تفاضل، در آزمونی با دو میلیون بیت در هر نقطه، تعداد خطا پیش و پس از کدگشایی روی همان تصمیم‌های کانال شمرده شد:</p>
+<div id="tab:diffcost1">
+<div class="tbl"><table>
+<caption>جدول ۸: بهای کدگذاری تفاضلی در <span class="ltr">BPSK</span> (همان تصمیم‌های کانال)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(D\)</span> (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">خطای پیش از کدگشایی</th>
+<th style="text-align: left;">خطای پس از کدگشایی</th>
+<th style="text-align: left;">نسبت</th>
+<th style="text-align: left;">پیش‌بینی <span class="math inline">\(2(1-p)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(24{,}815\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(48{,}996\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.974\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.975\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4{,}798\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9{,}572\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.995\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.995\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(361\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(722\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.000\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.000\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>پس کدگذاری تفاضلی تعداد خطاها را تقریباً دو برابر می‌کند که در نرخ <span class="math inline">\(10^{-3}\)</span> حدود نیم دسی‌بل انرژی بیشتر است (محاسبهٔ دقیق آن در گزارش جلسهٔ دوم برای <span class="ltr">QPSK</span> آمده است).</p>
+<h2 id="اثر-نرخ-نماد-تحلیل-۴-چالش-جلسه-اول">اثر نرخ نماد (تحلیل ۴، چالش جلسهٔ اول)</h2>
+<p>در نرخ نمونهٔ ثابت <span class="ltr">1 MS/s</span>، دو حالت با و بدون محدودکنندهٔ ایده‌آل پهنای باند کل <span class="math inline">\(135\,\mathrm{kHz}\)</span> را مقایسه کردیم. برای این آزمون طول فیلتر مستقل ۱۲ نماد است، نویز اضافه نشد و <span class="ltr">EVM</span> نسبت به نماد ارسالی محاسبه شد. هر ردیف حاصل ۲۰۰ هزار نماد است.</p>
+<div id="tab:rate1">
+<div class="tbl"><table>
+<caption>جدول ۹: اثر نرخ نماد بر <span class="ltr">BPSK</span> با و بدون محدودیت پهنای باند</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">نرخ (<span class="ltr">ksym/s</span>)</th>
+<th style="text-align: left;">پهنای اشغالی (<span class="ltr">kHz</span>)</th>
+<th style="text-align: left;"><span class="ltr">sps</span></th>
+<th style="text-align: left;"><span class="ltr">EVM</span> آزاد (%)</th>
+<th style="text-align: left;"><span class="ltr">EVM</span> محدود (%)</th>
+<th style="text-align: left;"><span class="ltr">BER</span> محدود</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(67.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.150\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.150\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.00000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(135\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.185\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.187\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.00000\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(125\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(168.75\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.204\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7.407\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.00000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(270\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.260\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(66.782\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.08270\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(250\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(337.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.298\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(82.379\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.16767\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>در <span class="ltr">125 ksym/s</span> محدودیت پهنای باند خطای برداری را به <span class="math inline">\(7.41\%\)</span> رساند، اما علامت هیچ نمونه‌ای عوض نشد. در <span class="ltr">200 ksym/s</span> حدود <span class="math inline">\(8.27\%\)</span> بیت‌ها غلط شدند. در شاخهٔ آزاد، شمارش خطا در تمام نرخ‌ها صفر بود. این بررسی اثر محدودیت طیفی را از محدودیت توان پردازنده جدا می‌کند؛ محدودیت دوم (کمبود داده و پیام‌های <span class="ltr">U</span>/<span class="ltr">O</span>) فقط روی سخت‌افزار دیده می‌شود.</p>
+<h2 id="ltrsevmltre-از-داده-خام-تحلیل-۲"><span class="ltr">EVM</span> از دادهٔ خام (تحلیل ۲)</h2>
+<p>در این جلسه <span class="ltr">EVM</span> از فایل <code>SIM_B.cf32</code> با کد تیم و بدون استفاده از تنظیمات فرستنده بازسازی شد: <span class="math inline">\(0.486\%\)</span> در بهترین زمان و <span class="math inline">\(77.94\%\)</span> در بدترین (جدول <a href="#tab:bpsk" data-reference-type="ref" data-reference="tab:bpsk">2</a>). تحلیل کامل <span class="ltr">EVM</span> و مقایسهٔ آن با روش بلوک‌های فلوگراف طبق دستور کار در گزارش جلسهٔ دوم آمده است.</p>
+</section>
+<section>
+  <h2 id="-----">۱۰. مقایسهٔ پیش‌بینی پیش‌گزارش با نتایج جلسه</h2>
+<div id="tab:pred1">
+<div class="tbl"><table>
+<caption>جدول ۱۰: پیش‌بینی در برابر نتیجه، با خطای نسبی و منبع کمّی اختلاف</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">پیش‌بینی</th>
+<th style="text-align: left;">نتیجه</th>
+<th style="text-align: left;">خطای نسبی</th>
+<th style="text-align: left;">منبع اختلاف</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">نرخ نماد</td>
+<td style="text-align: left;"><span class="ltr">100 ksym/s</span></td>
+<td style="text-align: left;"><span class="ltr">100 ksym/s</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\%\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نمونه در نماد</td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">فلوگراف درس <span class="math inline">\(\mathrm{sps}=10\)</span> دارد؛ تفاوت طراحی است، نه خطا</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">سطح مبنا</td>
+<td style="text-align: left;"><span class="ltr">−20 dBFS</span></td>
+<td style="text-align: left;"><span class="ltr">−6.02 dBFS</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">دامنهٔ <span class="math inline">\(0.5\)</span> در شبیه‌سازی، بدون مسیر رادیویی</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span>، <span class="math inline">\(4\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.250\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.243\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.6\%\)</span></td>
+<td style="text-align: left;">آماری؛ داخل بازهٔ ۹۵%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span>، <span class="math inline">\(6\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.388\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.346\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.8\%\)</span></td>
+<td style="text-align: left;">آماری؛ داخل بازه</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">BPSK</span>، <span class="math inline">\(8\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.909\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.065\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+8.2\%\)</span></td>
+<td style="text-align: left;">آماری (۴۱۳ خطا، <span class="math inline">\(\pm10\%\)</span>)؛ داخل بازه</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">BPSK</span>، <span class="math inline">\(10\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.872\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3.733\times10^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-3.6\%\)</span></td>
+<td style="text-align: left;">آماری (۱۱۲ خطا، <span class="math inline">\(\pm18\%\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">ASK</span> همدوس، <span class="math inline">\(8\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.004\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6.025\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+0.3\%\)</span></td>
+<td style="text-align: left;">آماری</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="ltr">ASK</span> همدوس، <span class="math inline">\(10\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7.827\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8.005\times10^{-4}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+2.3\%\)</span></td>
+<td style="text-align: left;">آماری</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پوش، <span class="math inline">\(8\,\mathrm{dB}\)</span> (تقریب)</td>
+<td style="text-align: left;"><span class="math inline">\(2.132\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.324\times10^{-2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-37.9\%\)</span></td>
+<td style="text-align: left;">تقریب <span class="math inline">\(\tfrac12e^{-\gamma/2}\)</span> با آستانهٔ ثابت؛ مدل دقیق اختلاف کمتر از <span class="math inline">\(1\%\)</span> دارد</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پوش، <span class="math inline">\(10\,\mathrm{dB}\)</span> (تقریب)</td>
+<td style="text-align: left;"><span class="math inline">\(3.369\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.909\times10^{-3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-43.3\%\)</span></td>
+<td style="text-align: left;">همان</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">آستانهٔ <span class="ltr">ASK</span> همدوس</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.80\)</span> تا <span class="math inline">\(0.85\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-15\)</span> تا <span class="math inline">\(-20\%\)</span></td>
+<td style="text-align: left;"><span class="ltr">AGC</span> در حضور نویز؛ پیش‌بینی برای حالت بی‌نویز بود</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بیت لازم برای ۱۰۰ خطا، <span class="math inline">\(10\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2.58\times10^{7}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3\times10^{7}\)</span> بیت، ۱۱۲ خطا</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">سازگار (۱۱۶ خطای مورد انتظار)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">قرائت بدون خطا در <span class="math inline">\(10\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.679\)</span></td>
+<td style="text-align: left;">حدود <span class="math inline">\(0.68\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\%\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">خطای خروجی آزمونگر به ازای یک خطا</td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3\)</span> (آزمونگر <span class="math inline">\(\approx3\times\)</span> مستقیم)</td>
+<td style="text-align: left;"><span class="math inline">\(0\%\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">توان ورودی و <span class="ltr">SNR</span> پیوند کابلی</td>
+<td style="text-align: left;"><span class="ltr">−69.02 dBm</span>، <span class="math inline">\(47.68\,\mathrm{dB}\)</span></td>
+<td style="text-align: left;">اندازه‌گیری نشد</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">جلسهٔ مجازی، بدون دستگاه</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section>
+  <h2 id="---">۱۱. محدودیت‌ها و منابع خطا</h2>
+<ul>
+<li><p><strong>نبود سخت‌افزار:</strong> اثرهایی مانند نویز فاز، آفست <span class="ltr">DC</span>، عدم توازن <span class="ltr">I/Q</span>، اشباع گیرنده و کمبود داده در نرخ بالا در این نتایج نیستند؛ روی دستگاه واقعی انتظار نتیجه‌ای کمی بدتر از جدول <a href="#tab:ber1" data-reference-type="ref" data-reference="tab:ber1">5</a> داریم (همان‌طور که دستور کار هم گفته است).</p></li>
+<li><p><strong>مدل <span class="ltr">AGC</span>:</strong> <span class="ltr">AGC</span> با تقسیم بر میانگین اندازه تقریب زده شده است؛ بلوک واقعی با نرخ <span class="math inline">\(10^{-3}\)</span> دینامیک دارد و پس از هر تغییر چند دهم ثانیه زمان می‌برد تا آرام شود.</p></li>
+<li><p><strong>آمار در خطاهای کم:</strong> در <span class="math inline">\(10\)</span> و <span class="math inline">\(12\,\mathrm{dB}\)</span> تعداد خطاها کم است و بازهٔ اطمینان نسبی به ۱۰ تا ۱۸ درصد می‌رسد.</p></li>
+<li><p><strong>آزمونگر:</strong> عدد آزمونگر فقط برای خطاهای مستقل و کم برابر سه برابر نرخ کانال است و در خروجی ثابت (مثلاً تمام‌صفر) خطا را پنهان می‌کند.</p></li>
+</ul>
+</section>
+<section>
+  <h2 id="------">۱۲. آنچه اگر آزمایش را دوباره انجام می‌دادیم</h2>
+<p>در هر تنظیم، سهم بیت‌های یک را هم در کنار عدد آزمونگر ثبت می‌کنیم تا خروجی ثابت گیرنده از خطای صفر تشخیص داده شود. فلوگراف‌های درس را در خود <span class="ltr">GNU Radio</span> اجرا و تصویر نمایشگرهای صورت‌فلکی، هیستوگرام و <span class="ltr">BER reading</span> را کنار نتایج پایتون می‌گذاریم. در <span class="math inline">\(10\)</span> و <span class="math inline">\(12\,\mathrm{dB}\)</span> تعداد بیت را بیشتر می‌کنیم تا در هر نقطه دست‌کم ۲۰۰ خطا شمرده شود.</p>
+</section>
+<section>
+  <h2 id="sec13">۱۳. نتیجه‌گیری</h2>
+<ol>
+<li><p>در انرژی متوسط برابر، <span class="ltr">BPSK</span> حدود <span class="math inline">\(3\,\mathrm{dB}\)</span> از <span class="ltr">ASK</span> همدوس بهتر است (<span class="math inline">\(3.078\,\mathrm{dB}\)</span> در شبیه‌سازی در برابر <span class="math inline">\(3.010\,\mathrm{dB}\)</span> نظری) و این اختلاف از نسبت مربع فاصلهٔ نقاط صورت‌فلکی می‌آید.</p></li>
+<li><p>آشکارساز پوش به فاز نیاز ندارد، اما <span class="math inline">\(0.65\,\mathrm{dB}\)</span> دیگر هزینه دارد. تقریب جزوه این هزینه را بیش از واقع (<span class="math inline">\(1.1\,\mathrm{dB}\)</span>) برآورد می‌کند و مدل دقیق رایلی‌ـ‌رایس با نتایج سازگار است.</p></li>
+<li><p>ابهام ۱۸۰ درجه با کدگذاری تفاضلی رفع می‌شود، به بهای تقریباً دو برابر شدن خطا (<span class="math inline">\(2p(1-p)\)</span>)؛ کدگذاری تفاضلی افت حاشیهٔ ناشی از خطای فاز را جبران نمی‌کند.</p></li>
+<li><p>عدد آزمونگر به‌تنهایی کافی نیست: در خروجی ثابت گیرنده، خطای ۵۰ درصدی را صفر نشان می‌دهد.</p></li>
+<li><p>محدودیت پهنای باند <span class="math inline">\(135\,\mathrm{kHz}\)</span>، نرخ نماد بدون خطا را در این مدل به حدود <span class="ltr">125 ksym/s</span> محدود می‌کند.</p></li>
+</ol>
+</section>
+<section>
+  <h2 id="-----">۱۴. پیوست: تمرین‌های اختیاری ۴ و ۱</h2>
+<h2 id="تصمیم-نرم-برازش-دو-توزیع-گوسی">تصمیم نرم: برازش دو توزیع گوسی</h2>
+<p>در هر نسبت نویز، ۱۰۰ هزار نمونهٔ حقیقی <span class="ltr">BPSK</span> را پیش از تصمیم سخت ذخیره کردیم. با فرض وزن برابر، پارامترهای دو مؤلفه را بدون استفاده از برچسب بیت با ۳۵ مرحله الگوریتم <span class="ltr">EM</span> تخمین زدیم: در هر مرحله ابتدا احتمال تعلق هر مشاهده به هر مؤلفه و سپس میانگین و واریانس وزن‌دار محاسبه شد.</p>
+<figure><a href="figs/s1_fig8.png"><img src="figs/s1_fig8.png" loading="lazy" /></a>
+<figcaption>شکل ۸: هیستوگرام متغیر تصمیم و چگالی‌های برازش‌یافته با وزن نیم. در نسبت‌های بالاتر، هم‌پوشانی دو قله کاهش می‌یابد.</figcaption>
+</figure>
+<div id="tab:soft">
+<div class="tbl"><table>
+<caption>جدول ۱۱: پارامترهای برازش‌شده</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">انرژی (<span class="ltr">dB</span>)</th>
+<th style="text-align: left;">میانگین صفر</th>
+<th style="text-align: left;">میانگین یک</th>
+<th style="text-align: left;">انحراف صفر</th>
+<th style="text-align: left;">انحراف یک</th>
+<th style="text-align: left;">انحراف نظری</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.0038\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.0002\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.7072\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.7067\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.7071\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-1.0026\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.0024\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4484\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4444\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4462\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.9985\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.9979\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2818\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2814\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2815\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>برای میانگین‌های <span class="math inline">\(\pm1\)</span> و واریانس مشترک <span class="math inline">\(\sigma^2\)</span>، نسبت لگاریتمی درست‌نمایی به نفع بیت یک برابر <span class="math inline">\(2I/\sigma^2\)</span> است. علامت آن بیت را مشخص می‌کند و قدر مطلقش میزان اطمینان را. نمونه‌های اصلی در <code>soft_samples.npz</code> قرار دارند.</p>
+<h2 id="فریم-و-پیدا-کردن-مرز-آن">فریم و پیدا کردن مرز آن</h2>
+<p>به ابتدای هر فریم دنبالهٔ آموزشی ۶۴ بیتی <code>D391C5A76B428EF0</code> در مبنای شانزده، سپس هدر طول ۱۶ بیتی و ۱۲۸ بایت داده اضافه شد. سهم دادهٔ مفید <span class="math inline">\(1024/1104=92.75\%\)</span> است. جریان با ۳۷ بیت اضافی آغاز شد تا مکان شروع برای آشکارساز معلوم نباشد.</p>
+<div id="tab:frame">
+<div class="tbl"><table>
+<caption>جدول ۱۲: همبستگی لغزان در <span class="math inline">\(4\,\mathrm{dB}\)</span> برای ۲۰۰ فریم</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">حد مجاز اختلاف بیت</th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">فریم یافته‌شده از ۲۰۰</td>
+<td style="text-align: left;"><span class="math inline">\(89\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(161\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(190\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(199\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(200\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">فریم ازدست‌رفته</td>
+<td style="text-align: left;"><span class="math inline">\(111\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(39\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">تشخیص کاذب</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>در <span class="math inline">\(4\,\mathrm{dB}\)</span>، همبستگی لغزان با حد چهار اختلاف هر ۲۰۰ شروع را پیدا کرد و در این تعداد فریم تشخیص کاذب دیده نشد. افزایش حد مجاز در جریان طولانی‌تر احتمال تطابق تصادفی را بالا می‌برد. این پیاده‌سازی پایتونی، منطق مقایسهٔ بیت‌ها در بلوک <span class="ltr">Correlate Access Code - Tag</span> را آزمایش می‌کند.</p>
+</section>
+<section>
+  <h2 id="---">۱۵. فایل‌ها و بازتولید نتایج</h2>
+<p>همهٔ کدها، داده‌های خام شبیه‌سازی‌شده و جدول‌های خروجی در بستهٔ <code>lab05_report_code_data.zip</code> در صفحهٔ گزارش منتشر شده‌اند. داده‌ها صریحاً شبیه‌سازی‌شده‌اند و هیچ ورودی یا خروجی دستگاه رادیویی ندارند. بذر مولد تصادفی در همهٔ اجراها ۱۴۰۵ است. جدول‌های این گزارش با پرونده‌های <code>results/*.csv</code> این بسته یکی‌اند.</p>
+<div id="tab:files">
+<div class="tbl"><table>
+<caption>جدول ۱۳: فایل‌های بسته و نقش هر یک</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">فایل</th>
+<th style="text-align: left;">نقش</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>code/model.py</code></td>
+<td style="text-align: left;">مدل باند پایه: فیلتر <span class="ltr">RRC</span>، نگاشت، <span class="ltr">AGC</span>، تصمیم، آزمونگر خطا</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>code/ber.py</code></td>
+<td style="text-align: left;">شبیه‌سازی کامل <span class="ltr">BER</span> با نویز مستقل در هر بلوک صدهزاربیتی</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>code/wave.py</code></td>
+<td style="text-align: left;">ساخت فایل‌های خام و جاروب زمان، فاز و نرخ نماد</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>code/iq.py</code></td>
+<td style="text-align: left;">تحلیل آفلاین فایل <span class="ltr">cf32</span> بدون دانستن دادهٔ ارسالی (فاز کور، بهترین <span class="math inline">\(\tau\)</span>، <span class="ltr">EVM</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>code/compare.py</code></td>
+<td style="text-align: left;">کنترل مستقل <span class="ltr">EVM</span> با مدل جریانی <span class="ltr">AGC</span> و <span class="ltr">RMS</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>code/optional.py</code>، <code>code/extra.py</code></td>
+<td style="text-align: left;">تمرین‌های اختیاری و محاسبهٔ تداخل باقی‌ماندهٔ فیلترها</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>code/plots.py</code>، <code>code/verify.py</code></td>
+<td style="text-align: left;">رسم شکل‌ها؛ تطبیق شمارش بلوک‌ها و بررسی اتصال‌های فلوگراف</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>code/measurement.py</code></td>
+<td style="text-align: left;">تحلیل دادهٔ اندازه‌گیری واقعی در صورت وجود (در این آزمایش استفاده نشد)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>iq/SIM_B.cf32</code>، <code>iq/SIM_Q.cf32</code></td>
+<td style="text-align: left;">دو میلیون نمونهٔ <span class="ltr">complex64</span> (۱۶ مگابایت)، <span class="ltr">1 MS/s</span>، سطح <span class="math inline">\(-6.02\,\mathrm{dBFS}\)</span>، پیش از نویز</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>results/*.csv</code>، <code>*.npz</code></td>
+<td style="text-align: left;">جدول‌ها و نمونه‌های پشت شکل‌ها (مثلاً <code>ber.csv</code>، <code>blocks.csv</code>، <code>scan_B.csv</code>، <code>scan_Q.csv</code>، <code>phase.csv</code>)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>نمونهٔ اجرا: <code>python code/iq.py iq/SIM_Q.cf32 Q –sps 10 –output demo</code></p>
+</section>
+<section>
+  <h2 id="------">۱۶. تقسیم کار و استفاده از هوش مصنوعی</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">عضو</th>
+<th style="text-align: left;">سهم در آزمایش ۵</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">محمد محمدیان بیشه</td>
+<td style="text-align: left;">پیش‌گزارش جلسهٔ اول و فلوگراف <code>lab05_sim_const.grc</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">امیرمهدی میرعلیاری</td>
+<td style="text-align: left;">شبیه‌سازی جلسه‌ها، پیش‌نویس و نسخهٔ نهایی گزارش هر دو جلسه</td>
+</tr>
+</tbody>
+</table></div>
+<p>پیش‌نویس این گزارش، کد شبیه‌سازی پایتون و نتایج عددی آن را تیم با کمک <span class="ltr">ChatGPT</span> (نگارش متن، نوشتن و اجرای کد و بررسی عددی) تهیه کرده است. <span class="ltr">Claude</span> قالب نهایی <span class="ltr">LaTeX</span> و <span class="ltr">HTML</span>، بازبینی عددی، جدول پیش‌بینی در برابر نتیجه، بخش‌های محدودیت‌ها و نتیجه‌گیری و عنصر تعاملی وب‌سایت را تهیه کرده و مسئولیت بازبینی نهایی با تیم است.</p>
+</section>
+<section>
+  <h2 id="sec17">مراجع</h2>
+<div class="enumerate">
+<p>دستور کار آزمایش ۵، «مدولاسیون <span class="ltr">PSK</span>»، آزمایشگاه رادیو نرم‌افزار، دانشکدهٔ مهندسی برق، دانشگاه صنعتی شریف (<code>lab_05_psk.pdf</code>).</p>
+<p>مبانی نظری آزمایش ۵ (<code>theory_05_psk.pdf</code>).</p>
+<p>پیش‌گزارش جلسهٔ اول تیم <span class="ltr">ERSA</span> (<code>prelab_s1.pdf</code>)، صفحات ۴ تا ۸.</p>
+<p>فلوگراف درس <code>lab05_bpsk_ask_sim.grc</code>.</p>
+<p><span class="ltr">J. G. Proakis and M. Salehi, <em>Digital Communications</em>, 5th ed. New York: McGraw-Hill, 2008.</span></p>
+<p><span class="ltr">GNU Radio project, GNU Radio Wiki: block documentation. [Online]. Available: <a href="https://wiki.gnuradio.org" class="uri">https://wiki.gnuradio.org</a></span></p>
+</div>
+
+</section>
+<section id="interactive">
+  <h2>نمودار تعاملی: نرخ خطا و صورت‌فلکی</h2>
+  <p>با لغزنده‌ها \(E_b/N_0\) و خطای فاز را تغییر دهید. منحنی‌ها روابط نظری بخش ۳ و ابر نقاط ۸۰۰ نمونهٔ تصادفی خروجی فیلتر منطبق در همان شرایط است (در مرورگر شما ساخته می‌شود و دادهٔ جلسه نیست).</p>
+  <div class="widget">
+    <div class="row">
+      <label>\(E_b/N_0\): <input id="wEb" type="range" min="0" max="14" step="0.5" value="8"> <output id="wEbO">8</output> dB</label>
+      <label>خطای فاز: <input id="wPh" type="range" min="0" max="180" step="5" value="0"> <output id="wPhO">0</output>°</label>
+      <label>مدولاسیون: <select id="wMod"><option value="b">BPSK</option><option value="a">ASK</option></select></label>
+    </div>
+    <div class="row">
+      <canvas id="wBer" width="520" height="300"></canvas>
+      <canvas id="wCon" width="260" height="260"></canvas>
+    </div>
+    <p dir="ltr" id="wTxt" style="font-family:var(--font-mono,monospace);font-size:.9rem"></p>
+  </div>
+<script>
+(function(){
+var inc=document.createElement('script');inc.src='files/widget_common.js';inc.onload=draw;document.head.appendChild(inc);
+var eb=document.getElementById('wEb'),ph=document.getElementById('wPh'),md=document.getElementById('wMod');
+[eb,ph,md].forEach(function(e){e.addEventListener('input',draw)});
+function draw(){if(!window.ERSAW)return;var W=ERSAW,d=+eb.value,th=+ph.value*Math.PI/180;document.getElementById('wEbO').textContent=d;document.getElementById('wPhO').textContent=ph.value;
+ var cur=[{name:'BPSK Q(sqrt(2g))',col:'#0f8080',f:function(g){return W.Q(Math.sqrt(2*g))}},{name:'ASK coherent Q(sqrt(g))',col:'#d35400',f:function(g){return W.Q(Math.sqrt(g))}},{name:'ASK envelope ~ exp(-g/2)/2',col:'#6c3fb5',dash:[5,3],f:function(g){return Math.min(0.5,0.5*Math.exp(-g/2))}}];
+ W.plotBER(document.getElementById('wBer'),cur,d);
+ var g=Math.pow(10,d/10),s=Math.sqrt(1/(2*g)),pts=[],lv=md.value=='b'?[-1,1]:[0,Math.SQRT2],err=0,N=800;
+ for(var i=0;i<N;i++){var a=lv[i%2],x=a*Math.cos(th)+s*W.randn(),y=a*Math.sin(th)+s*W.randn();pts.push([x,y]);var thr=md.value=='b'?0:Math.SQRT2/2;if((x>thr?1:0)!=(i%2))err++}
+ W.plotConst(document.getElementById('wCon'),pts,lv.map(function(a){return[a*Math.cos(th),a*Math.sin(th)]}));
+ var pb=md.value=='b'?W.Q(Math.sqrt(2*g)*Math.cos(th)):0.5*(W.Q((Math.SQRT2*Math.cos(th)-Math.SQRT2/2)/s)+W.Q(Math.SQRT2/2/s));
+ document.getElementById('wTxt').textContent='theory BER (coherent, this phase) = '+pb.toExponential(2)+' | errors in the '+N+' points shown = '+err;}
+})();
+</script>
+</section>
+
+<section id="review">
+  <h2>نظرات داوری همتا</h2>
+  <p>داوران همتا لطفاً نظرات خود را در این بخش ثبت کنند.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo="ersa-sdr/ersa-sdr.github.io"
+      data-repo-id="REPO_ID"
+      data-category="Announcements"
+      data-category-id="CATEGORY_ID"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="0"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="fa"
+      crossorigin="anonymous"
+      async></script>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used: see the AI-use section of this report.</span></div>
+</footer>
+</body>
+</html>

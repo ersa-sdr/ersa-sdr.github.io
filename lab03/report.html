@@ -34,7 +34,12 @@
     <li><a href="report.pdf">report.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
     <li><a href="files/lab03_report_tex.zip">lab03_report_tex.zip</a><span class="note">منبع <span class="ltr">.tex</span> و شکل‌ها</span></li>
     <li><a href="files/lab03_code_data.zip">lab03_code_data.zip</a><span class="note">فلوگراف‌ها (<span class="ltr">.grc</span> و <span class="ltr">.py</span>)، کدهای تحلیل و داده‌های <span class="ltr">CSV</span></span></li>
-    <li><span class="note">شش فایل خام <span class="ltr">I/Q</span> به دلیل حجم زیاد جداگانه بارگذاری می‌شوند.</span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_90000000_240000_40.0_20261118T101528.cf32"><span class="ltr">ersa_lab03_90000000_240000_40.0_20261118T101528.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_90000000_240000_49.6_20261118T093019.cf32"><span class="ltr">ersa_lab03_90000000_240000_49.6_20261118T093019.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_90000000_240000_49.6_20261118T101509.cf32"><span class="ltr">ersa_lab03_90000000_240000_49.6_20261118T101509.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_90000000_240000_49.6_20261125T092958.cf32"><span class="ltr">ersa_lab03_90000000_240000_49.6_20261125T092958.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_90000000_240000_49.6_20261125T093036.cf32"><span class="ltr">ersa_lab03_90000000_240000_49.6_20261125T093036.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
+    <li><a href="https://github.com/ersa-sdr/ersa-sdr.github.io/releases/download/lab03-raw/ersa_lab03_98000000_240000_49.6_20261125T092848.cf32"><span class="ltr">ersa_lab03_98000000_240000_49.6_20261125T092848.cf32</span></a><span class="note">فایل خام <span class="ltr">I/Q</span></span></li>
     <li><a href="prelab_s1.html">پیش‌گزارش جلسه اول</a></li>
     <li><a href="prelab_s2.html">پیش‌گزارش جلسه دوم</a></li>
   </ul>
@@ -720,7 +725,7 @@ class="math inline">\(-49.87\,\mathrm{dB}\)</span>، ضبط ۱۰:۱۵:۰۹ با 
 class="header-section-number">8.3</span> دمدولاسیون آفلاین و پایلوت
 <span class="math inline">\(19\,\mathrm{kHz}\)</span></h2>
 <p>برای بررسی مستقل، از روی داده ذخیره‌شده مشتق اختلاف فاز محاسبه شد:
-<span class="math display">\[\widehat{\Delta
+<a id="eq:mpx"></a><a id="eq:f2"></a><a id="eq:sepgain"></a><a id="eq:sepphi"></a><span class="math display">\[\widehat{\Delta
 f}[n]=\frac{f_q}{2\pi}\arg\!\big(x[n]x^*[n-1]\big).\]</span> سپس مولفه
 ثابت با کم‌کردن میانه حذف و طیف خروجی به روش Welch با طول <span
 class="math inline">\(16384\)</span> محاسبه شد. همان‌طور که در شکل <a
@@ -1099,7 +1104,7 @@ class="header-section-number">17.1</span> سیگنال مرکب MPX</h2>
 پیش‌گزارش، چنین است: <span
 class="math display">\[m(t)=0.9\Big[\tfrac{L+R}{2}+\tfrac{L-R}{2}\sin(2\omega_pt)\Big]+0.1\sin(\omega_pt)+m_{\mathrm{RDS}}(t),\qquad
 \omega_p=2\pi\times19\,\mathrm{kHz}.
-\label{eq:mpx}\]</span> جمع L+R در <span
+\tag{1}\]</span> جمع L+R در <span
 class="math inline">\(0\)</span> تا <span
 class="math inline">\(15\,\mathrm{kHz}\)</span>، پایلوت در <span
 class="math inline">\(19\,\mathrm{kHz}\)</span>، تفاضل L<span
@@ -1119,7 +1124,7 @@ class="header-section-number">17.2</span> نویز خروجی تمایزگر</h2
 class="math inline">\(f^2\)</span> متناسب است: <span
 class="math display">\[\frac{S_n(f_2)}{S_n(f_1)}=20\log_{10}\frac{f_2}{f_1}\
 \mathrm{dB},\qquad 20\log_{10}\frac{65}{17}=11.65\,\mathrm{dB}.
-\label{eq:f2}\]</span></p>
+\tag{2}\]</span></p>
 <h2 data-number="17.3" id="جداسازی-استریو-خطای-بهره-و-خطای-فاز"><span
 class="header-section-number">17.3</span> جداسازی استریو، خطای بهره و
 خطای فاز</h2>
@@ -1130,13 +1135,13 @@ class="math inline">\(R=S-D\)</span> را می‌سازد. اگر نسبت به�
 class="math inline">\(R=0\)</span>: <span
 class="math display">\[\mathrm{Sep}_{\mathrm{gain}}=20\log_{10}\left|\frac{1+k}{1-k}\right|,\qquad
 k=\frac{\text{lr\_gain}}{-2.1}.
-\label{eq:sepgain}\]</span> اگر حامل <span
+\tag{3}\]</span> اگر حامل <span
 class="math inline">\(38\,\mathrm{kHz}\)</span> بازسازی‌شده خطای فاز
 <span class="math inline">\(\phi\)</span> داشته باشد (پرسش ۲ پیش‌گزارش):
 <span
 class="math display">\[\mathrm{Sep}_{\phi}=20\log_{10}\frac{1+\cos\phi}{1-\cos\phi},\qquad
 \phi_n=n\times 360^\circ\times\frac{38}{240}=n\times57^\circ ,
-\label{eq:sepphi}\]</span> که <span class="math inline">\(n\)</span>
+\tag{4}\]</span> که <span class="math inline">\(n\)</span>
 تعداد نمونه تأخیر اضافه در نرخ <span
 class="math inline">\(240\,\mathrm{kHz}\)</span> است. برای <span
 class="math inline">\(n=1,2,3\)</span> به‌ترتیب <span
@@ -1412,9 +1417,9 @@ data-reference-type="ref" data-reference="fig:s2right">17</a>).</p>
 <div class="tbl"><table>
 <caption>جداسازی استریو با فرستنده کابلی (جدول tab:sep دستورکار)؛ ستون
 نظری از روابط <a href="#eq:sepgain" data-reference-type="eqref"
-data-reference="eq:sepgain">[eq:sepgain]</a> و <a href="#eq:sepphi"
+data-reference="eq:sepgain">(3)</a> و <a href="#eq:sepphi"
 data-reference-type="eqref"
-data-reference="eq:sepphi">[eq:sepphi]</a></caption>
+data-reference="eq:sepphi">(4)</a></caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">تنظیم</th>
@@ -1560,7 +1565,7 @@ class="math inline">\(\approx-\)</span>23</td>
 <a href="figs/s2_separation_lr_gain.png"><img src="figs/s2_separation_lr_gain.png" style="width:78.0%" / loading="lazy"></a>
 <figcaption>جداسازی اندازه‌گیری‌شده بر حسب |lr_gain| و منحنی نظری رابطه <a
 href="#eq:sepgain" data-reference-type="eqref"
-data-reference="eq:sepgain">[eq:sepgain]</a>.</figcaption>
+data-reference="eq:sepgain">(3)</a>.</figcaption>
 </figure>
 <figure id="fig:s2left">
 <a href="figs/s2_sep_left_tone.jpg"><img src="figs/s2_sep_left_tone.jpg" / loading="lazy"></a>
@@ -1864,7 +1869,7 @@ class="math inline">\(48.4\,\mathrm{dB}\)</span>) تقریباً برابر اس
 گیرنده متقارن رفتار می‌کند. در شکل <a href="#fig:s2sepplot"
 data-reference-type="ref" data-reference="fig:s2sepplot">15</a>، نقطه‌های
 خطای بهره با رابطه <a href="#eq:sepgain" data-reference-type="eqref"
-data-reference="eq:sepgain">[eq:sepgain]</a> در فاصله <span
+data-reference="eq:sepgain">(3)</a> در فاصله <span
 class="math inline">\(-2.2\)</span> تا <span
 class="math inline">\(+0.4\,\mathrm{dB}\)</span> هستند (برای <span
 class="math inline">\(-\)</span>2.0: <span
@@ -1882,7 +1887,7 @@ class="math inline">\(0.1\)</span> دقیق پیدا نشده است. بنابر
 پیوند کابلی بهینه است و جداسازی گیرنده را خطای بهره، نه خطای فاز، محدود
 می‌کند.</p>
 <p>اثر تأخیر از رابطه <a href="#eq:sepphi" data-reference-type="eqref"
-data-reference="eq:sepphi">[eq:sepphi]</a> پیروی می‌کند: پیش‌بینی برای یک
+data-reference="eq:sepphi">(4)</a> پیروی می‌کند: پیش‌بینی برای یک
 نمونه <span class="math inline">\(+10.6\,\mathrm{dB}\)</span> بود و
 مشاهده هم‌سطح شدن دو کانال (جداسازی نزدیک صفر) بود؛ برای دو نمونه، علامت
 منفی (راست بلندتر) پیش‌بینی و مشاهده شد؛ و برای سه نمونه با <span
@@ -1915,7 +1920,7 @@ class="math inline">\(17\,\mathrm{kHz}\)</span> برابر <span
 class="math inline">\(-58.7-(-69.6)=10.9\,\mathrm{dB}\)</span> بود که با
 <span class="math inline">\(11.65\,\mathrm{dB}\)</span> رابطه <a
 href="#eq:f2" data-reference-type="eqref"
-data-reference="eq:f2">[eq:f2]</a> فقط <span
+data-reference="eq:f2">(2)</a> فقط <span
 class="math inline">\(0.75\,\mathrm{dB}\)</span> (<span
 class="math inline">\(6.4\%\)</span>) اختلاف دارد. در فایل‌های خام اختلاف
 کمتر بود (<span class="math inline">\(2.7\)</span> تا <span
@@ -1948,7 +1953,7 @@ class="math inline">\(38\,\mathrm{kHz}\)</span> از پایلوت فیلترشد
 class="math inline">\(57^\circ\)</span> خطای فاز در <span
 class="math inline">\(38\,\mathrm{kHz}\)</span> می‌سازد و طبق رابطه <a
 href="#eq:sepphi" data-reference-type="eqref"
-data-reference="eq:sepphi">[eq:sepphi]</a> جداسازی را به <span
+data-reference="eq:sepphi">(4)</a> جداسازی را به <span
 class="math inline">\(10.6\,\mathrm{dB}\)</span> می‌رساند؛ اندازه‌گیری با
 یک نمونه، دو کانال تقریباً هم‌سطح را نشان داد (بخش تحلیل ۲).</p>
 <h2 class="unnumbered" id="پرسش-۴-با-حذف-پایلوت-چه-رخ-داد">پرسش ۴: با

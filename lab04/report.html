@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش آزمایش ۴ | Team ERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۴</p>
+  <h1>گزارش آزمایش ۴: شکل‌دهی پالس و فیلتر منطبق</h1>
+  <p class="subtitle ltr">Pulse Shaping and Matched Filter</p>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>: محمد محمدیان بیشه، امیرمهدی میرعلیاری</span><span>موعد اصلی: ۱۸ آذر ۱۴۰۵ (<span class="ltr">2026-12-09</span>)</span><span>آزمایش مجازی؛ همه نتایج شبیه‌سازی است.</span></div>
+  <ul class="files">
+    <li><a href="report.pdf">report.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
+    <li><a href="files/lab04_report_tex.zip">lab04_report_tex.zip</a><span class="note">منبع <span class="ltr">.tex</span> و شکل‌ها</span></li>
+    <li><a href="files/lab04_code_data.zip">lab04_code_data.zip</a><span class="note">فلوگراف‌های <span class="ltr">.grc</span>، کدهای شبیه‌سازی و داده‌ها</span></li>
+    <li><a href="files/raw/ersa_lab04_0_1000000_0_20261230T133208.cf32"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133208.cf32</span></a><span class="note">فایل خام شبیه‌سازی‌شده، <span class="ltr">α=0.2</span></span></li>
+    <li><a href="files/raw/ersa_lab04_0_1000000_0_20261230T133209.cf32"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133209.cf32</span></a><span class="note">فایل خام شبیه‌سازی‌شده، <span class="ltr">α=0.35</span></span></li>
+    <li><a href="files/raw/ersa_lab04_0_1000000_0_20261230T133210.cf32"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133210.cf32</span></a><span class="note">فایل خام شبیه‌سازی‌شده، <span class="ltr">α=0.5</span></span></li>
+    <li><a href="files/raw/ersa_lab04_0_1000000_0_20261230T133211.cf32"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133211.cf32</span></a><span class="note">فایل خام شبیه‌سازی‌شده، <span class="ltr">α=1.0</span></span></li>
+    <li><a href="eye.html">نمودار چشمی تعاملی</a><span class="note">شبیه‌سازی در مرورگر</span></li>
+    <li><a href="prelab.html">پیش‌گزارش</a></li>
+  </ul>
+</section>
+
+<section class="toc">
+  <h2>فهرست</h2>
+  <ol>
+    <li><a href="#چکیده">1 چکیده</a></li>
+    <li><a href="#هدف-آزمایش-و-روش-اجرا">2 هدف آزمایش و روش اجرا</a></li>
+    <li><a href="#مبانی-نظری">3 مبانی نظری</a></li>
+    <li><a href="#نتایج-پایه-پالس-طیف-و-فیلتر-منطبق">4 نتایج پایه: پالس، طیف و فیلتر
+منطبق</a></li>
+    <li><a href="#بخش-دوم-اثر-نویز-و-سود-فیلتر-منطبق">5 بخش دوم: اثر نویز و سود فیلتر
+منطبق</a></li>
+    <li><a href="#بخش-سوم-اثر-طول-فیلتر-بر-چشم-و-طیف">6 بخش سوم: اثر طول فیلتر بر چشم و
+طیف</a></li>
+    <li><a href="#تحلیل-داده-خام-شبیهسازیشده">8 تحلیل داده خام شبیه‌سازی‌شده</a></li>
+    <li><a href="#بررسی-پایداری-روش-و-محدودیتهای-نتایج">9 بررسی پایداری روش و محدودیت‌های
+نتایج</a></li>
+    <li><a href="#عیبیابی">10 عیب‌یابی</a></li>
+    <li><a href="#پاسخ-به-پرسشهای-دستورکار">11 پاسخ به پرسش‌های دستورکار</a></li>
+    <li><a href="#اگر-آزمایش-را-دوباره-اجرا-میکردیم">12 اگر آزمایش را دوباره اجرا
+می‌کردیم</a></li>
+    <li><a href="#جمعبندی">13 جمع‌بندی</a></li>
+    <li><a href="#استفاده-از-هوش-مصنوعی">14 استفاده از هوش مصنوعی</a></li>
+  </ol>
+</section>
+
+<h2 data-number="1" id="چکیده"><span
+class="header-section-number">1</span> چکیده</h2>
+<p>در این آزمایش، اثر شکل‌دهی پالس بر طیف سیگنال دیجیتال، تداخل بین
+نمادها و عملکرد آشکارسازی در حضور نویز بررسی شد. زنجیره شامل نمادهای
+دو‌سطحی <span class="ltr">BPSK</span>، فیلتر ریشه‌دوم کسینوس بالارفته <span class="ltr">(RRC)</span> در
+فرستنده، کانال نویز جمع‌شونده و فیلتر منطبق در گیرنده است. شبیه‌سازی با
+نرخ نمونه‌برداری <span class="math inline">\(1\,\mathrm{MS/s}\)</span>،
+نرخ نماد <span class="math inline">\(100\,\mathrm{kBaud}\)</span> و
+مقدار مرجع رول‌آف <span class="math inline">\(\alpha=0.35\)</span> انجام
+شد. داده‌های عددی از فایل <span class="ltr">results.json</span> و نمودارهای تولیدشده از کد
+همراه بسته استخراج و کنترل شدند. برای طول فیلتر ۱۱ نمادی، بازشدگی چشم در
+حالت بدون فیلتر گیرنده <span class="math inline">\(0.690\)</span> و با
+فیلتر منطبق <span class="math inline">\(0.991\)</span> به دست آمد.
+افزایش رول‌آف از <span class="math inline">\(0.2\)</span> به <span
+class="math inline">\(1.0\)</span>، پهنای باند ۹۹ درصد را از <span
+class="math inline">\(107.18\)</span> به <span
+class="math inline">\(163.82\,\mathrm{kHz}\)</span> رساند؛ در مقابل،
+پهنای افقی چشم افزایش یافت. همچنین طول فیلتر بر نشت خارج از باند، تأخیر
+و هزینه محاسباتی اثر قابل‌توجهی داشت.</p>
+<p><strong>حد اعتبار نتایج.</strong> آزمایش چهارم به‌صورت مجازی برگزار شد
+و به دستگاه <span class="ltr">SDR</span> دسترسی نداشتیم؛ بنابراین <strong>تمام نتایج
+مبتنی بر شبیه‌سازی هستند</strong>. دو برنامه این نتایج را تولید کرده‌اند:
+شبیه‌سازی پایتون <span class="ltr">lab04_sim.py</span> و اجرای زنجیره در <span class="ltr">GNU Radio
+3.10.9.2</span> با <span class="ltr">lab04_gr.py</span>. فایل‌های خام <span class="ltr">I/Q</span> نیز سیگنال
+شبیه‌سازی‌شده‌اند و ضبط دستگاه نیستند. با جدول نویز دستورکار
+(<span class="ltr">sps=11</span>) سود فیلتر منطبق در اجرای <span class="ltr">GNU Radio</span> برابر
+<span class="ltr">11.93</span> دسی‌بل به دست آمد.</p>
+<h2 data-number="2" id="هدف-آزمایش-و-روش-اجرا"><span
+class="header-section-number">2</span> هدف آزمایش و روش اجرا</h2>
+<p>هدف، ایجاد پالس‌هایی با طیف کنترل‌شده و قابلیت آشکارسازی پایدار است.
+پنج محور اصلی عبارت‌اند از: آشنایی با اثر اختلاف فاز و زمان‌بندی، مقایسه
+دریافت با و بدون فیلتر منطبق، بررسی محدودبودن طول فیلتر، مطالعه مصالحه
+بین رول‌آف و پهنای باند و <span class="ltr">PAPR</span>، و تحلیل عملکرد تحت نویز.</p>
+<p>سه ابزار برنامه‌ای در این گزارش به کار رفته است:</p>
+<ol>
+<li><p><span class="ltr">lab04_sim.py</span>: شبیه‌سازی پایتون با همان رابطه ضرایب
+<span class="ltr">firdes.root_raised_cosine</span> و همان محاسبه اندازه‌گیر چشم (بذر
+<span class="ltr">2026</span>). جدول‌ها و شکل‌های پایه از این برنامه‌اند.</p></li>
+<li><p><span class="ltr">lab04_gr.py</span>: اجرای بدون رابط گرافیکی همان زنجیره با
+بلوک‌های <span class="ltr">GNU Radio</span>، با بلوک اندازه‌گیر چشم پیوست دستورکار. بخش‌هایی
+که با عنوان «اجرای <span class="ltr">GNU Radio</span>» آمده‌اند و فایل‌های خام از این
+برنامه‌اند.</p></li>
+<li><p><span class="ltr">lab04_offline.py</span>: تحلیل آفلاین فایل‌های خام.</p></li>
+</ol>
+<p>علاوه بر این‌ها، اندازه‌گیر <span class="ltr">SNR</span> به فلوگراف درس افزوده شد
+(<span class="ltr">lab04_sim_snr.grc</span>) و فلوگراف کامپایل و اجرا شد (شکل 8). هیچ‌یک
+از این اجراها اندازه‌گیری سخت‌افزاری نیست.</p>
+<h3 data-number="2.1" id="پارامترهای-پایه"><span
+class="header-section-number">2.1</span> پارامترهای پایه</h3>
+<p>مقادیر در جدول 1 آمده‌اند.</p>
+<p>جدول 1: پارامترهای پایه شبیه‌سازی</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">پارامتر</th>
+<th style="text-align: left;">مقدار</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">نوع مدولاسیون</td>
+<td style="text-align: left;"><span class="ltr">BPSK</span>، نمادهای <span
+class="math inline">\(\pm1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نرخ نمونه‌برداری <span
+class="math inline">\(f_s\)</span></td>
+<td style="text-align: left;"><span class="ltr">1,000,000 S/s</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">نمونه در هر نماد <span
+class="math inline">\(L=\mathrm{sps}\)</span></td>
+<td style="text-align: left;"><span class="ltr">10</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نرخ نماد <span
+class="math inline">\(R_s=f_s/L\)</span></td>
+<td style="text-align: left;"><span class="ltr">100 kBaud</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">دوره هر نماد <span
+class="math inline">\(T_s\)</span></td>
+<td style="text-align: left;"><span class="ltr">10 <span
+class="math inline">\(\mu\)</span>s</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">رول‌آف مرجع <span
+class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;"><span class="ltr">0.35</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">طول مرجع فیلتر <span
+class="math inline">\(N_{\mathrm{span}}\)</span></td>
+<td style="text-align: left;"><span class="ltr">11 symbols</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ضرایب هر فیلتر <span
+class="math inline">\(N=LN_{\mathrm{span}}+1\)</span></td>
+<td style="text-align: left;"><span class="ltr">111 taps</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">اندازه بلوک اندازه‌گیر چشم</td>
+<td style="text-align: left;"><span class="ltr">500 symbols</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تحلیل طیفی</td>
+<td style="text-align: left;"><span class="ltr">Welch PSD</span>, <span class="ltr">FFT=4096</span></td>
+</tr>
+</tbody>
+</table>
+<p>توجه شود که <span class="math inline">\(L\)</span> تعداد نمونه در هر
+نماد و <span class="math inline">\(N_{\mathrm{span}}\)</span> طول فیلتر
+بر حسب نماد است. در تنظیمات مطالعه طول فیلتر، <span
+class="math inline">\(L=10\)</span> ثابت نگه داشته شد و <span
+class="math inline">\(N_{\mathrm{span}}\)</span> تغییر کرد؛ این دو متغیر
+قابل‌جایگزینی نیستند.</p>
+<h2 data-number="3" id="مبانی-نظری"><span
+class="header-section-number">3</span> مبانی نظری</h2>
+<h3 data-number="3.1" id="پالس-مربعی-طیف-و-تداخل-بین-نمادها"><span
+class="header-section-number">3.1</span> پالس مربعی، طیف و تداخل بین
+نمادها</h3>
+<p>دنباله ارسالی در باند پایه به صورت <span
+class="math display">\[s(t)=\sum_k a_k g(t-kT_s),\qquad
+a_k\in\{-1,+1\},\tag{1}\]</span> نوشته می‌شود. در پالس مربعی، <span
+class="math inline">\(g(t)\)</span> برای یک دوره نماد ثابت است و تبدیل
+فوریه آن متناسب با تابع <span
+class="math inline">\(\mathrm{sinc}\)</span> است. لوب‌های جانبی به‌آرامی
+افت می‌کنند و انرژی به بیرون از کانال مطلوب نشت می‌کند. در مقابل،
+فیلترکردن شدید طیف، پالس را در زمان می‌گستراند و می‌تواند باعث تداخل بین
+نمادها <span class="ltr">(ISI)</span> شود.</p>
+<p>شرط نایکوئیست برای نبود تداخل در لحظه تصمیم <span
+class="math inline">\(t=kT_s\)</span> چنین است: <span
+class="math display">\[p(mT_s)=\begin{cases}1&amp;m=0,\\0&amp;m\ne0,\end{cases}
+\qquad p(t)=g_{\mathrm{TX}}(t)*g_{\mathrm{RX}}(t).\tag{2}\]</span> حاصل
+آبشار دو فیلتر باید شرط را برآورده کند، نه الزاماً هر فیلتر به‌تنهایی.</p>
+<h3 data-number="3.2" id="فیلترهای-ltrsrcltre-و-ltrsrrcltre"><span
+class="header-section-number">3.2</span> فیلترهای <span class="ltr">RC</span> و
+<span class="ltr">RRC</span></h3>
+<p>پاسخ فرکانسی فیلتر کسینوس بالارفته با ضریب رول‌آف <span
+class="math inline">\(0\le \alpha\le1\)</span> در بازه <span
+class="math display">\[|f|\le\frac{(1+\alpha)R_s}{2}\tag{3}\]</span>
+قرار می‌گیرد؛ در نتیجه پهنای کل باند پایه از سمت فرکانس منفی تا مثبت،
+برابر است با <span
+class="math display">\[B_{\mathrm{theory}}=(1+\alpha)R_s.\tag{4}\]</span>
+در تقسیم شکل‌دهی بین فرستنده و گیرنده، دو فیلتر <span class="ltr">RRC</span> یکسان به کار
+می‌روند، به طوری که <span
+class="math display">\[H_{\mathrm{TX}}(f)H_{\mathrm{RX}}(f)=H_{\mathrm{RC}}(f),\qquad
+|H_{\mathrm{RRC}}(f)|^2=H_{\mathrm{RC}}(f).\tag{5}\]</span> فیلتر منطبق،
+با وارون‌سازی زمانی و مزدوج مختلط پالس فرستنده، نسبت سیگنال به نویز لحظه
+نمونه‌برداری را در کانال نویز سفید بیشینه می‌کند. در این آزمایش فیلترهای
+<span class="ltr">RRC</span> حقیقی و متقارن‌اند و همبستگی آن‌ها معادل کانولوشن مطلوب
+است.</p>
+<h3 data-number="3.3" id="طول-فیلتر-تأخیر-و-نشت-طیفی"><span
+class="header-section-number">3.3</span> طول فیلتر، تأخیر و نشت
+طیفی</h3>
+<p>فیلتر ایده‌آل پاسخ ضربه بی‌نهایت دارد، اما پیاده‌سازی <span class="ltr">FIR</span> آن
+محدود به <span
+class="math display">\[N=N_{\mathrm{span}}L+1\tag{6}\]</span> ضریب است.
+برای فیلتر خطی‌فاز و متقارن، تأخیر گروهی هر فیلتر <span
+class="math inline">\((N-1)/2\)</span> نمونه و تأخیر کل دو فیلتر <span
+class="math display">\[\tau_{\mathrm{total}}=\frac{N-1}{f_s}=N_{\mathrm{span}}T_s\tag{7}\]</span>
+است. کوتاه‌کردن پاسخ ضربه، هم صفرهای نایکوئیست را کمی جابه‌جا می‌کند و هم
+در حوزه فرکانس، لوب‌های جانبی تولید می‌کند. تأثیر بر بازشدگی چشم ممکن است
+کاملاً یکنواخت نباشد، چون محل قطع‌شدن دنباله پالس اهمیت دارد.</p>
+<h3 data-number="3.4" id="بازشدگی-چشم-و-معیار-اندازهگیری"><span
+class="header-section-number">3.4</span> بازشدگی چشم و معیار
+اندازه‌گیری</h3>
+<p>نمودار چشمی از هم‌پوشانی قطعاتی به طول دو دوره نماد ساخته می‌شود. در
+پیاده‌سازی ارائه‌شده، برای هر فاز نمونه‌برداری، پایین‌ترین نمونه مثبت،
+بالاترین نمونه منفی و مقیاس میانگین دامنه محاسبه می‌شود؛ بازشدگی نسبی بر
+مبنای فاصله دو ریل تصمیم به دست می‌آید. اندازه‌گیر بهترین فاز را انتخاب
+می‌کند. <strong>پس بازشدگی گزارش‌شده در این آزمایش تعریف ویژه همان کد
+اندازه‌گیر است</strong> و لزوماً با همه تعریف‌های متداول چشم یکسان
+نیست.</p>
+<h3 data-number="3.5" id="نسبت-سیگنال-به-نویز-و-سود-فیلتر-منطبق"><span
+class="header-section-number">3.5</span> نسبت سیگنال به نویز و سود فیلتر
+منطبق</h3>
+<p><span
+class="math display">\[\mathrm{SNR}_{\mathrm{dB}}=20\log_{10}\frac{\mathrm{RMS}(s)}{\mathrm{RMS}(n)},
+\qquad
+G_{\mathrm{MF}}=\mathrm{SNR}_{\mathrm{without}}-\mathrm{SNR}_{\mathrm{matched}},\tag{8}\]</span>
+که در رابطه دوم SNRها در <strong>دو نقطه با بازشدگی چشم یکسان</strong>
+مقایسه می‌شوند. مقدار <span class="math inline">\(10\log_{10}(L)\)</span>
+تنها یک مقیاس مقایسه مقدماتی است؛ سود مشاهده‌شده می‌تواند به شکل طیفی
+پالس، تعریف بازشدگی، نرمال‌سازی فیلتر و نویز موجود در باند وابسته
+باشد.</p>
+<h3 data-number="3.6" id="پهنای-۹۹-درصد-و-ltrspaprltre"><span
+class="header-section-number">3.6</span> پهنای ۹۹ درصد و
+<span class="ltr">PAPR</span></h3>
+<p>پهنای اشغالی ۹۹ درصد، کوتاه‌ترین یا بازه مشخص حول حامل است که ۹۹ درصد
+انرژی طیفی سیگنال را شامل می‌شود. در محاسبه داده‌های این پروژه، این پهنا
+از چگالی طیف توان تخمین زده شده است و با مرز تئوری پشتیبانی طیف تفاوت
+دارد. <span
+class="math display">\[\mathrm{PAPR}_{\mathrm{dB}}=10\log_{10}\frac{\max_n
+|x[n]|^2}{\frac{1}{M}\sum_{n=0}^{M-1}|x[n]|^2}.\tag{9}\]</span> برای
+پالس مربعی دو‌سطحی با دامنه ثابت، مقدار نظری <span class="ltr">PAPR</span> برابر صفر دسی‌بل
+است؛ برای پالس‌های شکل‌داده‌شده، هم‌پوشانی نمادها قله‌های بزرگ‌تری می‌سازد. در
+کد، بیشینه <span class="ltr">PAPR</span> در بلوک‌های ۱۰۰هزار نمونه‌ای و در بازه‌ای نزدیک ده
+ثانیه محاسبه شده است.</p>
+<h2 data-number="4" id="نتایج-پایه-پالس-طیف-و-فیلتر-منطبق"><span
+class="header-section-number">4</span> نتایج پایه: پالس، طیف و فیلتر
+منطبق</h2>
+<h3 data-number="4.1" id="پالس-تنها-و-تحقق-شرط-نایکوئیست"><span
+class="header-section-number">4.1</span> پالس تنها و تحقق شرط
+نایکوئیست</h3>
+<p>نتیجه در شکل 1 دیده می‌شود.</p>
+<figure id="fig1"><a href="figs/fig01_single_pulse.png"><img src="figs/fig01_single_pulse.png" alt="شکل 1"></a><figcaption>شکل 1: پاسخ زمانی و طیفی پالس
+مربعی، <span class="ltr">RRC</span> و حاصل آبشار دو فیلتر <span class="ltr">(RC)</span>. نقاط روی مضارب
+دوره نماد، نمونه‌های تصمیم هستند.</figcaption></figure>
+<p>در نمودار زمانی، پالس خروجی حاصل از آبشار دو فیلتر در مضارب غیرصفر
+<span class="math inline">\(T_s\)</span> تقریباً صفر است؛ این در حالی است
+که <span class="ltr">RRC</span> فرستنده به‌تنهایی در همان نقاط لزوماً صفر نیست. این مشاهده،
+تفاوت بنیادی بین شرط نایکوئیست برای پاسخ کلی و شکل‌دهی یک‌طرفه را نشان
+می‌دهد.</p>
+<p>مقادیر نخستین پنج نمونه همسایه برای پاسخ <span class="ltr">RC</span>، در خروجی
+شبیه‌سازی، به ترتیب تقریباً <span
+class="math inline">\(5.5\times10^{-5}\)</span>، <span
+class="math inline">\(1.10\times10^{-4}\)</span>، <span
+class="math inline">\(-2.79\times10^{-4}\)</span>، <span
+class="math inline">\(1.90\times10^{-4}\)</span> و <span
+class="math inline">\(6.51\times10^{-4}\)</span> هستند؛ به بیان دیگر
+تداخل باقی‌مانده در نمونه‌های دور از مرکز بسیار کوچک است. در مقابل،
+نمونه‌های همسایه خود <span class="ltr">RRC</span> در حدود چند صدم قرار دارند و شرط
+نایکوئیست را مستقل برآورده نمی‌کنند.</p>
+<h3 data-number="4.2" id="خروجی-پس-از-فیلتر-منطبق"><span
+class="header-section-number">4.2</span> خروجی پس از فیلتر منطبق</h3>
+<p>نتیجه در شکل 2 دیده می‌شود.</p>
+<figure id="fig2"><a href="figs/fig02_mf_output.png"><img src="figs/fig02_mf_output.png" alt="شکل 2"></a><figcaption>شکل 2: سیگنال شکل‌داده‌شده و خروجی
+فیلتر منطبق، با نمایش نمونه‌های لحظه تصمیم و حذف تأخیر کل دو فیلتر.</figcaption></figure>
+<p>پس از جبران تأخیر <span class="math inline">\(110\)</span> نمونه،
+دامنه قدرمطلق نمونه‌های تصمیم در یک بازه نمونه‌ای از شبیه‌سازی بین <span
+class="math inline">\(0.9847\)</span> و <span
+class="math inline">\(1.0011\)</span> قرار گرفته است؛ نزدیکی این مقادیر
+به یک، نشانه کاهش <span class="ltr">ISI</span> در لحظه‌های تصمیم است، نه این‌که مقدار
+سیگنال در تمام لحظه‌های بین دو تصمیم نیز محدود به یک بماند.</p>
+<h3 data-number="4.3" id="مقایسه-طیفها"><span
+class="header-section-number">4.3</span> مقایسه طیف‌ها</h3>
+<p>نتیجه در شکل 3 دیده می‌شود.</p>
+<figure id="fig3"><a href="figs/fig03_three_spectra.png"><img src="figs/fig03_three_spectra.png" alt="شکل 3"></a><figcaption>شکل 3: مقایسه چگالی طیف توان
+سیگنال با پالس مربعی، پس از <span class="ltr">RRC</span> فرستنده و پس از فیلتر منطبق.</figcaption></figure>
+<p>مقادیر در جدول 2 آمده‌اند.</p>
+<p>جدول 2: پهنای باند ۹۹ درصد سه سیگنال در شبیه‌سازی مرجع</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">شکل سیگنال</th>
+<th style="text-align: center;">پهنای ۹۹ درصد <span class="ltr">(kHz)</span></th>
+<th style="text-align: center;">توضیح</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">پالس مربعی / <span class="ltr">Repeat</span></td>
+<td style="text-align: center;"><span class="ltr">832.28</span></td>
+<td style="text-align: center;">لوب‌های جانبی گسترده</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">خروجی <span class="ltr">RRC</span> فرستنده</td>
+<td style="text-align: center;"><span class="ltr">116.46</span></td>
+<td style="text-align: center;">کاهش توان بیرون باند</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">خروجی دو فیلتر <span class="ltr">(RC)</span></td>
+<td style="text-align: center;"><span class="ltr">105.71</span></td>
+<td style="text-align: center;">عبور دوم از فیلتر</td>
+</tr>
+</tbody>
+</table>
+<p>پهنای زیاد پالس مربعی، در بازه نمونه‌برداری یک مگاهرتزی، پیامد افت
+آهسته لوب‌های فرعی است. کاهش پهنا پس از فیلتر دوم با باریک‌ترشدن توزیع
+توان سازگار است؛ این اعداد فقط برای مدل شبیه‌سازی و روش PSD به‌کاررفته
+معتبرند. نخستین لوب جانبی پالس مربعی در محاسبه طیف تک‌پالس حدود <span
+class="math inline">\(-13.26\,\mathrm{dB}\)</span> نسبت به لوب اصلی
+است.</p>
+<h3 data-number="4.4" id="نمودار-چشم-در-دو-حالت"><span
+class="header-section-number">4.4</span> نمودار چشم در دو حالت</h3>
+<p>نتیجه در شکل 4 دیده می‌شود.</p>
+<figure id="fig4"><a href="figs/fig04_eye_before_after.png"><img src="figs/fig04_eye_before_after.png" alt="شکل 4"></a><figcaption>شکل 4: نمودارهای چشمی پیش
+و پس از فیلتر منطبق در حالت بدون نویز، به‌همراه بازشدگی محاسبه‌شده با
+اندازه‌گیر چشم.</figcaption></figure>
+<p><span class="math display">\[E_{\mathrm{no\ RX\ filter}}=0.6902,
+\qquad E_{\mathrm{matched}}=0.9907.\tag{10}\]</span> تفاوت <span
+class="math inline">\(0.3005\)</span> واحد بازشدگی نسبی، ناشی از دو اثر
+فیلتر گیرنده است: اصلاح شکل پاسخ کلی برای کاهش <span class="ltr">ISI</span> و فراهم‌کردن
+نوارگذاری مؤثر نویز هنگام آشکارسازی. چون نمودار این شکل بدون نویز است،
+علت اصلی برتری در همین تصویر، <strong>کاهش <span class="ltr">ISI</span></strong> است، نه
+کاهش توان نویز.</p>
+<h2 data-number="5" id="بخش-دوم-اثر-نویز-و-سود-فیلتر-منطبق"><span
+class="header-section-number">5</span> بخش دوم: اثر نویز و سود فیلتر
+منطبق</h2>
+<p>برای شبیه‌سازی نویز، دامنه سیگنال ثابت نگه داشته و انحراف معیار نویز
+افزوده شده است. در فایل خروجی، نرخ کامل نمونه‌برداری برای محاسبه SNR به
+کار رفته و پهنای باند نویز <span
+class="math inline">\(1\,\mathrm{MHz}\)</span> است. جدول 3 مقادیر منتخب
+از جاروب را نشان می‌دهد.</p>
+<p>جدول 3: اثر افزایش دامنه نویز روی بازشدگی چشم؛ مقادیر محاسبه‌شده از
+خروجی شبیه‌سازی</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">دامنه نویز</th>
+<th style="text-align: center;"><span class="ltr">SNR (dB)</span></th>
+<th style="text-align: center;">چشم با فیلتر منطبق</th>
+<th style="text-align: center;">چشم بدون فیلتر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.00</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\infty\)</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.691</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.10</span></td>
+<td style="text-align: center;"><span class="ltr">19.96</span></td>
+<td style="text-align: center;"><span class="ltr">0.909</span></td>
+<td style="text-align: center;"><span class="ltr">0.580</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.20</span></td>
+<td style="text-align: center;"><span class="ltr">13.94</span></td>
+<td style="text-align: center;"><span class="ltr">0.820</span></td>
+<td style="text-align: center;"><span class="ltr">0.394</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.30</span></td>
+<td style="text-align: center;"><span class="ltr">10.42</span></td>
+<td style="text-align: center;"><span class="ltr">0.731</span></td>
+<td style="text-align: center;"><span class="ltr">0.196</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.40</span></td>
+<td style="text-align: center;"><span class="ltr">7.92</span></td>
+<td style="text-align: center;"><span class="ltr">0.641</span></td>
+<td style="text-align: center;"><span class="ltr">0.069</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+<td style="text-align: center;"><span class="ltr">5.98</span></td>
+<td style="text-align: center;"><span class="ltr">0.552</span></td>
+<td style="text-align: center;"><span class="ltr">0.032</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.56</span></td>
+<td style="text-align: center;"><span class="ltr">5.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.499</span></td>
+<td style="text-align: center;"><span class="ltr">0.023</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+<td style="text-align: center;"><span class="ltr">3.06</span></td>
+<td style="text-align: center;"><span class="ltr">0.376</span></td>
+<td style="text-align: center;"><span class="ltr">0.019</span></td>
+</tr>
+</tbody>
+</table>
+<p>نتیجه در شکل 5 دیده می‌شود.</p>
+<figure id="fig5"><a href="figs/fig08_noise_sweep.png"><img src="figs/fig08_noise_sweep.png" alt="شکل 5"></a><figcaption>شکل 5: نمودار بازشدگی چشم بر
+حسب SNR برای مسیر دارای فیلتر منطبق و مسیر بدون فیلتر گیرنده؛ خط افقی
+آستانه ۰٫۵ را نشان می‌دهد.</figcaption></figure>
+<p>نتیجه در شکل 6 دیده می‌شود.</p>
+<figure id="fig6"><a href="figs/fig11_eye_snr.png"><img src="figs/fig11_eye_snr.png" alt="شکل 6"></a><figcaption>شکل 6: بازرسم مستقل منحنی نویز با
+استفاده مستقیم از آرایه <span class="ltr">noise_sweep</span> در فایل
+<span class="ltr">results.json</span>.</figcaption></figure>
+<p>با درون‌یابی اطراف بازشدگی <span class="math inline">\(0.5\)</span> از
+جاروب با گام کوچک، نسبت سیگنال به نویز لازم برای مسیر دارای فیلتر منطبق
+<span class="math inline">\(5.012\,\mathrm{dB}\)</span> و برای مسیر فاقد
+آن <span class="math inline">\(16.745\,\mathrm{dB}\)</span> ثبت شده است.
+بنابراین: <span
+class="math display">\[G_{\mathrm{MF}}=16.745-5.012=\boxed{11.733\
+\mathrm{dB}}.\tag{11}\]</span> مقدار مقایسه <span
+class="math inline">\(10\log_{10}(10)=10.00\,\mathrm{dB}\)</span> است؛
+اختلاف مشاهده‌شده <span class="math inline">\(1.73\,\mathrm{dB}\)</span>
+لزوماً خطای اندازه‌گیری نیست، چون معیار عبور در اینجا «بازشدگی چشم» است و
+به تداخل باقی‌مانده، توزیع نویز و روش نرمال‌سازی حساس است. همچنین خود
+<span class="math inline">\(10\log_{10}(L)\)</span> یک قانون جهان‌شمول
+برای سود دو گیرنده با تعریف‌های متفاوت نیست.</p>
+<h3 data-number="5.1" id="جدول-دستورکار-با-ltrssps11ltre"><span
+class="header-section-number">5.1</span> جدول دستورکار با
+<span class="ltr">sps=11</span></h3>
+<p>دستورکار جدول نویز را با <span class="ltr">sps=11</span> و <span
+class="math inline">\(\alpha=0.35\)</span> می‌خواهد. جدول 4 همه دامنه‌ها
+از <span class="ltr">0</span> تا <span class="ltr">0.7</span> را از اجرای <span class="ltr">GNU Radio</span> نشان می‌دهد؛
+<span class="ltr">SNR</span> با اندازه‌گیر دو <span class="ltr">RMS</span> خوانده شده است.</p>
+<p>جدول 4: بازشدگی چشم با و بدون فیلتر منطبق، <span class="ltr">sps=11</span>، اجرای
+<span class="ltr">GNU Radio</span></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">دامنه نویز</th>
+<th style="text-align: center;"><span class="ltr">SNR (dB)</span></th>
+<th style="text-align: center;">چشم با فیلتر منطبق</th>
+<th style="text-align: center;">چشم بدون فیلتر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(\infty\)</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.700</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.10</span></td>
+<td style="text-align: center;"><span class="ltr">19.98</span></td>
+<td style="text-align: center;"><span class="ltr">0.912</span></td>
+<td style="text-align: center;"><span class="ltr">0.582</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.20</span></td>
+<td style="text-align: center;"><span class="ltr">13.96</span></td>
+<td style="text-align: center;"><span class="ltr">0.827</span></td>
+<td style="text-align: center;"><span class="ltr">0.399</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.30</span></td>
+<td style="text-align: center;"><span class="ltr">10.44</span></td>
+<td style="text-align: center;"><span class="ltr">0.741</span></td>
+<td style="text-align: center;"><span class="ltr">0.199</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.40</span></td>
+<td style="text-align: center;"><span class="ltr">7.94</span></td>
+<td style="text-align: center;"><span class="ltr">0.655</span></td>
+<td style="text-align: center;"><span class="ltr">0.070</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+<td style="text-align: center;"><span class="ltr">6.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.569</span></td>
+<td style="text-align: center;"><span class="ltr">0.033</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.60</span></td>
+<td style="text-align: center;"><span class="ltr">4.42</span></td>
+<td style="text-align: center;"><span class="ltr">0.484</span></td>
+<td style="text-align: center;"><span class="ltr">0.022</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+<td style="text-align: center;"><span class="ltr">3.08</span></td>
+<td style="text-align: center;"><span class="ltr">0.399</span></td>
+<td style="text-align: center;"><span class="ltr">0.018</span></td>
+</tr>
+</tbody>
+</table>
+<p>با گام دامنه <span class="ltr">0.02</span> و درون‌یابی، بازشدگی <span class="ltr">0.5</span> در
+<span class="ltr">SNR</span> برابر <span class="ltr">4.69</span> دسی‌بل (با فیلتر) و <span class="ltr">16.62</span> دسی‌بل
+(بدون فیلتر) رخ می‌دهد؛ پس <span
+class="math display">\[G_{\mathrm{MF}}=16.62-4.69=11.93\
+\mathrm{dB},\qquad 10\log_{10}(11)=10.41\ \mathrm{dB}.\]</span> شبیه‌سازی
+پایتون برای همین <span class="ltr">sps</span> مقدار <span class="ltr">12.09</span> دسی‌بل داده است. اختلاف
+حدود <span class="ltr">1.5</span> دسی‌بل با <span
+class="math inline">\(10\log_{10}(11)\)</span> از معیار مقایسه می‌آید:
+بدون فیلتر، علاوه بر نویز بیشتر، <span class="ltr">ISI</span> نیز چشم را می‌بندد و آستانه
+زودتر شکسته می‌شود. شکل 7 دو چشم را در نویز یکسان و غیرصفر (<span class="ltr">0.3</span>)
+نشان می‌دهد؛ مقدار روی شکل از رکورد کوتاه‌تر است و با جدول اندکی فرق
+دارد.</p>
+<figure id="fig7"><a href="figs/fig12_eye_noise.png"><img src="figs/fig12_eye_noise.png" alt="شکل 7"></a><figcaption>شکل 7: چشم بدون فیلتر منطبق و با
+آن در دامنه نویز <span class="ltr">0.3</span> (<span class="ltr">sps=11</span>)، اجرای <span class="ltr">GNU Radio</span>.</figcaption></figure>
+<figure id="fig8"><a href="figs/fig16_grc_window.png"><img src="figs/fig16_grc_window.png" alt="شکل 8"></a><figcaption>شکل 8: پنجره فلوگراف تکمیل‌شده با
+اندازه‌گیر <span class="ltr">SNR</span> در حال اجرای بدون صفحه‌نمایش (<span class="ltr">sps=11</span>، نویز
+<span class="ltr">0.3</span>).</figcaption></figure>
+<h2 data-number="6" id="بخش-سوم-اثر-طول-فیلتر-بر-چشم-و-طیف"><span
+class="header-section-number">6</span> بخش سوم: اثر طول فیلتر بر چشم و
+طیف</h2>
+<p>با ثابت ماندن <span class="math inline">\(L=10\)</span> و بررسی <span
+class="math inline">\(\alpha\in\{0.20,0.35\}\)</span>، طول فیلتر بین دو
+تا شانزده نماد تغییر داده شد. داده‌های چشم در این بخش، مربوط به شبیه‌سازی
+ایده‌آل بدون نویز و شاخص‌های طیفی از فیلترهای ساخته‌شده با همان طول هستند؛
+نباید آن‌ها را با اندازه‌گیری سخت‌افزاری در نویز <span
+class="math inline">\(0.25\)</span> یکسان فرض کرد. مقادیر در جدول 5
+آمده‌اند.</p>
+<p>جدول 5: بازشدگی چشم پس از فیلتر منطبق در طول‌های مختلف؛ نتایج شبیه‌سازی
+بدون نویز</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">طول (نماد)</th>
+<th style="text-align: center;"><span class="ltr">2</span></th>
+<th style="text-align: center;"><span class="ltr">4</span></th>
+<th style="text-align: center;"><span class="ltr">6</span></th>
+<th style="text-align: center;"><span class="ltr">8</span></th>
+<th style="text-align: center;"><span class="ltr">11</span></th>
+<th style="text-align: center;"><span class="ltr">12</span></th>
+<th style="text-align: center;"><span class="ltr">16</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\alpha=0.35\)</span></td>
+<td style="text-align: center;"><span class="ltr">0.655</span></td>
+<td style="text-align: center;"><span class="ltr">0.871</span></td>
+<td style="text-align: center;"><span class="ltr">0.992</span></td>
+<td style="text-align: center;"><span class="ltr">0.967</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.995</span></td>
+<td style="text-align: center;"><span class="ltr">0.994</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\alpha=0.20\)</span></td>
+<td style="text-align: center;"><span class="ltr">0.565</span></td>
+<td style="text-align: center;"><span class="ltr">0.707</span></td>
+<td style="text-align: center;"><span class="ltr">0.836</span></td>
+<td style="text-align: center;"><span class="ltr">0.927</span></td>
+<td style="text-align: center;"><span class="ltr">0.982</span></td>
+<td style="text-align: center;"><span class="ltr">0.983</span></td>
+<td style="text-align: center;"><span class="ltr">0.977</span></td>
+</tr>
+</tbody>
+</table>
+<p>مقادیر در جدول 6 آمده‌اند.</p>
+<p>جدول 6: میزان نشت خارج از باند در <span
+class="math inline">\(100\,\mathrm{kHz}\)</span> نسبت به تراز باند عبور،
+برای خروجی <span class="ltr">RRC</span> فرستنده <span class="ltr">(dB)</span></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">طول (نماد)</th>
+<th style="text-align: center;"><span class="ltr">2</span></th>
+<th style="text-align: center;"><span class="ltr">4</span></th>
+<th style="text-align: center;"><span class="ltr">6</span></th>
+<th style="text-align: center;"><span class="ltr">8</span></th>
+<th style="text-align: center;"><span class="ltr">11</span></th>
+<th style="text-align: center;"><span class="ltr">12</span></th>
+<th style="text-align: center;"><span class="ltr">16</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\alpha=0.35\)</span></td>
+<td style="text-align: center;"><span class="ltr">-26.67</span></td>
+<td style="text-align: center;"><span class="ltr">-39.70</span></td>
+<td style="text-align: center;"><span class="ltr">-49.91</span></td>
+<td style="text-align: center;"><span class="ltr">-46.72</span></td>
+<td style="text-align: center;"><span class="ltr">-53.20</span></td>
+<td style="text-align: center;"><span class="ltr">-57.21</span></td>
+<td style="text-align: center;"><span class="ltr">-59.11</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\alpha=0.20\)</span></td>
+<td style="text-align: center;"><span class="ltr">-25.56</span></td>
+<td style="text-align: center;"><span class="ltr">-31.34</span></td>
+<td style="text-align: center;"><span class="ltr">-38.62</span></td>
+<td style="text-align: center;"><span class="ltr">-46.00</span></td>
+<td style="text-align: center;"><span class="ltr">-50.87</span></td>
+<td style="text-align: center;"><span class="ltr">-55.24</span></td>
+<td style="text-align: center;"><span class="ltr">-57.30</span></td>
+</tr>
+</tbody>
+</table>
+<p>نتیجه در شکل 9 دیده می‌شود.</p>
+<figure id="fig9"><a href="figs/fig05_eye_tables.png"><img src="figs/fig05_eye_tables.png" alt="شکل 9"></a><figcaption>شکل 9: تأثیر طول فیلتر بر
+بازشدگی چشم و اثر رول‌آف بر بازشدگی و پهنای افقی چشم.</figcaption></figure>
+<p>نتیجه در شکل 10 دیده می‌شود.</p>
+<figure id="fig10"><a href="figs/fig07_span_spectrum.png"><img src="figs/fig07_span_spectrum.png" alt="شکل 10"></a><figcaption>شکل 10: طیف خروجی فیلتر
+منطبق با طول‌های مختلف فیلتر برای رول‌آف ۰٫۳۵.</figcaption></figure>
+<p>نتیجه در شکل 11 دیده می‌شود.</p>
+<figure id="fig11"><a href="figs/fig09_oob_comparison.png"><img src="figs/fig09_oob_comparison.png" alt="شکل 11"></a><figcaption>شکل 11: مقایسه نشت طیفی
+خروجی <span class="ltr">RRC</span> فرستنده در فرکانس ۱۰۰ کیلوهرتز بر حسب طول فیلتر.</figcaption></figure>
+<p>بررسی عددی نشان می‌دهد که افزایش طول از دو به شانزده نماد، سطح بیرون
+باند را برای <span class="math inline">\(\alpha=0.35\)</span> حدود <span
+class="math inline">\(32.4\,\mathrm{dB}\)</span> پایین‌تر می‌آورد.
+بااین‌حال، روند دقیقاً یکنواخت نیست؛ برای نمونه مقدار نشت در طول هشت نماد
+از شش نماد بیشتر شده است. این امر با شکل لوب‌ها و نحوه قطع دنباله فیلتر
+سازگار است.</p>
+<p>برای حد بازشدگی <span class="math inline">\(E\ge0.9\)</span>، در
+جاروب ریزتر طول‌های صحیح، کمترین طول برای <span
+class="math inline">\(\alpha=0.35\)</span> برابر پنج نماد و برای <span
+class="math inline">\(\alpha=0.20\)</span> برابر هفت نماد است. در مجموعه
+محدود طول‌های جدول، نخستین طول‌های عبور از آستانه، به ترتیب شش و هشت
+نمادند؛ این دو گزاره تعارضی با هم ندارند.</p>
+<h3 data-number="6.1" id="هزینه-زمانی-و-محاسباتی"><span
+class="header-section-number">6.1</span> هزینه زمانی و محاسباتی</h3>
+<p>مقادیر در جدول 7 آمده‌اند.</p>
+<p>جدول 7: هزینه فیلترهای <span class="ltr">FIR</span> با ۱۰ نمونه در هر نماد و نرخ <span class="ltr">1
+MS/s</span></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">طول (نماد)</th>
+<th style="text-align: center;">ضرایب هر فیلتر</th>
+<th style="text-align: center;">تأخیر کل <span class="ltr">(<span
+class="math inline">\(\mu\)</span>s)</span></th>
+<th style="text-align: center;">ضرب بر ثانیه در گیرنده، تقریب ساده</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">2</span></td>
+<td style="text-align: center;"><span class="ltr">21</span></td>
+<td style="text-align: center;"><span class="ltr">20</span></td>
+<td style="text-align: center;"><span class="ltr">21 million</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">6</span></td>
+<td style="text-align: center;"><span class="ltr">61</span></td>
+<td style="text-align: center;"><span class="ltr">60</span></td>
+<td style="text-align: center;"><span class="ltr">61 million</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">11</span></td>
+<td style="text-align: center;"><span class="ltr">111</span></td>
+<td style="text-align: center;"><span class="ltr">110</span></td>
+<td style="text-align: center;"><span class="ltr">111 million</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">16</span></td>
+<td style="text-align: center;"><span class="ltr">161</span></td>
+<td style="text-align: center;"><span class="ltr">160</span></td>
+<td style="text-align: center;"><span class="ltr">161 million</span></td>
+</tr>
+</tbody>
+</table>
+<p>اعداد هزینه محاسباتی بر مبنای پیاده‌سازی مستقیم یک فیلتر غیرکاهنده در
+گیرنده با یک میلیون نمونه خروجی در ثانیه هستند. در فرستنده، پیاده‌سازی
+درون‌یابی چندفازی می‌تواند تعداد ضرب‌های لازم را بسیار کمتر از پیاده‌سازی
+ساده با صفرگذاری و فیلترکردن در نرخ کامل کند. علاوه بر تأخیر، فیلتر
+بلندتر به حافظه ضرایب بیشتر و بار پردازشی بیشتر نیاز دارد.</p>
+<h3 data-number="6.2"
+id="اجرای-گامهای-دستورکار-با-نویز-ltrs0.25ltre-و-اندازهگیری-لوب-جانبی"><span
+class="header-section-number">6.2</span> اجرای گام‌های دستورکار با نویز
+<span class="ltr">0.25</span> و اندازه‌گیری لوب جانبی</h3>
+<p>جدول 8 بازشدگی با نویز <span class="ltr">0.25</span> و سطح قله نخستین لوب جانبی نسبت
+به قله لوب اصلی را می‌دهد (اجرای <span class="ltr">GNU Radio</span>؛ لوب جانبی از پاسخ
+فرکانسی ضرایب فیلتر فرستنده). پس از فیلتر منطبق این سطح بر حسب دسی‌بل دو
+برابر می‌شود.</p>
+<p>جدول 8: اثر طول فیلتر (نماد) با <span class="ltr">sps=10</span></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: center;"><span class="ltr">2</span></th>
+<th style="text-align: center;"><span class="ltr">4</span></th>
+<th style="text-align: center;"><span class="ltr">6</span></th>
+<th style="text-align: center;"><span class="ltr">8</span></th>
+<th style="text-align: center;"><span class="ltr">11</span></th>
+<th style="text-align: center;"><span class="ltr">12</span></th>
+<th style="text-align: center;"><span class="ltr">16</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ضرایب هر فیلتر</td>
+<td style="text-align: center;"><span class="ltr">21</span></td>
+<td style="text-align: center;"><span class="ltr">41</span></td>
+<td style="text-align: center;"><span class="ltr">61</span></td>
+<td style="text-align: center;"><span class="ltr">81</span></td>
+<td style="text-align: center;"><span class="ltr">111</span></td>
+<td style="text-align: center;"><span class="ltr">121</span></td>
+<td style="text-align: center;"><span class="ltr">161</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تأخیر کل <span class="ltr">(<span
+class="math inline">\(\mu\)</span>s)</span></td>
+<td style="text-align: center;"><span class="ltr">20</span></td>
+<td style="text-align: center;"><span class="ltr">40</span></td>
+<td style="text-align: center;"><span class="ltr">60</span></td>
+<td style="text-align: center;"><span class="ltr">80</span></td>
+<td style="text-align: center;"><span class="ltr">110</span></td>
+<td style="text-align: center;"><span class="ltr">120</span></td>
+<td style="text-align: center;"><span class="ltr">160</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.35\)</span>: چشم با نویز
+<span class="ltr">0.25</span></td>
+<td style="text-align: center;"><span class="ltr">0.441</span></td>
+<td style="text-align: center;"><span class="ltr">0.719</span></td>
+<td style="text-align: center;"><span class="ltr">0.774</span></td>
+<td style="text-align: center;"><span class="ltr">0.774</span></td>
+<td style="text-align: center;"><span class="ltr">0.775</span></td>
+<td style="text-align: center;"><span class="ltr">0.774</span></td>
+<td style="text-align: center;"><span class="ltr">0.776</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.35\)</span>: لوب جانبی <span class="ltr">(dB)</span></td>
+<td style="text-align: center;"><span class="ltr">-25.0</span></td>
+<td style="text-align: center;"><span class="ltr">-26.1</span></td>
+<td style="text-align: center;"><span class="ltr">-31.1</span></td>
+<td style="text-align: center;"><span class="ltr">-34.9</span></td>
+<td style="text-align: center;"><span class="ltr">-37.4</span></td>
+<td style="text-align: center;"><span class="ltr">-37.6</span></td>
+<td style="text-align: center;"><span class="ltr">-39.7</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.2\)</span>: چشم با نویز <span class="ltr">0.25</span></td>
+<td style="text-align: center;"><span class="ltr">0.345</span></td>
+<td style="text-align: center;"><span class="ltr">0.592</span></td>
+<td style="text-align: center;"><span class="ltr">0.693</span></td>
+<td style="text-align: center;"><span class="ltr">0.761</span></td>
+<td style="text-align: center;"><span class="ltr">0.777</span></td>
+<td style="text-align: center;"><span class="ltr">0.772</span></td>
+<td style="text-align: center;"><span class="ltr">0.774</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.2\)</span>: لوب جانبی <span class="ltr">(dB)</span></td>
+<td style="text-align: center;"><span class="ltr">-25.3</span></td>
+<td style="text-align: center;"><span class="ltr">-24.3</span></td>
+<td style="text-align: center;"><span class="ltr">-25.3</span></td>
+<td style="text-align: center;"><span class="ltr">-27.4</span></td>
+<td style="text-align: center;"><span class="ltr">-32.5</span></td>
+<td style="text-align: center;"><span class="ltr">-33.3</span></td>
+<td style="text-align: center;"><span class="ltr">-35.0</span></td>
+</tr>
+</tbody>
+</table>
+<p>با نویز <span class="ltr">0.25</span>، از شش نماد به بعد بازشدگی تقریباً ثابت می‌ماند و
+محدودیت اصلی دیگر طول فیلتر نیست، بلکه نویز است. برای <span
+class="math inline">\(\alpha=0.2\)</span> پاسخ ضربه کندتر میرا می‌شود و
+در طول یکسان لوب جانبی بلندتر است.</p>
+<p>متن گام دستورکار تغییر <span class="ltr">sps</span> (۲، ۶، ۸ و ۱۲) را می‌خواهد، ولی
+عددهای مورد انتظار آن با تغییر طول فیلتر می‌خوانند؛ هر دو گزارش شده‌اند.
+جدول 9 تغییر <span class="ltr">sps</span> با طول ثابت ۱۱ نماد است.</p>
+<p>جدول 9: اثر تعداد نمونه در هر نماد (<span class="ltr">sps</span>)، طول ۱۱ نماد</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: center;"><span class="ltr">2</span></th>
+<th style="text-align: center;"><span class="ltr">6</span></th>
+<th style="text-align: center;"><span class="ltr">8</span></th>
+<th style="text-align: center;"><span class="ltr">12</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.35\)</span>: چشم بدون نویز</td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.35\)</span>: چشم با نویز
+<span class="ltr">0.25</span></td>
+<td style="text-align: center;"><span class="ltr">0.496</span></td>
+<td style="text-align: center;"><span class="ltr">0.706</span></td>
+<td style="text-align: center;"><span class="ltr">0.748</span></td>
+<td style="text-align: center;"><span class="ltr">0.795</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.35\)</span>: لوب جانبی <span class="ltr">(dB)</span></td>
+<td style="text-align: center;"><span class="ltr">-36.7</span></td>
+<td style="text-align: center;"><span class="ltr">-37.4</span></td>
+<td style="text-align: center;"><span class="ltr">-37.4</span></td>
+<td style="text-align: center;"><span class="ltr">-37.4</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.2\)</span>: چشم بدون نویز</td>
+<td style="text-align: center;"><span class="ltr">0.989</span></td>
+<td style="text-align: center;"><span class="ltr">0.983</span></td>
+<td style="text-align: center;"><span class="ltr">0.983</span></td>
+<td style="text-align: center;"><span class="ltr">0.982</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.2\)</span>: چشم با نویز <span class="ltr">0.25</span></td>
+<td style="text-align: center;"><span class="ltr">0.499</span></td>
+<td style="text-align: center;"><span class="ltr">0.709</span></td>
+<td style="text-align: center;"><span class="ltr">0.748</span></td>
+<td style="text-align: center;"><span class="ltr">0.796</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(\alpha=0.2\)</span>: لوب جانبی <span class="ltr">(dB)</span></td>
+<td style="text-align: center;"><span class="ltr">-31.7</span></td>
+<td style="text-align: center;"><span class="ltr">-32.4</span></td>
+<td style="text-align: center;"><span class="ltr">-32.5</span></td>
+<td style="text-align: center;"><span class="ltr">-32.5</span></td>
+</tr>
+</tbody>
+</table>
+<p>بدون نویز، <span class="ltr">sps</span> اثر محسوسی بر چشم ندارد، چون طول فیلتر بر حسب
+نماد ثابت است. با دامنه نویز ثابت، <span class="ltr">sps</span> بزرگ‌تر بازشدگی را بهتر
+می‌کند، چون فیلتر گیرنده سهم کوچک‌تری از نویز کل باند را عبور می‌دهد.</p>
+<h2 data-number="7"
+id="بخش-چهارم-اثر-رولآف-بر-پهنای-باند-چشم-و-ltrspaprltre"><span
+class="header-section-number">7</span> بخش چهارم: اثر رول‌آف بر پهنای
+باند، چشم و <span class="ltr">PAPR</span></h2>
+<p>در این مرحله طول ۱۱ نمادی حفظ و چهار مقدار رول‌آف آزموده شد. جدول 10
+داده‌های اصلی را با مرز نظری طیف مقایسه می‌کند.</p>
+<p>جدول 10: خروجی‌های شبیه‌سازی برحسب رول‌آف <span
+class="math inline">\((N_{\mathrm{span}}=11)\)</span></p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\alpha\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(B_{\mathrm{theory}}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(B_{99}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(B_{-20\,\mathrm{dB}}\)</span></td>
+<td style="text-align: center;"><span class="ltr">PAPR</span></td>
+<td style="text-align: center;">بازشدگی</td>
+<td style="text-align: center;">پهنای چشم</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="ltr">kHz</span></td>
+<td style="text-align: center;"><span class="ltr">kHz</span></td>
+<td style="text-align: center;"><span class="ltr">kHz</span></td>
+<td style="text-align: center;"><span class="ltr">dB</span></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><span
+class="math inline">\(T_s\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.20</span></td>
+<td style="text-align: center;"><span class="ltr">120</span></td>
+<td style="text-align: center;"><span class="ltr">107.18</span></td>
+<td style="text-align: center;"><span class="ltr">118.65</span></td>
+<td style="text-align: center;"><span class="ltr">5.56</span></td>
+<td style="text-align: center;"><span class="ltr">0.982</span></td>
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.35</span></td>
+<td style="text-align: center;"><span class="ltr">135</span></td>
+<td style="text-align: center;"><span class="ltr">116.46</span></td>
+<td style="text-align: center;"><span class="ltr">130.37</span></td>
+<td style="text-align: center;"><span class="ltr">4.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+<td style="text-align: center;"><span class="ltr">150</span></td>
+<td style="text-align: center;"><span class="ltr">126.71</span></td>
+<td style="text-align: center;"><span class="ltr">143.07</span></td>
+<td style="text-align: center;"><span class="ltr">3.30</span></td>
+<td style="text-align: center;"><span class="ltr">0.994</span></td>
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">1.00</span></td>
+<td style="text-align: center;"><span class="ltr">200</span></td>
+<td style="text-align: center;"><span class="ltr">163.82</span></td>
+<td style="text-align: center;"><span class="ltr">186.52</span></td>
+<td style="text-align: center;"><span class="ltr">3.63</span></td>
+<td style="text-align: center;"><span class="ltr">0.998</span></td>
+<td style="text-align: center;"><span class="ltr">0.90</span></td>
+</tr>
+</tbody>
+</table>
+<p>نتیجه در شکل 12 دیده می‌شود.</p>
+<figure id="fig12"><a href="figs/fig06_papr_bw.png"><img src="figs/fig06_papr_bw.png" alt="شکل 12"></a><figcaption>شکل 12: مقایسه <span class="ltr">PAPR</span>
+فرستنده و سه شاخص پهنای باند برحسب رول‌آف.</figcaption></figure>
+<p>نتیجه در شکل 13 دیده می‌شود.</p>
+<figure id="fig13"><a href="figs/fig10_bw_discrepancy.png"><img src="figs/fig10_bw_discrepancy.png" alt="شکل 13"></a><figcaption>شکل 13: اختلاف نسبی پهنای
+۹۹ درصد نسبت به مرز نظری طیف برای چهار مقدار رول‌آف.</figcaption></figure>
+<h3 data-number="7.1" id="اختلاف-پهنای-۹۹-درصد-با-نظریه"><span
+class="header-section-number">7.1</span> اختلاف پهنای ۹۹ درصد با
+نظریه</h3>
+<p>برای نمونه، در <span class="math inline">\(\alpha=0.35\)</span> طبق
+رابطه (4)، پهنای باند نظری <span
+class="math inline">\(135\,\mathrm{kHz}\)</span> است، درحالی‌که پهنای
+اشغالی <span class="math inline">\(116.46\,\mathrm{kHz}\)</span> محاسبه
+شد. اختلاف: <span class="math display">\[\Delta
+B=116.46-135=-18.54\,\mathrm{kHz},\qquad
+\epsilon_B=\frac{-18.54}{135}\times100\approx-13.74\%.\tag{12}\]</span>
+مقادیر در جدول 11 آمده‌اند.</p>
+<p>جدول 11: مقایسه کمی مدل نظری و خروجی شبیه‌سازی</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(\alpha\)</span></th>
+<th style="text-align: center;">مرز نظری <span class="ltr">(kHz)</span></th>
+<th style="text-align: center;">پهنای ۹۹٪ <span class="ltr">(kHz)</span></th>
+<th style="text-align: center;">اختلاف نسبی</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.20</span></td>
+<td style="text-align: center;"><span class="ltr">120</span></td>
+<td style="text-align: center;"><span class="ltr">107.18</span></td>
+<td style="text-align: center;"><span class="ltr">-10.69%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.35</span></td>
+<td style="text-align: center;"><span class="ltr">135</span></td>
+<td style="text-align: center;"><span class="ltr">116.46</span></td>
+<td style="text-align: center;"><span class="ltr">-13.74%</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+<td style="text-align: center;"><span class="ltr">150</span></td>
+<td style="text-align: center;"><span class="ltr">126.71</span></td>
+<td style="text-align: center;"><span class="ltr">-15.53%</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">1.00</span></td>
+<td style="text-align: center;"><span class="ltr">200</span></td>
+<td style="text-align: center;"><span class="ltr">163.82</span></td>
+<td style="text-align: center;"><span class="ltr">-18.09%</span></td>
+</tr>
+</tbody>
+</table>
+<p>کسر بزرگ‌تری از توان سیگنال در بخش میانی باند جمع شده است، درحالی‌که
+پهنای نظری حد پشتیبانی سیگنال ایده‌آل را بیان می‌کند. بنابراین طبیعی است
+که بازه دارای ۹۹ درصد توان، از کل بازه پشتیبانی فرکانسی باریک‌تر باشد.
+بزرگ‌ترشدن اختلاف نسبی در مجموعه داده حاضر با گسترش ناحیه گذار طیف در
+رول‌آف‌های بزرگ‌تر سازگار است.</p>
+<h3 data-number="7.2" id="مصالحه-توان-قله-و-ظرفیت-تقویتکننده"><span
+class="header-section-number">7.2</span> مصالحه توان قله و ظرفیت
+تقویت‌کننده</h3>
+<p>در خروجی داده، <span class="ltr">PAPR</span> برای رول‌آف <span
+class="math inline">\(0.2\)</span> برابر <span
+class="math inline">\(5.56\,\mathrm{dB}\)</span> و برای <span
+class="math inline">\(0.5\)</span> برابر <span
+class="math inline">\(3.30\,\mathrm{dB}\)</span> است. روند همواره کاملاً
+یکنواخت نیست، چنان‌که در <span class="math inline">\(\alpha=1\)</span>
+مقدار <span class="math inline">\(3.63\,\mathrm{dB}\)</span> به دست
+آمده؛ <span class="ltr">PAPR</span> به طول داده، الگوی تصادفی نمادها و روش ثبت بیشینه
+حساس است.</p>
+<p>اگر تقویت‌کننده فقط <span
+class="math inline">\(3\,\mathrm{dB}\)</span> فضای خطی بالاتر از متوسط
+داشته باشد، هر چهار مقدار اندازه‌گیری‌شده از حد بیشترند؛ کمبود فضای قله
+برای رول‌آف‌های <span class="math inline">\(0.2,0.35,0.5,1.0\)</span> به
+ترتیب حدود <span class="math inline">\(2.56\)</span>، <span
+class="math inline">\(1.00\)</span>، <span
+class="math inline">\(0.30\)</span> و <span
+class="math inline">\(0.63\,\mathrm{dB}\)</span> است. در نتیجه خطر برش
+قله‌ها و رشد طیفی خارج باند وجود دارد. <strong>خود این شبیه‌سازی،
+تقویت‌کننده غیرخطی را مدل نکرده است</strong>؛ پس وجود رشد طیفی ناشی از آن
+پیش‌بینی تحلیلی است، نه مشاهده مستقیم این داده‌ها.</p>
+<h3 data-number="7.3"
+id="اجرای-ltrsgnu-radioltre-و-مقایسه-با-شبیهسازی-پایتون"><span
+class="header-section-number">7.3</span> اجرای <span class="ltr">GNU Radio</span> و
+مقایسه با شبیه‌سازی پایتون</h3>
+<p>جدول 12 جدول رول‌آف دستورکار را از اجرای <span class="ltr">GNU Radio</span> تکمیل
+می‌کند. <span class="ltr">PAPR</span> بزرگ‌ترین مقدار بلوک‌های صدهزارنمونه‌ای در ده ثانیه
+است.</p>
+<p>جدول 12: اثر رول‌آف، اجرای <span class="ltr">GNU Radio</span> (طول ۱۱ نماد)</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: center;"><span
+class="math inline">\(\alpha=0.2\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(\alpha=0.35\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(\alpha=0.5\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(\alpha=1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">پهنای نظری <span class="ltr">(kHz)</span></td>
+<td style="text-align: center;"><span class="ltr">120</span></td>
+<td style="text-align: center;"><span class="ltr">135</span></td>
+<td style="text-align: center;"><span class="ltr">150</span></td>
+<td style="text-align: center;"><span class="ltr">200</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پهنا در <span class="ltr"><span
+class="math inline">\(-20\)</span> dB (kHz)</span></td>
+<td style="text-align: center;"><span class="ltr">118.7</span></td>
+<td style="text-align: center;"><span class="ltr">130.4</span></td>
+<td style="text-align: center;"><span class="ltr">143.1</span></td>
+<td style="text-align: center;"><span class="ltr">187.0</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">پهنای ۹۹٪ <span class="ltr">(kHz)</span></td>
+<td style="text-align: center;"><span class="ltr">107.2</span></td>
+<td style="text-align: center;"><span class="ltr">116.5</span></td>
+<td style="text-align: center;"><span class="ltr">126.7</span></td>
+<td style="text-align: center;"><span class="ltr">163.3</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">PAPR (dB)</span></td>
+<td style="text-align: center;"><span class="ltr">5.56</span></td>
+<td style="text-align: center;"><span class="ltr">4.00</span></td>
+<td style="text-align: center;"><span class="ltr">3.30</span></td>
+<td style="text-align: center;"><span class="ltr">3.62</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بازشدگی چشم</td>
+<td style="text-align: center;"><span class="ltr">0.982</span></td>
+<td style="text-align: center;"><span class="ltr">0.991</span></td>
+<td style="text-align: center;"><span class="ltr">0.994</span></td>
+<td style="text-align: center;"><span class="ltr">0.998</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پهنای چشم <span
+class="math inline">\((T_s)\)</span></td>
+<td style="text-align: center;"><span class="ltr">0.50</span></td>
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+<td style="text-align: center;"><span class="ltr">0.70</span></td>
+<td style="text-align: center;"><span class="ltr">0.90</span></td>
+</tr>
+</tbody>
+</table>
+<p>شکل 14 دو پیاده‌سازی را کنار هم رسم می‌کند؛ <span class="ltr">PAPR</span> و پهنا تقریباً
+بر هم منطبق‌اند. شکل 15 بازشدگی را بر حسب رول‌آف و طول فیلتر نشان می‌دهد
+(تحلیل الزامی ۱). چون دستگاه در دسترس نبود، در جای «اندازه‌گیری» اجرای
+<span class="ltr">GNU Radio</span> آمده است.</p>
+<figure id="fig14"><a href="figs/fig14_papr_bw_compare.png"><img src="figs/fig14_papr_bw_compare.png" alt="شکل 14"></a><figcaption>شکل 14: <span class="ltr">PAPR</span> و
+پهنای ۹۹٪ بر حسب رول‌آف: <span class="ltr">GNU Radio</span> و پایتون.</figcaption></figure>
+<figure id="fig15"><a href="figs/fig13_eye_alpha_span.png"><img src="figs/fig13_eye_alpha_span.png" alt="شکل 15"></a><figcaption>شکل 15: بازشدگی چشم بر حسب
+رول‌آف و طول فیلتر: <span class="ltr">GNU Radio</span> و پایتون.</figcaption></figure>
+<p>مصالحه طراحی: <span class="math inline">\(\alpha=0.35\)</span> با شش
+نماد بازشدگی نزدیک یک دارد، در حالی که <span
+class="math inline">\(\alpha=0.2\)</span> برای عبور از <span class="ltr">0.9</span> دست‌کم
+هفت نماد می‌خواهد؛ <span class="math inline">\(\alpha=0.2\)</span> حدود
+۱۵ کیلوهرتز باند نظری کم‌تر مصرف می‌کند ولی <span class="ltr">PAPR</span> آن حدود <span class="ltr">1.6
+dB</span> بیشتر و پهنای چشمش کم‌تر است.</p>
+<h2 data-number="8" id="تحلیل-داده-خام-شبیهسازیشده"><span
+class="header-section-number">8</span> تحلیل داده خام شبیه‌سازی‌شده</h2>
+<p>برای هر رول‌آف یک رکورد دو ثانیه‌ای <span class="ltr">complex64</span> با <span class="ltr">1 MS/s</span>
+ساخته شد. رکورد سیگنال ورودی گیرنده را پیش از فیلتر منطبق شبیه‌سازی
+می‌کند: خروجی <span class="ltr">RRC</span> فرستنده، چرخش فاز ثابت <span
+class="math inline">\(37^\circ\)</span> و نویز گاوسی مختلط با دامنه
+<span class="ltr">0.02</span>. این دو مقدار را خودمان برای شبیه‌سازی انتخاب کرده‌ایم. در
+نام فایل، فرکانس حامل و بهره صفر است چون رادیویی در کار نبوده، و زمان
+مربوط به تولید فایل است (جدول 13).</p>
+<p>جدول 13: فایل‌های خام شبیه‌سازی‌شده</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(\alpha\)</span></th>
+<th style="text-align: left;">نام فایل</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.2</span></td>
+<td
+style="text-align: left;"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133208.cf32</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.35</span></td>
+<td
+style="text-align: left;"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133209.cf32</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.5</span></td>
+<td
+style="text-align: left;"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133210.cf32</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">1.0</span></td>
+<td
+style="text-align: left;"><span class="ltr">ersa_lab04_0_1000000_0_20261230T133211.cf32</span></td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="8.1"
+id="پهنای-باند-۹۹-درصد-از-فایلها-تحلیل-الزامی-۲"><span
+class="header-section-number">8.1</span> پهنای باند ۹۹ درصد از فایل‌ها
+(تحلیل الزامی ۲)</h3>
+<p>جدول 14: نتایج به‌دست‌آمده از فایل‌های خام</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(\alpha\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\((1+\alpha)R_s\)</span> <span class="ltr">(kHz)</span></th>
+<th style="text-align: center;">پهنای ۹۹٪ <span class="ltr">(kHz)</span></th>
+<th style="text-align: center;">اختلاف</th>
+<th style="text-align: center;">فاز برآوردی (درجه)</th>
+<th style="text-align: center;">چشم</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.2</span></td>
+<td style="text-align: center;"><span class="ltr">120.0</span></td>
+<td style="text-align: center;"><span class="ltr">107.2</span></td>
+<td style="text-align: center;"><span class="ltr">-10.7%</span></td>
+<td style="text-align: center;"><span class="ltr">37.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.977</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">0.35</span></td>
+<td style="text-align: center;"><span class="ltr">135.0</span></td>
+<td style="text-align: center;"><span class="ltr">116.5</span></td>
+<td style="text-align: center;"><span class="ltr">-13.7%</span></td>
+<td style="text-align: center;"><span class="ltr">37.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.982</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="ltr">0.5</span></td>
+<td style="text-align: center;"><span class="ltr">150.0</span></td>
+<td style="text-align: center;"><span class="ltr">127.2</span></td>
+<td style="text-align: center;"><span class="ltr">-15.2%</span></td>
+<td style="text-align: center;"><span class="ltr">37.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.984</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="ltr">1.0</span></td>
+<td style="text-align: center;"><span class="ltr">200.0</span></td>
+<td style="text-align: center;"><span class="ltr">163.8</span></td>
+<td style="text-align: center;"><span class="ltr">-18.1%</span></td>
+<td style="text-align: center;"><span class="ltr">37.00</span></td>
+<td style="text-align: center;"><span class="ltr">0.987</span></td>
+</tr>
+</tbody>
+</table>
+<p>جدول 14 نشان می‌دهد پهنای ۹۹٪ همواره کم‌تر از مرز نظری است و اختلاف با
+<span class="math inline">\(\alpha\)</span> بزرگ می‌شود، مطابق شبیه‌سازی
+مستقیم.</p>
+<h3 data-number="8.2" id="نمودار-چشمی-از-داده-خام-تحلیل-الزامی-۵"><span
+class="header-section-number">8.2</span> نمودار چشمی از داده خام (تحلیل
+الزامی ۵)</h3>
+<p>برنامه <span class="ltr">lab04_offline.py</span> فایل را می‌خواند، فیلتر <span class="ltr">RRC</span>
+منطبق را اعمال می‌کند و فاز را با <span
+class="math inline">\(\hat\phi=\tfrac12\angle\,\overline{y^2}\)</span>
+برآورد می‌کند؛ مربع‌کردن داده <span class="math inline">\(\pm1\)</span> را
+حذف می‌کند. سپس سیگنال با <span
+class="math inline">\(e^{-j\hat\phi}\)</span> چرخانده و تکه‌های دو‌نمادی
+روی هم رسم می‌شوند (شکل 16).</p>
+<figure id="fig16"><a href="figs/fig15_eye_from_raw.png"><img src="figs/fig15_eye_from_raw.png" alt="شکل 16"></a><figcaption>شکل 16: صورت‌فلکی پیش و پس از
+جبران فاز و نمودار چشمی ساخته‌شده از فایل <span
+class="math inline">\(\alpha=0.35\)</span>.</figcaption></figure>
+<h2 data-number="9" id="بررسی-پایداری-روش-و-محدودیتهای-نتایج"><span
+class="header-section-number">9</span> بررسی پایداری روش و محدودیت‌های
+نتایج</h2>
+<h3 data-number="9.1" id="پیشبینی-پیشگزارش-در-برابر-نتیجه"><span
+class="header-section-number">9.1</span> پیش‌بینی پیش‌گزارش در برابر
+نتیجه</h3>
+<p>جدول 15 پیش‌بینی‌های پیش‌گزارش تیم را با اجرای <span class="ltr">GNU Radio</span> مقایسه
+می‌کند. پیش‌بینی‌های عددی پیش‌گزارش با شبیه‌سازی پایتون و همان رابطه‌ها محاسبه
+شده بودند؛ پس این توافق سازگاری دو پیاده‌سازی را نشان می‌دهد، نه تأیید
+تجربی روی دستگاه.</p>
+<p>جدول 15: پیش‌بینی پیش‌گزارش و نتیجه شبیه‌سازی</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">کمیت</th>
+<th style="text-align: left;">پیش‌بینی پیش‌گزارش</th>
+<th style="text-align: left;">اجرای <span class="ltr">GNU Radio</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">پهنای ۹۹٪ برای <span
+class="math inline">\(\alpha=0.2,0.35,0.5\)</span></td>
+<td style="text-align: left;"><span class="ltr">107, 116, 127 kHz</span></td>
+<td style="text-align: left;"><span class="ltr">107.2, 116.5, 126.7 kHz</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">پهنا در <span class="ltr"><span
+class="math inline">\(-20\)</span> dB</span></td>
+<td style="text-align: left;"><span class="ltr">119, 130, 143 kHz</span></td>
+<td style="text-align: left;"><span class="ltr">118.7, 130.4, 143.1 kHz</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">چشم با فیلتر منطبق</td>
+<td style="text-align: left;"><span class="ltr">0.99</span></td>
+<td style="text-align: left;"><span class="ltr">0.991</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">چشم بدون فیلتر گیرنده</td>
+<td style="text-align: left;"><span class="ltr">0.69</span></td>
+<td style="text-align: left;"><span class="ltr">0.692</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">چشم با طول ۲ و ۴</td>
+<td style="text-align: left;"><span class="ltr">0.65, 0.87</span></td>
+<td style="text-align: left;"><span class="ltr">0.652, 0.871</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="ltr">PAPR</span> برای <span
+class="math inline">\(\alpha=0.2\)</span> و <span class="ltr">0.5</span></td>
+<td style="text-align: left;"><span class="ltr">5.6, 3.3 dB</span></td>
+<td style="text-align: left;"><span class="ltr">5.56, 3.30 dB</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">تأخیر دو فیلتر، طول ۱۱</td>
+<td style="text-align: left;"><span class="ltr">110 <span
+class="math inline">\(\mu\)</span>s</span></td>
+<td style="text-align: left;"><span class="ltr">110 <span
+class="math inline">\(\mu\)</span>s</span> (از طول ضرایب)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">توان ورودی گیرنده</td>
+<td style="text-align: left;"><span class="ltr">-69.5 dBm</span></td>
+<td style="text-align: left;">در شبیه‌سازی قابل اندازه‌گیری نیست</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">رول‌آف اختصاصی تیم</td>
+<td style="text-align: left;">رابطه <span
+class="math inline">\((1+\alpha)\times100\)</span> کیلوهرتز</td>
+<td style="text-align: left;">مقدار اختصاصی تیم در فایل‌ها تعیین نشده
+است</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="9.2" id="وضعیت-چالش-اختصاصی-تیم"><span
+class="header-section-number">9.2</span> وضعیت چالش اختصاصی تیم</h3>
+<p>در فایل‌های همراه آزمایش، ضریب رول‌آف اختصاصی تیم و نتیجه مستقل چالش
+ثبت نشده است؛ بنابراین ارزیابی این بخش صرفاً بر اساس چهار رول‌آف استاندارد
+شبیه‌سازی انجام شده و هیچ مقدار اختصاصی ساختگی به گزارش افزوده نشده است.
+در صورت وجود فایل خروجی چالش، همین تحلیل می‌تواند برای رول‌آف اعلام‌شده
+تکرار شود.</p>
+<h3 data-number="9.3" id="منابع-عدمقطعیت-و-خطا"><span
+class="header-section-number">9.3</span> منابع عدم‌قطعیت و خطا</h3>
+<ol>
+<li><p><strong>طول محدود فیلتر:</strong> پاسخ <span class="ltr">RRC</span> ایده‌آل نامحدود
+است؛ قطع‌شدن در ۱۱ نماد باعث <span class="ltr">ISI</span> باقیمانده، دندانه در طیف و
+وابستگی به طول می‌شود.</p></li>
+<li><p><strong>طول داده و تصادفی‌بودن <span class="ltr">PAPR</span>:</strong> بیشینه یک
+متغیر آماری است. به همین علت نتایج وابسته به بذر <span
+class="math inline">\(2026\)</span> و پنجره ده‌ثانیه‌ای‌اند.</p></li>
+<li><p><strong>دقت تخمین طیفی:</strong> چگالی طیف توان به طول FFT، پنجره
+و نحوه انتگرال‌گیری توان حساس است؛ اختلاف جزئی با مرز نظری، الزاماً خطا
+نیست.</p></li>
+<li><p><strong>معیار ویژه چشم:</strong> بازشدگی با الگوریتم مبتنی بر
+مینیمم ریل‌های مثبت و منفی و بیشینه فاز محاسبه شده است؛ به اندازه بلوک و
+نحوه نرمال‌سازی حساس است.</p></li>
+<li><p><strong>تفاوت شبیه‌سازی و دستگاه واقعی:</strong> در این خروجی نقص
+<span class="ltr">LO</span>، نامتعادلی <span class="ltr">I/Q</span>، نویز اندازه‌گیری، غیرخطی‌بودن مبدل‌ها،
+جابه‌جایی زمان‌بندی و محدودیت‌های واقعی آنالوگ لحاظ نشده‌اند.</p></li>
+<li><p><strong>اختلاف دامنه نویز در بخش‌ها:</strong> خروجی جاروب اصلی
+نویز یک بررسی مستقل شبیه‌سازی است؛ جداول چشم و طیف بدون نویز را نباید
+مستقیماً خروجی آزمایش با نویز ۰٫۲۵ نامید.</p></li>
+</ol>
+<h2 data-number="10" id="عیبیابی"><span
+class="header-section-number">10</span> عیب‌یابی</h2>
+<p>موارد زیر هنگام آماده‌سازی و اجرای شبیه‌سازی‌ها رخ داده یا با اجرای
+کنترلی بررسی شده‌اند (جدول 16).</p>
+<p>جدول 16: نشانه، علت و راه‌حل</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">نشانه</th>
+<th style="text-align: left;">علت</th>
+<th style="text-align: left;">راه‌حل و نتیجه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">خطای <span class="ltr">No module named
+gnuradio.gr.gr_python</span></td>
+<td style="text-align: left;">نسخه پایتون با نسخه بسته <span class="ltr">GNU Radio</span>
+یکی نبود</td>
+<td style="text-align: left;">اجرا با <span class="ltr">Python 3.12</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">در فلوگراف <span class="ltr">SNR</span> برابر <span class="ltr">6.05
+dB</span> و چشم <span class="ltr">0.012</span> به‌جای حدود <span class="ltr">10.4 dB</span> و
+<span class="ltr">0.74</span></td>
+<td style="text-align: left;">تغییر <span class="ltr">sps</span> هنگام اجرا نرخ درون‌یابی
+فیلتر فرستنده را عوض نمی‌کند (مقدار اولیه ۳۰)</td>
+<td style="text-align: left;">تنظیم <span class="ltr">sps=11</span> پیش از ساخت فلوگراف؛
+پس از آن <span class="ltr">10.42 dB</span> و <span class="ltr">0.749</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">بازشدگی <span class="ltr">0.026</span> با سیگنال قوی (اجرای
+کنترلی)</td>
+<td style="text-align: left;"><span class="ltr">sps</span> اندازه‌گیر چشم (۱۰) با سیگنال
+(۱۱) یکی نیست</td>
+<td style="text-align: left;">یکسان‌کردن <span class="ltr">sps</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">بازشدگی بلوک نخست <span class="ltr">0.496</span> (اجرای
+کنترلی)</td>
+<td style="text-align: left;">گذرای شروع فیلترها داخل بلوک است</td>
+<td style="text-align: left;">حذف <span
+class="math inline">\((N_{\mathrm{span}}+2)L\)</span> نمونه اول؛ پس از
+آن <span class="ltr">0.991</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">با خطای فاز <span
+class="math inline">\(90^\circ\)</span> چشم <span class="ltr">0.014</span> (اجرای
+کنترلی)</td>
+<td style="text-align: left;">سیگنال روی محور موهومی است</td>
+<td style="text-align: left;">برآورد فاز و چرخش معکوس؛ چشم
+<span class="ltr">0.982</span></td>
+</tr>
+</tbody>
+</table>
+<p>با خطای فاز <span class="math inline">\(45^\circ\)</span> و <span
+class="math inline">\(80^\circ\)</span> بازشدگی <span class="ltr">0.978</span> و
+<span class="ltr">0.926</span> است، چون اندازه‌گیر چشم دامنه را بهنجار می‌کند و خطای فاز
+بیشتر به صورت کاهش <span class="ltr">SNR</span> دیده می‌شود. همچنین دستورکار در چند جا به
+جدول تعریف‌نشده ارجاع می‌دهد و <span class="ltr">sps</span> را در جدول نویز ۱۱ و در فلوگراف
+پایه متفاوت می‌گیرد.</p>
+<h2 data-number="11" id="پاسخ-به-پرسشهای-دستورکار"><span
+class="header-section-number">11</span> پاسخ به پرسش‌های دستورکار</h2>
+<p><strong>پرسش ۱: منشأ چرخش فاز و رفتار دو دستگاه مستقل.</strong> در
+اتصال عملی فرستنده و گیرنده به یک نوسان‌ساز مشترک، اختلاف فاز می‌تواند به
+علت اختلاف طول مسیر، تأخیر زنجیره فرکانس‌بالا و فاز آغازین شاخه‌ها ایجاد
+شود. وقتی مرجع فرکانس هر دو یکی است، اختلاف فاز تقریباً ثابت می‌ماند و با
+ضرب سیگنال دریافتی در <span class="math inline">\(e^{-j\phi}\)</span>
+جبران می‌شود. اگر فرستنده و گیرنده نوسان‌ساز مستقل داشته باشند، اختلاف
+فرکانس <span class="math inline">\(\Delta f\)</span> سبب چرخش پیوسته
+صورت‌فلکی با <span class="math inline">\(\phi(t)=\phi_0+2\pi\Delta f
+t\)</span> می‌شود. نقاط <span class="ltr">BPSK</span> به جای دو خوشه پایدار روی یک خط، در
+زمان حول مرکز می‌چرخند؛ در نتیجه نمودار چشم بدون بازیابی حامل به‌تدریج
+مخدوش می‌شود. اندازه‌گیری سخت‌افزاری چرخش فاز نداریم و این پاسخ نظری است؛
+در داده خام شبیه‌سازی‌شده، چرخش ثابت <span
+class="math inline">\(37^\circ\)</span> اعمال و با همان روش بالا جبران
+شد.</p>
+<p><strong>پرسش ۲: دلیل ثبات زمان‌بندی و معنای فاز نمونه‌برداری.</strong>
+در دستگاه مشترک، ساعت نمونه‌برداری و نسبت آن با نرخ نماد از یک مرجع حاصل
+می‌شود، ازاین‌رو لغزش نسبی پایدار در بلندمدت به وجود نمی‌آید. فاز
+نمونه‌برداری عددی صحیح از <span class="math inline">\(0\)</span> تا <span
+class="math inline">\(L-1\)</span> است که محل بهینه نمونه در هر نماد را
+در شبکه گسسته مشخص می‌کند. این عدد تأخیر نسبی مسیر را <em>در مقیاس نمونه
+و به پیمانه دوره نماد</em> بیان می‌کند، نه تأخیر مطلق کابل. با تأخیر
+کسری، نمونه از قله چشم دور می‌شود، فاصله دو ریل تصمیم کاهش می‌یابد و
+<span class="ltr">ISI</span> بیشتری دیده می‌شود. این بخش نیز در داده‌های فعلی شبیه‌سازی‌شده
+است.</p>
+<p><strong>پرسش ۳: دو دلیل بدتر بودن چشم بدون فیلتر منطبق.</strong>
+نخست، در SNR بالا نیز یک <span class="ltr">RRC</span> تنها شرط نایکوئیست را برای نمونه‌های
+تصمیم تحقق نمی‌دهد؛ بنابراین <span class="ltr">ISI</span> ذاتی باقی می‌ماند و حتی بدون نویز
+بازشدگی از <span class="math inline">\(0.991\)</span> به <span
+class="math inline">\(0.690\)</span> کاهش می‌یابد. دوم، در SNR پایین مسیر
+بدون فیلتر منطبق همه نویز باند کامل را در نمونه تصمیم نگه می‌دارد، اما
+مسیر منطبق نویز را در کنار تقویت مؤلفه مطلوب به‌صورت مؤثر وزن‌دهی می‌کند.
+در SNR بالا اثر نخست غالب‌تر و در SNR پایین اثر دوم تعیین‌کننده‌تر است.</p>
+<p><strong>پرسش ۴: محاسبه سود تجربی فیلتر منطبق.</strong> برای بازشدگی
+<span class="math inline">\(0.5\)</span>، مقدار SNR با فیلتر <span
+class="math inline">\(5.012\)</span> و بدون آن <span
+class="math inline">\(16.745\,\mathrm{dB}\)</span> است؛ پس مطابق رابطه
+(11) سود برابر <span class="math inline">\(11.733\,\mathrm{dB}\)</span>
+می‌شود. مقدار مقایسه <span
+class="math inline">\(10\log_{10}(10)=10\,\mathrm{dB}\)</span> بوده و
+اختلاف <span class="math inline">\(1.733\,\mathrm{dB}\)</span> به معیار
+بازشدگی، ساختار نویز، <span class="ltr">ISI</span> و روش نرمال‌سازی بستگی دارد. با تنظیم
+جدول دستورکار (<span class="ltr">sps=11</span>) مقدارها <span class="ltr">4.69</span> و <span class="ltr">16.62</span>
+دسی‌بل و سود <span class="ltr">11.93</span> دسی‌بل در برابر <span
+class="math inline">\(10\log_{10}(11)=10.41\)</span> است. این سود به
+معنی افزایش بهره سخت‌افزاری گیرنده به همین مقدار نیست.</p>
+<p><strong>پرسش ۵: حداقل طول فیلتر برای بازشدگی ۰٫۹.</strong> از جاروب
+عددی طول صحیح، حداقل طول برای <span
+class="math inline">\(\alpha=0.35\)</span> برابر پنج نماد و برای <span
+class="math inline">\(\alpha=0.2\)</span> برابر هفت نماد است. در طول‌های
+محدود جدول دستورکار، شش و هشت نماد نخستین حالت‌های قابل‌مشاهده با بازشدگی
+بالای ۰٫۹ هستند. رول‌آف کوچک‌تر پهنای انتقال طیفی باریک‌تری ایجاد می‌کند؛ در
+زمان، پاسخ ضربه بلندتر است و برای بریده‌نشدن بخش مؤثر دنباله، فیلتر
+بیشتری لازم است.</p>
+<p><strong>پرسش ۶: هزینه‌های افزایش طول فیلتر با عدد.</strong> افزایش طول
+از دو به شانزده نماد، تعداد ضرایب هر فیلتر را از ۲۱ به ۱۶۱ و تأخیر کل را
+از ۲۰ به <span class="math inline">\(160\,\mu\mathrm{s}\)</span> افزایش
+می‌دهد. برای پیاده‌سازی مستقیم فیلتر دریافت با نرخ یک میلیون نمونه در
+ثانیه، تعداد ضرب‌های برآوردی از ۲۱ به ۱۶۱ میلیون در ثانیه می‌رسد؛ یعنی
+تقریباً <span class="math inline">\(7.7\)</span> برابر. افزون بر آن،
+حافظه ضرایب و تأخیر پاسخ نیز افزایش می‌یابد.</p>
+<p><strong>پرسش ۷: علت تغییر <span class="ltr">PAPR</span> و اثر تقویت‌کننده با حاشیه ۳
+دسی‌بل.</strong> در رول‌آف کوچک‌تر، پالس در زمان کشیده‌تر است و قله‌های ناشی
+از جمع نمادهای هم‌علامت می‌توانند بزرگ‌تر شوند. در داده‌ها <span class="ltr">PAPR</span> به
+ترتیب <span
+class="math inline">\(5.56,4.00,3.30,3.63\,\mathrm{dB}\)</span> برای
+چهار رول‌آف است؛ هر چهار عدد کمی یا به‌طور معنی‌دار بزرگ‌تر از ۳ هستند. در
+صورت قرارگرفتن تقویت‌کننده با حاشیه فقط ۳ دسی‌بل در این مسیر، قله‌ها ممکن
+است بریده شوند و رشد دوباره طیفی، اعوجاج و افزایش انرژی خارج باند رخ
+دهد. این پیامد، تحلیل یک تقویت‌کننده فرضی است نه خروجی اندازه‌گیری‌شده از
+تقویت‌کننده.</p>
+<p><strong>پرسش ۸: کدام رول‌آف پهنای چشم بیشتری دارد؟.</strong> در این
+شبیه‌سازی <span class="math inline">\(\alpha=1.0\)</span> بیشترین پهنای
+افقی چشم را به میزان <span class="math inline">\(0.9T_s\)</span> ایجاد
+می‌کند؛ برای <span class="math inline">\(0.2\)</span> پهنا تنها <span
+class="math inline">\(0.5T_s\)</span> است. چشم پهن‌تر بدین معنی است که
+خطای نمونه‌برداری در بازه بزرگ‌تری هنوز به تصمیم معتبر منجر می‌شود؛ در
+نتیجه گیرنده‌ای با خطای زمان‌بندی، نسبت به رول‌آف بالا تحمل بهتری دارد.
+هزینه آن افزایش پهنای باند از <span class="math inline">\(120\)</span>
+به <span class="math inline">\(200\,\mathrm{kHz}\)</span> بر مبنای نظریه
+است.</p>
+<p><strong>پرسش ۹: علت کمتر بودن پهنای ۹۹ درصد از مرز نظری.</strong> مرز
+<span class="math inline">\((1+\alpha)R_s\)</span> کل گستره فرکانسی پاسخ
+<span class="ltr">RC</span> ایده‌آل را مشخص می‌کند، اما پهنای ۹۹ درصد، از انتگرال توان طیفی
+به دست می‌آید؛ ۱ درصد انرژی دو انتهای طیف را کنار می‌گذارد. برای <span
+class="math inline">\(\alpha=0.2\)</span> پهنای ۹۹ درصد <span
+class="math inline">\(107.18\)</span> در برابر <span
+class="math inline">\(120\,\mathrm{kHz}\)</span> و برای <span
+class="math inline">\(\alpha=1\)</span> مقدار <span
+class="math inline">\(163.82\)</span> در برابر <span
+class="math inline">\(200\,\mathrm{kHz}\)</span> است. به همین دلیل
+اختلاف در داده حاضر با افزایش رول‌آف بیشتر می‌شود. پنجره طیفی، برش فیلتر و
+تعداد نمونه نیز در اختلاف‌های جزئی مؤثرند.</p>
+<h2 data-number="12" id="اگر-آزمایش-را-دوباره-اجرا-میکردیم"><span
+class="header-section-number">12</span> اگر آزمایش را دوباره اجرا
+می‌کردیم</h2>
+<ol>
+<li><p>علاوه بر شبیه‌سازی آفلاین، در صورت دراختیارداشتن تجهیزات و اجازه
+مربی، خروجی <span class="ltr">I/Q</span> یک پیوند حلقه‌بسته واقعی را برای چند رول‌آف ثبت و
+همان محاسبات را از داده واقعی تکرار می‌کردیم.</p></li>
+<li><p>برای برآورد قابل اعتمادتر <span class="ltr">PAPR</span> چند بذر تصادفی و چند طول
+رکورد را بررسی و صدک‌های توزیع قله را نیز گزارش می‌کردیم.</p></li>
+<li><p>فاصله‌های <span class="math inline">\(0.01\)</span> برای رول‌آف و
+طول‌های صحیح متوالی را بررسی می‌کردیم تا محل دقیق نقطه مصالحه
+بازشدگی/نشت/تأخیر مشخص شود.</p></li>
+<li><p>سود فیلتر منطبق را علاوه بر بازشدگی چشم، با نرخ خطای بیت
+<span class="ltr">BER</span> برحسب <span class="math inline">\(E_b/N_0\)</span> نیز
+اعتبارسنجی می‌کردیم.</p></li>
+</ol>
+<h2 data-number="13" id="جمعبندی"><span
+class="header-section-number">13</span> جمع‌بندی</h2>
+<p>نتایج عددی نشان دادند که شکل‌دهی <span class="ltr">RRC</span> نشت طیفی پالس مربعی را
+کاهش می‌دهد و با فیلتر منطبق گیرنده، شرط نایکوئیست با دقت خوبی در لحظه‌های
+تصمیم محقق می‌شود. بازشدگی چشم از <span
+class="math inline">\(0.690\)</span> به <span
+class="math inline">\(0.991\)</span> رسید و در آستانه بازشدگی <span
+class="math inline">\(0.5\)</span>، مسیر منطبق حدود <span
+class="math inline">\(11.73\,\mathrm{dB}\)</span> (با <span class="ltr">sps=10</span>) و
+<span class="ltr">11.93</span> دسی‌بل (با <span class="ltr">sps=11</span>) بهبود بر حسب SNR لازم نشان داد.
+طول بیشتر فیلتر، نشت خارج باند را کم کرد، ولی تعداد ضرایب، تأخیر و بار
+پردازشی را بالا برد. رول‌آف کوچک‌تر پهنای باند کمتری مصرف کرد، اما به
+فیلتر بلندتر و فضای بیشتر برای قله‌های توان احتیاج داشت. این نتایج مصالحه
+اصلی طراحی یک پیوند دیجیتال را روشن می‌کند: <strong>بهره‌وری طیفی را
+نمی‌توان جدا از تحمل زمان‌بندی، پیچیدگی و محدودیت دامنه فرستنده بهینه
+کرد.</strong></p>
+<h2 data-number="14" id="استفاده-از-هوش-مصنوعی"><span
+class="header-section-number">14</span> استفاده از هوش مصنوعی</h2>
+<p>از <span class="ltr">ChatGPT</span> برای تهیه متن گزارش و کمک در کدهای شبیه‌سازی
+استفاده شده است.</p>
+<p>کدهای شبیه‌سازی و داده‌های این بسته، تکمیل بخش‌های ناقص (از جمله
+تحلیل‌ها) و صفحه وب با <span class="ltr">Claude</span> تهیه شده است.</p>
+<h2 class="unnumbered" id="منابع">منابع</h2>
+<ol>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ol>
+
+
+<section id="review">
+  <h2>نظرات داوری همتا</h2>
+  <p>داوران همتا لطفاً نظرات خود را در این بخش ثبت کنند.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo="ersa-sdr/ersa-sdr.github.io"
+      data-repo-id="REPO_ID"
+      data-category="Announcements"
+      data-category-id="CATEGORY_ID"
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="0"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="fa"
+      crossorigin="anonymous"
+      async></script>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span><span>AI tools used: see the AI-use section of this report.</span></div>
+</footer>
+</body>
+</html>

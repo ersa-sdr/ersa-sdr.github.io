@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌گزارش آزمایش ۵، بخش اول | Team ERSA</title>
+<style>
+@font-face { font-family: Vazirmatn; src: url("assets/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap }
+@font-face { font-family: Vazirmatn; src: url("assets/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap }
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 34 20' xmlns='http://www.w3.org/2000/svg'><polyline fill='none' stroke='%233ee6c8' stroke-width='2' stroke-linejoin='round' points='1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/katex.min.css">
+<script defer src="assets/katex.min.js"></script>
+<script defer src="assets/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+.tbl, .math-box, .katex-display { position: relative }
+.katex { font-size: 1.08em }
+.math-box { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 1.2em }
+.math-box .katex-display { min-width:0; max-width:100%; margin:.35em 0; }
+.math-box .katex-display>.katex { min-width:max-content }
+.math-box .katex-display { padding: .3em 0 }
+.files a { font-family: var(--font-mono); font-size: .9rem }
+.tbl td[dir="rtl"] { min-width: 10em }
+td code { white-space: nowrap }
+@media (max-width: 640px) {
+  .math-box { padding: 5px 10px }
+  .math-box .katex { font-size: 1em }
+  .files li { flex: 1 1 148px; padding: 8px 9px }
+  .files li a { font-size: clamp(.72rem,3.2vw,.82rem) }
+  .tbl table { font-size: 14px }
+  th,td { padding: 7px 10px }
+  .page-head h1 { font-size: clamp(18px,5.55vw,25px); line-height: 1.55 }
+}
+</style>
+<style>
+main [id] { scroll-margin-top: 92px }
+.toc h2 { margin-bottom: 12px }
+.toc ul { list-style: none; padding: 0; margin: 0 }
+.toc-main { columns: 2; column-gap: 22px }
+.toc-main li { break-inside: avoid; padding: 2px 0 }
+.toc-main li::before { content: "•"; color: var(--trace); margin-inline-end: .6em }
+.toc a:hover, .toc a:focus-visible { color: var(--trace) }
+.toc details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px }
+.toc summary { cursor: pointer; color: var(--link); font-size: .94rem }
+.toc-sub { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; font-size: .92rem; margin-top: 12px }
+.toc-sub ul { padding-inline-start: .7rem; margin-top: .2rem; border-inline-start: 1px solid var(--line) }
+@media (max-width: 700px) { .toc-main { columns: 1 } .toc-sub { grid-template-columns: minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 20" aria-hidden="true"><polyline fill="none" stroke="#3ee6c8" stroke-width="2" stroke-linejoin="round" points="1,17 7,16 10,15 13,4 16,15 20,14 23,9 26,15 33,16"/></svg><b>ERSA</b><span>SDR Lab, Sharif EE</span></a>
+    <nav aria-label="Site"><a href="../#labs">Experiments</a><a href="../#team">Team</a><a href="https://github.com/ersa-sdr/ersa-sdr.github.io">GitHub</a></nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+
+
+<section class="page-head">
+  <p class="crumb"><a href="../">آزمایش‌ها</a> <span aria-hidden="true">/</span> آزمایش ۵</p>
+  <h1>پیش‌گزارش آزمایش ۵، بخش اول<br>ارسال و دریافت <span class="ltr">ASK</span>، <span class="ltr">BPSK</span> و <span class="ltr">QPSK</span></h1>
+  <div class="meta"><span>تیم <span class="ltr">ersa</span>، امیرمهدی میرعلیاری، محمد محمدیان</span></div>
+  <ul class="files">
+    <li><a dir="ltr" href="prelab_s1.pdf" download>prelab_s1.pdf</a><span class="note">نسخه‌ی کامل گزارش</span></li>
+    <li><a dir="ltr" href="files/prelab_tex.zip" download>prelab_tex.zip</a><span class="note">سورس LaTeX، شکل‌ها و قلم‌ها</span></li>
+    <li><a dir="ltr" href="files/lab05_sim_const.grc" download>lab05_sim_const.grc</a><span class="note">فلوگراف GNU Radio</span></li>
+    <li><a dir="ltr" href="files/lab05_code.zip" download>lab05_code.zip</a><span class="note">کدها و جدول‌های خروجی</span></li>
+  </ul>
+  <div class="aside"><p><b>درباره‌ی این گزارش</b>  در بخش اول آزمایش ۵، گیرنده‌های <span class="ltr">ASK</span> و <span class="ltr">BPSK</span> را مقایسه می‌کنیم. برای بررسی اثر فیلتر و زمان نمونه‌برداری، صورت‌فلکی‌های <span class="ltr">BPSK</span> و <span class="ltr">QPSK</span> را در <span class="ltr">GNU Radio</span> ساخته‌ایم. نتایج این گزارش از محاسبه و شبیه‌سازی آفلاین به دست آمده‌اند.</p></div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-title" id="contents">
+  <h2 id="toc-title">فهرست مطالب</h2>
+  <ul class="toc-main">
+    <li><a href="#overview">تکلیف ۱ ـ خلاصه‌ی منبع</a></li>
+    <li><a href="#theory">تکلیف ۲ ـ پرسش‌های نظری</a></li>
+    <li><a href="#design">تکلیف ۳ ـ جدول طراحی جلسه‌ی اول</a></li>
+    <li><a href="#simulation">تکلیف ۴ ـ شبیه‌سازی آفلاین صورت‌فلکی‌ها</a></li>
+    <li><a href="#safety">نکات پیش از ورود به آزمایشگاه</a></li>
+    <li><a href="#reproduce">فایل‌های آزمایش و بازتولید نتایج</a></li>
+    <li><a href="#references">منابع</a></li>
+  </ul>
+  <details><summary>فهرست زیربخش‌ها</summary>
+    <div class="toc-sub">
+      <div><b>تکلیف ۱ ـ خلاصه‌ی منبع</b><ul>
+        <li><a href="#overview-1">اطلاعات در دامنه است یا در فاز؟</a></li>
+        <li><a href="#overview-2">گیرنده چه چیزی را می‌سنجد؟</a></li>
+      </ul></div>
+      <div><b>تکلیف ۲ ـ پرسش‌های نظری</b><ul>
+        <li><a href="#theory-1">۱. احتمال خطای نماد و بیت</a></li>
+        <li><a href="#theory-2">۲. اختلاف ۳ دسی‌بل از کجا می‌آید؟</a></li>
+        <li><a href="#theory-3">۳. افت ۳ دسی‌بل با آستانه‌ی ثابت</a></li>
+        <li><a href="#theory-4">۴. کدگذاری تفاضلی و اثر یک خطا</a></li>
+        <li><a href="#theory-5">۵. بودجه‌ی پیوند کابلی</a></li>
+        <li><a href="#theory-6">۶. وادرهم‌ساز و شمارش خطا</a></li>
+      </ul></div>
+      <div><b>تکلیف ۳ ـ جدول طراحی جلسه‌ی اول</b><ul>
+        <li><a href="#design-1">نرخ نماد، نرخ نمونه و آستانه</a></li>
+        <li><a href="#design-2">دامنه‌ی نویز و زمان لازم برای صد خطای کانال</a></li>
+        <li><a href="#design-3">مقایسه با <span class="ltr">ASK</span> در همان نرخ بیت</a></li>
+      </ul></div>
+      <div><b>تکلیف ۴ ـ شبیه‌سازی آفلاین صورت‌فلکی‌ها</b><ul>
+        <li><a href="#simulation-1">روش اول، نگاشت مستقیم نمادها</a></li>
+        <li><a href="#simulation-2">روش دوم، شکل‌دهی پالس با <span class="ltr">Constellation Modulator</span></a></li>
+        <li><a href="#simulation-3">سه پارامتر مدولاتور</a></li>
+        <li><a href="#simulation-4">چرا در خروجی مدولاتور چهار نقطه‌ی واضح نمی‌بینیم؟</a></li>
+        <li><a href="#simulation-5">آزمون عددی زمان نمونه‌برداری</a></li>
+      </ul></div>
+    </div>
+  </details>
+</nav>
+
+<section>
+  <h2 id="overview">تکلیف ۱ ـ خلاصه‌ی منبع</h2>
+  <h3 id="overview-1">اطلاعات در دامنه است یا در فاز؟</h3>
+  <p>در <span class="ltr">ASK</span> روشن‌ـ‌خاموش، برای بیت صفر پالسی نمی‌فرستیم و برای بیت یک پالسی با دامنه‌ی $A$ می‌فرستیم. اگر دو بیت هم‌احتمال و انرژی پالس پایه یک باشد، داریم $E_b=A^2/2$. در <span class="ltr">BPSK</span> هر دو بیت انرژی یکسان دارند و با دو فاز به فاصله‌ی ۱۸۰ درجه فرستاده می‌شوند. در نتیجه در انرژی متوسط برابر، نقاط <span class="ltr">BPSK</span> از هم دورترند.</p>
+  <div class="tbl"><table><thead>
+    <tr><th>کمیت</th><th><span class="ltr">ASK</span> روشن‌ـ‌خاموش</th><th><span class="ltr">BPSK</span></th></tr></thead><tbody>
+    <tr><td>نقاط روی محور $I$</td><td class="n">$0,\ +\sqrt{2E_b}$</td><td class="n">$-\sqrt{E_b},\ +\sqrt{E_b}$</td></tr>
+    <tr><td>آستانه‌ی همدوس</td><td class="n">$A/2=\sqrt{E_b/2}$</td><td class="n">$0$</td></tr>
+    <tr><td>قاعده‌ی تصمیم</td><td>مقایسه‌ی نمونه با نصف سطح روشن</td><td>بررسی علامت نمونه</td></tr>
+    <tr><td>اثر خطای فاز</td><td>امکان تصمیم از روی پوش وجود دارد</td><td>چرخش ۱۸۰ درجه همه‌ی بیت‌ها را وارونه می‌کند</td></tr>
+  </tbody></table></div>
+  <h3 id="overview-2">گیرنده چه چیزی را می‌سنجد؟</h3>
+  <p>در گیرنده‌ی همدوس، فاز را تنظیم می‌کنیم، از فیلتر منطبق خروجی می‌گیریم و در مرکز نماد نمونه برمی‌داریم. برای <span class="ltr">ASK</span> باید سطح روشن را هم بدانیم. در گیرنده‌ی پوش، به‌جای مؤلفه‌ی $I$، اندازه‌ی $\sqrt{I^2+Q^2}$ را با آستانه مقایسه می‌کنیم. گیرنده به مرجع فاز نیاز ندارد، اما نویز هر دو مؤلفه روی تصمیم اثر می‌گذارد. برای <span class="ltr">BPSK</span> اندازه‌ی دو نماد برابر است و آشکارساز پوش نمی‌تواند آن‌ها را از هم جدا کند.</p>
+  <figure><a href="figs/s1_thresholds.png"><img src="figs/s1_thresholds.png" alt="آستانه و دو توزیع شرطی"></a><figcaption>چگالی شرطی نمونه‌ی تصمیم در $E_b/N_0=4$ دسی‌بل. خط‌چین مرز تصمیم است. مساحت نارنجی در هر دنباله، احتمال خطا به شرط ارسال همان بیت را نشان می‌دهد.</figcaption></figure>
+  <div class="result"><p>برای رسیدن به نرخ خطای $10^{-5}$، گیرنده‌ی همدوس <span class="ltr">BPSK</span> حدود ۹٫۵۹ دسی‌بل و <span class="ltr">ASK</span> حدود ۱۲٫۶۰ دسی‌بل نیاز دارد. فاصله‌ی دو منحنی از تفاوت فاصله‌ی نقاط صورت‌فلکی می‌آید.</p></div>
+</section>
+
+<section>
+  <h2 id="theory">تکلیف ۲ ـ پرسش‌های نظری</h2>
+  <h3 id="theory-1">۱. احتمال خطای نماد و بیت</h3>
+  <p>نمونه‌ی حقیقی را $z=s_i+n$ می‌نویسیم، با $n\sim\mathcal{N}(0,N_0/2)$ و $\gamma_b=E_b/N_0$. اگر فاصله‌ی دو نقطه $d$ باشد، در حالت هم‌احتمال مرز تصمیم در وسط قرار می‌گیرد. خطا وقتی رخ می‌دهد که نویز در جهت نقطه‌ی مقابل از $d/2$ بیشتر شود. چون هر نماد یک بیت دارد،</p>
+  <div class="math-box" dir="ltr">$$P_s=P_b=Q\!\left(\frac{d}{\sqrt{2N_0}}\right)$$  $$Q(x)=\frac12\operatorname{erfc}\!\left(\frac{x}{\sqrt2}\right).$$</div>
+  <p>با جای‌گذاری فاصله‌های $2\sqrt{E_b}$ و $\sqrt{2E_b}$، دو رابطه‌ی همدوس به دست می‌آید. برای پوش از تقریب جزوه‌ی مبانی نظری استفاده شده است.</p>
+  <div class="math-box" dir="ltr">$$P_b^{\mathrm{BPSK}}=Q(\sqrt{2\gamma_b})$$  $$P_b^{\mathrm{ASK,coh}}=Q(\sqrt{\gamma_b})$$  $$P_b^{\mathrm{ASK,env}}\approx\tfrac12 e^{-\gamma_b/2}.$$</div>
+  <figure><a href="figs/s1_ber.png"><img src="figs/s1_ber.png" alt="مقایسه‌ی نرخ خطای بیت در صفر تا چهارده دسی‌بل"></a><figcaption>نرخ خطای بیت در کانال نویز سفید گوسی. در ۸ دسی‌بل، مقادیر به‌ترتیب برای <span class="ltr">BPSK</span>، <span class="ltr">ASK</span> همدوس و پوش برابر $1.91\times10^{-4}$، $6.00\times10^{-3}$ و $2.13\times10^{-2}$ هستند.</figcaption></figure>
+  <h3 id="theory-2">۲. اختلاف ۳ دسی‌بل از کجا می‌آید؟</h3>
+  <p>در انرژی برابر، مربع فاصله برای <span class="ltr">BPSK</span> برابر $4E_b$ و برای <span class="ltr">ASK</span> برابر $2E_b$ است. پس برای یک نرخ خطای یکسان، <span class="ltr">ASK</span> همدوس به دو برابر انرژی بیت نیاز دارد. اختلاف برابر $10\log_{10}2=3.0103$ دسی‌بل است.</p>
+  <h3 id="theory-3">۳. افت ۳ دسی‌بل با آستانه‌ی ثابت</h3>
+  <p>فرض می‌کنیم پیش از افت، نسبت ۱۰ دسی‌بل و آستانه‌ی بهینه $T=A/2$ است. توان نویز ثابت می‌ماند و سطح روشن به $gA$ می‌رسد، که $g=10^{-3/20}=0.70795$ است. با $\sigma_I=\sqrt{N_0/2}$ داریم</p>
+  <div class="math-box" dir="ltr">$$P_{\rm FA}=Q(T/\sigma_I)=0.000783$$  $$P_{\rm miss}=Q((gA-T)/\sigma_I)=0.09423.$$</div>
+  <div class="result"><p>میانگین دو احتمال، $P_b=0.047505$، یعنی <b>۴٫۷۵ درصد</b> است. اگر آستانه را به $gA/2$ برسانیم، خطا به ۱٫۲۶ درصد می‌رسد. در <span class="ltr">BPSK</span> کاهش بهره‌ی مثبت، مرز صفر را جابه‌جا نمی‌کند، هرچند افت نسبت سیگنال به نویز همچنان خطا را بیشتر می‌کند.</p></div>
+  <p>اگر ۱۰ دسی‌بل را <b>پس از افت</b> در نظر بگیریم، با ثابت نگه‌داشتن آستانه‌ی قدیمی، احتمال خطا برابر است با $0.01580$، زیرا نسبت خطی اولیه در این تعبیر $10/g^2$ است.</p>
+  <h3 id="theory-4">۴. کدگذاری تفاضلی و اثر یک خطا</h3>
+  <p>از $d_0=0$ شروع می‌کنیم و هر بیت را با نماد قبلی جمع پیمانه‌ای می‌کنیم. گیرنده با همان عمل روی دو نماد متوالی، بیت اصلی را برمی‌گرداند.</p>
+  <div class="math-box" dir="ltr">$$d_k=d_{k-1}\oplus b_k$$  $$\widehat b_k=\widehat d_k\oplus\widehat d_{k-1}.$$</div>
+  <div class="tbl"><table dir="ltr"><thead>
+    <tr><th dir="rtl">شماره‌ی نماد $k$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th><th>$6$</th><th>$7$</th></tr></thead><tbody>
+    <tr><td dir="rtl">بیت ورودی $b_k$</td><td class="n">$-$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$1$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$1$</td></tr>
+    <tr><td dir="rtl">نماد کدشده $d_k$</td><td class="n">$0$</td><td class="n">$1$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$1$</td><td class="n">$1$</td><td class="n">$1$</td><td class="n">$0$</td></tr>
+    <tr><td dir="rtl">دریافت با وارونگی سراسری</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$1$</td></tr>
+    <tr><td dir="rtl">خروجی پس از رفع وارونگی</td><td class="n">$-$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$1$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$1$</td></tr>
+    <tr><td dir="rtl">خروجی در صورت خطا فقط در $d_3$</td><td class="n">$-$</td><td class="n">$1$</td><td class="n">$0$</td><td class="n">$\mathbf{0}$</td><td class="n">$\mathbf{0}$</td><td class="n">$0$</td><td class="n">$0$</td><td class="n">$1$</td></tr>
+  </tbody></table></div>
+  <p>برای وارونگی سراسری، از جمله وارونگی مرجع، داریم</p>
+  <div class="math-box" dir="ltr">$$\widehat b_k=(d_k\oplus1)\oplus(d_{k-1}\oplus1)=d_k\oplus d_{k-1}=b_k.$$</div>
+  <p>پس دنباله‌ی ورودی بدون تغییر بازیابی می‌شود. اگر گیرنده مرجع را از قبل صفر فرض کند و مرجعِ وارونه را نبیند، فقط بیت اول نامطمئن است. یک خطای منفرد در $d_3$ در دو تفاضل ظاهر می‌شود و بیت‌های ۳ و ۴ را تغییر می‌دهد.</p>
+  <h3 id="theory-5">۵. بودجه‌ی پیوند کابلی</h3>
+  <p>با صرف‌نظر از افت کابل، ضریب دامنه‌ی دیجیتال ۰٫۵ معادل ۶٫۰۲ دسی‌بل افت توان است. با چگالی نویز گرمایی در دمای اتاق و عدد نویز ۶ دسی‌بل داریم</p>
+  <div class="math-box" dir="ltr">$$P_{\rm in}=7-70+20\log_{10}(0.5)=-69.02\ \mathrm{dBm}.$$</div>
+  <div class="math-box" dir="ltr">$$P_n=-174+10\log_{10}(135000)+6=-116.70\ \mathrm{dBm}.$$</div>
+  <div class="result"><p>نسبت سیگنال به نویز در پهنای ۱۳۵ کیلوهرتز <b>۴۷٫۶۸ دسی‌بل</b> است. در این شرایط خطای ناشی از نویز گرمایی در زمان معمول آزمایش تقریباً دیده نمی‌شود. برای رسم منحنی، پیش از فیلتر گیرنده نویز دیجیتال کنترل‌شده اضافه می‌کنیم.</p></div>
+  <h3 id="theory-6">۶. وادرهم‌ساز و شمارش خطا</h3>
+  <p>اگر $e_k$ تفاوت بیت دریافتی با بیت ارسالی باشد، به دلیل خطی بودن جمع پیمانه‌ای، تغییر خروجی با رابطه‌ی صورت سؤال برابر است با</p>
+  <div class="math-box" dir="ltr">$$\Delta y_k=e_k\oplus e_{k-14}\oplus e_{k-15}.$$</div>
+  <p>برای یک خطا در جایگاه $i$، فقط خروجی‌های $i$، $i+14$ و $i+15$ تغییر می‌کنند. اگر همه‌ی بیت‌ها وارونه شوند، $1\oplus1\oplus1=1$. بنابراین در آزمون با ورودی اولیه‌ی تمام‌صفر، پس از ۱۵ بیتِ راه‌اندازی، خروجی تمام‌یک می‌شود.</p>
+  <div class="aside"><p><b>آزمون در <span class="ltr">GNU Radio 3.10.12.0</span></b>  با <code>Length=14</code> و <code>Seed=0x7F</code>، ماسک <code>0x4001</code> راهنما در آزمون تک‌خطا فاصله‌های $(0,1,15)$ را داد. ماسک <code>0x0003</code> فاصله‌های $(0,14,15)$ را بازتولید کرد. تعداد خطا در هر دو حالت سه است. برای هر دو ماسک، وارونگی کامل پس از گذرای اولیه خروجی تمام‌یک داد. در دو سر پیوند باید ماسک یکسان باشد.</p></div>
+</section>
+
+<section>
+  <h2 id="design">تکلیف ۳ ـ جدول طراحی جلسه‌ی اول</h2>
+  <h3 id="design-1">نرخ نماد، نرخ نمونه و آستانه</h3>
+  <p>پهنای باند کل سیگنال شکل‌داده‌شده با فیلتر کسینوس بالارفته برابر $B=(1+\alpha)R_s$ است. برای $\alpha=0.35$، چهار نمونه در هر نماد و پهنای باند ۱۳۵ کیلوهرتز، طراحی به شکل زیر است.</p>
+  <div class="tbl"><table><thead>
+    <tr><th>کمیت</th><th>مقدار</th><th>دلیل عددی</th></tr></thead><tbody>
+    <tr><td>نرخ نماد</td><td class="n"><span class="ltr">100 ksym/s</span></td><td class="n">$135/1.35=100$</td></tr>
+    <tr><td>نرخ بیت <span class="ltr">BPSK</span></td><td class="n"><span class="ltr">100 kbit/s</span></td><td>هر نماد یک بیت دارد.</td></tr>
+    <tr><td>نرخ نمونه‌برداری</td><td class="n"><span class="ltr">400 kS/s</span></td><td class="n">$f_s=4R_s$</td></tr>
+    <tr><td>توان سیگنال دریافتی</td><td class="n">$P_{\rm sig}=0.01$</td><td>$10^{-20/10}$ برای سطح $-20\,\mathrm{dBFS}$</td></tr>
+    <tr><td>آستانه‌ی <span class="ltr">ASK</span> همدوس</td><td class="n">$T=1$</td><td>اگر میانگین اندازه یک باشد، در حالت بی‌نویز $A/2=1$ و $A=2$ است.</td></tr>
+  </tbody></table></div>
+  <h3 id="design-2">دامنه‌ی نویز و زمان لازم برای صد خطای کانال</h3>
+  <p>دامنه‌ی بلوک <code>Noise Source</code> در حالت مختلط را با $\sigma$ نشان می‌دهیم. هر مؤلفه واریانس $\sigma^2/2$ دارد. برای یک بیت در هر نماد، با اندازه‌گیری توان پیش از تزریق نویز داریم</p>
+  <div class="math-box" dir="ltr">$$\sigma=\sqrt{\frac{P_{\rm sig}\,\mathrm{sps}}{10^{D/10}}}=\frac{0.2}{10^{D/20}}$$  $$N_{100}=\left\lceil\frac{100}{P_b}\right\rceil$$  $$t_{100}=\frac{N_{100}}{10^5}.$$</div>
+  <p>در جدول، $D$ مقدار $E_b/N_0$ بر حسب دسی‌بل است. تعداد بیت و زمان برای <span class="ltr">BPSK</span> بدون کدگذاری تفاضلی محاسبه شده‌اند.</p>
+  <div class="tbl"><table><thead>
+    <tr><th>$D$ <span class="ltr">(dB)</span></th><th>$\sigma$</th><th>نرخ خطای <span class="ltr">BPSK</span></th><th>تعداد بیت</th><th>زمان (ثانیه)</th></tr></thead><tbody>
+    <tr><td class="n">$4$</td><td class="n">$0.12619$</td><td class="n">$1.2501\times10^{-2}$</td><td class="n">$8{,}000$</td><td class="n">$0.08000$</td></tr>
+    <tr><td class="n">$6$</td><td class="n">$0.10024$</td><td class="n">$2.3883\times10^{-3}$</td><td class="n">$41{,}871$</td><td class="n">$0.41871$</td></tr>
+    <tr><td class="n">$8$</td><td class="n">$0.07962$</td><td class="n">$1.9091\times10^{-4}$</td><td class="n">$523{,}814$</td><td class="n">$5.23814$</td></tr>
+    <tr><td class="n">$10$</td><td class="n">$0.06325$</td><td class="n">$3.8721\times10^{-6}$</td><td class="n">$25{,}825{,}725$</td><td class="n">$258.25725$</td></tr>
+  </tbody></table></div>
+  <div class="result"><p>در ۱۰ دسی‌بل، انتظار صد خطای واقعی حدود ۴ دقیقه و ۱۸ ثانیه زمان می‌برد. در یک ثانیه به‌طور متوسط ۰٫۳۹ خطا رخ می‌دهد. احتمال ثبت صفر خطا در این بازه $(1-P_b)^{100000}\simeq 0.679$ است.</p></div>
+  <h3 id="design-3">مقایسه با <span class="ltr">ASK</span> در همان نرخ بیت</h3>
+  <p>چون هر دو مدولاسیون یک بیت در هر نماد دارند، در توان متوسط برابر دامنه‌ی تزریق یکسان است. زمان‌های آشکارساز پوش به تقریب جزوه وابسته‌اند.</p>
+  <div class="tbl"><table><thead>
+    <tr><th>$D$ <span class="ltr">(dB)</span></th><th>بیت، همدوس</th><th>ثانیه، همدوس</th><th>بیت، پوش</th><th>ثانیه، پوش</th></tr></thead><tbody>
+    <tr><td class="n">$4$</td><td class="n">$1{,}771$</td><td class="n">$0.01771$</td><td class="n">$703$</td><td class="n">$0.00703$</td></tr>
+    <tr><td class="n">$6$</td><td class="n">$4{,}347$</td><td class="n">$0.04347$</td><td class="n">$1{,}464$</td><td class="n">$0.01464$</td></tr>
+    <tr><td class="n">$8$</td><td class="n">$16{,}655$</td><td class="n">$0.16655$</td><td class="n">$4{,}690$</td><td class="n">$0.04690$</td></tr>
+    <tr><td class="n">$10$</td><td class="n">$127{,}763$</td><td class="n">$1.27763$</td><td class="n">$29{,}683$</td><td class="n">$0.29683$</td></tr>
+  </tbody></table></div>
+  <div class="aside"><p><b>خواندن آزمونگر</b>  برای خطاهای مستقل با احتمال $p$، احتمال یک در خروجی $3p(1-p)^2+p^3$ است. فقط برای خطاهای کم و بدون رمزگشایی تفاضلی می‌توان عدد خوانده‌شده را تقریباً بر سه تقسیم کرد. پس صد «یک» روی شمارنده لزوماً به معنی صد خطای کانال نیست.</p></div>
+</section>
+
+<section>
+  <h2 id="simulation">تکلیف ۴ ـ شبیه‌سازی آفلاین صورت‌فلکی‌ها</h2>
+  <h3 id="simulation-1">روش اول، نگاشت مستقیم نمادها</h3>
+  <p>بلوک <code>Random Source</code> با نوع خروجی بایت و کران بالای ۲ برای <span class="ltr">BPSK</span> و ۴ برای <span class="ltr">QPSK</span> تنظیم می‌شود. چون کران بالا تولید نمی‌شود، ورودی‌ها به‌ترتیب ۰ و ۱ یا ۰ تا ۳ هستند. در <code>Chunks to Symbols</code> جدول اول $[-1,+1]$ و جدول دوم $[1,j,-1,-j]$ است. اینجا هر ورودی مستقیماً یک شماره‌ی نماد است. در ستون چپ شکل، دو و چهار نقطه‌ی مجزا دیده می‌شود.</p>
+  <h3 id="simulation-2">روش دوم، شکل‌دهی پالس با <span class="ltr">Constellation Modulator</span></h3>
+  <p>ورودی این بلوک بایت‌های پُرشده از بیت‌های داده است. پس برای تولید ورودی تصادفی، بازه‌ی صفر تا ۲۵۵ را به‌کار می‌بریم. یک بایت در <span class="ltr">BPSK</span> هشت نماد و در <span class="ltr">QPSK</span> چهار نماد می‌دهد. پس از نگاشت و شکل‌دهی با فیلتر ریشه‌ی کسینوس بالارفته <span class="ltr">RRC</span>، خروجی یک جریان مختلط باند پایه است. با چهار نمونه در هر نماد، هر بایت به‌ترتیب ۳۲ و ۱۶ نمونه تولید می‌کند.</p>
+  <figure><a href="figs/s1_constellations.png"><img src="figs/s1_constellations.png" alt="شش پنجره‌ی نمایش صورت‌فلکی در گنورادیو"></a><figcaption>خروجی واقعی فلوگراف در <span class="ltr">GNU Radio</span>. از چپ به راست نگاشت مستقیم، خروجی شکل‌داده‌شده‌ی فرستنده و نمونه‌های تصمیم پس از فیلتر منطبق دیده می‌شوند.</figcaption></figure>
+  <h3 id="simulation-3">سه پارامتر مدولاتور</h3>
+  <p><b>کدگذاری تفاضلی</b> در این اجرا خاموش است. با فعال کردن آن، تغییر شماره‌ی فاز نسبت به نماد پیشین اطلاعات را حمل می‌کند. با شماره‌گذاری چرخه‌ای و تفاضل پیمانه‌ی ۲ یا ۴، ابهام ثابت فاز از بین می‌رود. یک تصمیم اشتباه ممکن است دو نماد پیاپی را خراب کند.</p>
+  <p><b>نمونه در هر نماد</b> در این بلوک حداقل ۲ است. برای جلوگیری از هم‌پوشانی طیف، $f_s\ge(1+\alpha)R_s$ لازم است. با $\alpha=0.35$ کمترین مقدار صحیح ۲ است و مقدار انتخابی ۴ امکان مقایسه‌ی چهار فاز زمانی را می‌دهد.</p>
+  <p><b>پهنای باند اضافی</b> با افزایش $\alpha$ از صفر به یک، پهنای باند را از ۱۰۰ تا ۲۰۰ کیلوهرتز می‌رساند. در عوض دنباله‌ی پالس سریع‌تر افت می‌کند و اثر کوتاه‌کردن فیلتر کمتر می‌شود. در این اجرا $\alpha=0.35$ است.</p>
+  <h3 id="simulation-4">چرا در خروجی مدولاتور چهار نقطه‌ی واضح نمی‌بینیم؟</h3>
+  <p>در ستون میانی هر چهار نمونه‌ی نماد، از جمله نمونه‌های بین دو تصمیم، کنار هم رسم می‌شوند. هر نمونه جمع وزن‌دار چند پالس همسایه است. فیلتر <span class="ltr">RRC</span> فرستنده به‌تنهایی تداخل بین نمادها را در لحظه‌ی تصمیم حذف نمی‌کند. با افزودن <span class="ltr">RRC</span> منطبق در گیرنده، پاسخ کل به کسینوس بالارفته نزدیک می‌شود. سپس از هر چهار نمونه، یکی را در زمان مناسب نگه می‌داریم.</p>
+  <div class="aside"><p><b>تنظیم فلوگراف</b>  با <code>Truncate=True</code>، فیلتر گیرنده ۴۹ ضریب، بهره‌ی ۱ و ضریب کاهش نرخ ۱ دارد. تأخیر گروهی آن ۲۴ نمونه است. ترکیب <code>Delay=1</code> و <code>Keep One in N</code> با $N=4$ در این اجرا نمونه‌های $4k+2$ خروجی فیلتر را نگه می‌دارد. همین انتخاب را با <code>Keep M in N</code>، مقادیر $M=1$، $N=4$ و جابه‌جایی ۲ هم می‌توان ساخت.</p></div>
+  <figure><a href="figs/s1_timing.png"><img src="figs/s1_timing.png" alt="اثر خطای یک نمونه بر پراکندگی نقاط"></a><figcaption><span class="ltr">QPSK</span> با مقیاس یکسان پس از تصحیح بهره. از چپ به راست، خروجی فرستنده در فاز ۲، خروجی فیلتر گیرنده یک نمونه زودتر و خروجی آن در فاز درست دیده می‌شود.</figcaption></figure>
+  <h3 id="simulation-5">آزمون عددی زمان نمونه‌برداری</h3>
+  <p>برای هر مدولاسیون، ۱۰۰ نماد ابتدایی را کنار گذاشتیم و در هر چهار فاز، ۳۲٬۷۶۸ نماد را با دنباله‌ی معلوم مقایسه کردیم. پس از جبران تأخیر، بهره‌ی مختلط $c$ با کمترین مربعات به دست آمد. شاخص خطا را نسبت به نقاط ارسالی $a_k$ محاسبه کردیم.</p>
+  <div class="math-box" dir="ltr">$$c=\frac{\sum_k a_k^*y_k}{\sum_k |a_k|^2}$$  $$\mathrm{EVM}=\sqrt{\frac{\sum_k|y_k-ca_k|^2}{\sum_k|ca_k|^2}}.$$</div>
+  <div class="tbl"><table><thead>
+    <tr><th>مدولاسیون</th><th>فرستنده، فاز ۲</th><th>گیرنده، فاز ۱</th><th>گیرنده، فاز ۲</th><th>خطای نماد در فاز ۲ گیرنده</th></tr></thead><tbody>
+    <tr><td class="n"><span class="ltr">BPSK</span></td><td class="n">$13.619\%$</td><td class="n">$37.933\%$</td><td class="n">$0.1525\%$</td><td class="n">$0/32{,}768$</td></tr>
+    <tr><td class="n"><span class="ltr">QPSK</span></td><td class="n">$13.724\%$</td><td class="n">$37.666\%$</td><td class="n">$0.1523\%$</td><td class="n">$0/32{,}768$</td></tr>
+  </tbody></table></div>
+  <div class="result"><p>در <span class="ltr">QPSK</span> با یک نمونه جابه‌جایی، مقدار <span class="ltr">EVM</span> از حدود ۰٫۱۵ به ۳۷٫۷ درصد می‌رسد. در این آزمایش بدون نویز، در فاز ۱ هم نقطه‌ای از مرز تصمیم عبور نکرد. با اضافه‌شدن نویز، فاصله‌ی کمتر تا مرز تصمیم مهم می‌شود.</p></div>
+  <p><b>تفاوت جهت دو صورت‌فلکی</b>  در شاخه‌ی مستقیم، نقاط <span class="ltr">QPSK</span> روی محورها هستند. بلوک آماده آن‌ها را روی قطرها و با مقیاس دیگری می‌چیند. پس از نرمال‌سازی انرژی، نقاط آن $(\pm1\pm j)/\sqrt2$ هستند. اختلاف ۴۵ درجه‌ای به انتخاب جدول نمادها برمی‌گردد.</p>
+  <p><b>انتخاب فاز</b>  با احتساب تأخیر شش‌نمادی فیلتر گیرنده، جایگاه تصمیم برای نماد $k$ برابر $24+2+4k$ است. در این اجرا فاز ۲ کمترین خطا را از نظر <span class="ltr">EVM</span> داشت. در صورت تغییر فیلتر یا تنظیم <code>Truncate</code> باید فازهای ممکن را دوباره آزمود.</p>
+</section>
+
+<section>
+  <h2 id="safety">نکات پیش از ورود به آزمایشگاه</h2>
+  <p>اتصال فقط با کابل مستقیم بین فرستنده و گیرنده‌ی همان دستگاه انجام می‌شود. پیش از اتصال یا جداسازی کابل باید فلوگراف متوقف باشد. آنتن به فرستنده وصل نمی‌شود. تضعیف اولیه‌ی فرستنده ۷۰ دسی‌بل و حداقل مجاز ۴۰ دسی‌بل است. برای افزایش سطح، ابتدا بهره‌ی دستی گیرنده را بالا می‌بریم و فقط در صورت نیاز از تضعیف فرستنده کم می‌کنیم. برای کاهش سطح، اول بهره‌ی گیرنده را کم و سپس تضعیف فرستنده را زیاد می‌کنیم.</p>
+</section>
+<section>
+  <h2 id="reproduce">فایل‌های آزمایش و بازتولید نتایج</h2>
+  <p>فلوگراف <code>lab05_sim_const.grc</code> در <span class="ltr">GNU Radio Companion 3.10.12.0</span> اجرا می‌شود. دو ردیف به <span class="ltr">BPSK</span> و <span class="ltr">QPSK</span> اختصاص دارند. هر ردیف سه محل مشاهده دارد. برای اجرای همین پنجره‌ها بدون باز کردن محیط طراحی، می‌توان فایل پایتون تولیدشده را اجرا کرد.</p>
+  <p>برای بازتولید نتیجه‌ها، بسته‌ی کد را از صفحه‌ی گزارش دریافت و از حالت فشرده خارج کنید. فرمان‌های زیر را در پوشه‌ی <code>files</code> اجرا کنید.</p>
+<div class="tbl"><table><thead><tr><th>فرمان</th><th>نتیجه</th></tr></thead><tbody>
+<tr><td class="n"><code>python3 lab05_sim_const.py</code></td><td>اجرای پنجره‌های صورت‌فلکی</td></tr>
+<tr><td class="n"><code>python3 lab05_analysis.py --theory-only</code></td><td>محاسبات، منحنی خطا و جدول طراحی</td></tr>
+<tr><td class="n"><code>python3 lab05_analysis.py</code></td><td>اجرای کامل شبیه‌سازی و آزمون وادرهم‌ساز</td></tr>
+</tbody></table></div>
+  <p>برای محاسبات نظری به <span class="ltr">NumPy</span>، <span class="ltr">SciPy</span> و <span class="ltr">Matplotlib</span> نیاز است. اجرای کامل، علاوه بر این سه کتابخانه، به <span class="ltr">GNU Radio</span> و نمایش زنده به <span class="ltr">PyQt5</span> نیاز دارد. در آزمون عددی، بذر مولد تصادفی ۱۴۰۵ است. شکل زنده با دنباله‌ی تصادفی دیگری ساخته می‌شود.</p>
+  <ul class="files">
+    <li><a href="files/lab05_sim_const.py" dir="ltr" download>lab05_sim_const.py</a><span class="note">اجرای نمایش زنده</span></li>
+    <li><a href="files/lab05_analysis.py" dir="ltr" download>lab05_analysis.py</a><span class="note">محاسبات و آزمون‌ها</span></li>
+    <li><a href="files/design.csv" dir="ltr" download>design.csv</a><span class="note">طراحی و زمان‌ها</span></li>
+    <li><a href="files/timing.csv" dir="ltr" download>timing.csv</a><span class="note">چهار فاز نمونه‌برداری</span></li>
+    <li><a href="files/descrambler.csv" dir="ltr" download>descrambler.csv</a><span class="note">آزمون دو ماسک</span></li>
+  </ul>
+  <p>فایل <code>design.csv</code> شامل احتمال خطا، دامنه‌ی نویز و زمان‌های طراحی است. در <code>timing.csv</code> نتیجه‌ی هر چهار فاز نمونه‌برداری و در <code>descrambler.csv</code> جای خطاهای وادرهم‌ساز ثبت شده است.</p>
+</section>
+<section>
+  <h2 id="references">منابع</h2>
+<ol>
+  <li>دانشکده‌ی مهندسی برق دانشگاه صنعتی شریف، راهنمای پیش از جلسه‌ی آزمایش ۵، <code>prelab_05_psk.pdf</code>، صفحات ۲ و ۳.</li>
+  <li>مبانی نظری آزمایش ۵، <code>theory_05_psk.pdf</code>، روابط احتمال خطا، کدگذاری تفاضلی، تزریق نویز و محاسبه‌ی <span class="ltr">EVM</span>.</li>
+  <li>فلوگراف پایه‌ی آزمایشگاه، <code>lab05_sim_const.grc</code>، نسخه‌ی همراه راهنما. شاخه‌ی شکل‌دهی <span class="ltr">BPSK</span> و نمایش هم‌زمان هر شش خروجی در نسخه‌ی تیم اضافه شده است.</li>
+<li><a class="ltr" href="https://wiki.gnuradio.org/index.php/Constellation_Modulator">GNU Radio · Constellation Modulator</a></li>
+<li><a class="ltr" href="https://github.com/gnuradio/gnuradio/blob/v3.10.12.0/gr-digital/python/digital/generic_mod_demod.py">GNU Radio 3.10.12.0 · Generic Modulator</a></li>
+</ol>
+</section>
+
+</main>
+<footer>
+  <div class="wrap"><a href="#contents" dir="rtl" style="font-family:var(--font-fa)">بازگشت به فهرست</a><span>Team ERSA, SDR Lab, Sharif University of Technology, fall 2026</span></div>
+</footer>
+</body>
+</html>
